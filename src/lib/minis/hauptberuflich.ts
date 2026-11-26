@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Beispiel: Job ${v.stundenJob} Stunden mit ${eur(v.lohn, l)} brutto, daneben ${v.stundenSelbst} Stunden selbstständig`, `Example: job of ${v.stundenJob} hours paying ${eur(v.lohn, l)} gross, plus ${v.stundenSelbst} hours self-employed`),
   inputs: [
     { id: 'stundenJob', label: T(l, 'Stunden pro Woche im Angestelltenjob (0 = kein Job)', 'Hours per week in your job (0 = no job)'), def: 30, max: 80 },
-    { id: 'lohn', label: T(l, 'Bruttolohn im Monat', 'Gross monthly pay'), def: 2800, unit: '€', max: 1000000, showIf: (v) => v.stundenJob > 0 },
+    { id: 'lohn', label: T(l, 'Bruttolohn im Monat', 'Gross monthly pay'), def: 2800, unit: '€', max: 1000000 }, // toujours affiché : il disparaissait dès qu'on vidait les heures pour les retaper
     { id: 'stundenSelbst', label: T(l, 'Stunden pro Woche selbstständig', 'Hours per week self-employed'), def: 10, max: 100 },
     { id: 'einkommen', label: T(l, 'Gewinn aus der Selbstständigkeit im Monat', 'Monthly profit from self-employment'), def: 800, unit: '€', max: 1000000, showIf: (v) => v.stundenJob === 0 },
     { id: 'mitarbeiter', label: T(l, 'Beschäftigen Sie jemanden über einen Minijob hinaus?', 'Do you employ anyone beyond a mini-job?'), def: 0, options: yesNoOpts(l), avance: true },
