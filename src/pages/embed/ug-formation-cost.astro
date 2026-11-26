@@ -1,0 +1,24 @@
+---
+/** Einbettbare Seite (iframe): der UG-Kostenrechner ohne Navigation. noindex, nicht in der Sitemap (astro.config). */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+const lang = 'en';
+const home = lang === 'de' ? '/de/ug-gruendung-kosten/' : '/en/ug-formation-cost/';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UG formation cost – Widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}${home}`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <MiniSim client:load kind="ugkosten" lang={lang} idPrefix="embed" />
+    <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}${home}`} target="_blank" rel="noopener" class="underline">Gründungsrechner</a> · {lang === 'de' ? 'Werte gelesen am' : 'values read on'} {displayDate(P.retrieved_at, lang === 'de' ? 'de-DE' : 'en-GB')}</p>
+  </body>
+</html>

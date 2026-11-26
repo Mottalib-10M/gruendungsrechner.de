@@ -1,0 +1,959 @@
+{
+  "_lisezmoi": "Alle Werte der drei Länder (DE, AT, CH) mit Fundstelle. Jeder Wert wurde am retrieved_at auf der amtlichen Quelle gelesen (sources). 2027: Für keinen der hier verwendeten Werte ist bis zum 26.11.2026 ein Änderungstext veröffentlicht; die Werte gelten daher 2027 unverändert (siehe _2027). Beträge DE und AT in EUR, CH in CHF.",
+  "year": 2026,
+  "retrieved_at": "2026-11-26",
+  "valid_from": "2026-01-01",
+  "valid_to": "2027-12-31",
+  "_2027": "Keine Änderung veröffentlicht für HRegGebV, GNotKG, GmbHG, GewO §§ 14/146, IHKG § 3, UStG § 19, AO §§ 138/141 (DE), GmbHG, GGG TP 10 (Valorisierung nur über § 31a GGG, keine Verordnung 2027), NeuFöG, KStG § 24 (AT), OR, GebV-HReg, StG, MWSTG (CH). Bezugsgröße 2027 und IHK-Wirtschaftssatzungen 2027: noch nicht veröffentlicht, daher nicht verwendet. KSt DE 2027: 15 %.",
+  "de": {
+    "notar": {
+      "tabelleB": {
+        "bis500": 15,
+        "stufen": [
+          [
+            2000,
+            500,
+            4
+          ],
+          [
+            10000,
+            1000,
+            6
+          ],
+          [
+            25000,
+            3000,
+            8
+          ],
+          [
+            50000,
+            5000,
+            10
+          ],
+          [
+            200000,
+            15000,
+            27
+          ],
+          [
+            500000,
+            30000,
+            50
+          ],
+          [
+            5000000,
+            50000,
+            80
+          ],
+          [
+            10000000,
+            200000,
+            130
+          ],
+          [
+            20000000,
+            250000,
+            150
+          ],
+          [
+            30000000,
+            500000,
+            280
+          ]
+        ],
+        "ueber30Mio": [
+          1000000,
+          120
+        ],
+        "mindest": 15
+      },
+      "vertrag": {
+        "satz": 2.0,
+        "min": 120
+      },
+      "erklaerung": {
+        "satz": 1.0,
+        "min": 60
+      },
+      "anmeldungEntwurf": {
+        "satz": 0.5,
+        "min": 30
+      },
+      "vollzugListe": {
+        "satzVoll": 0.5,
+        "satzReduziert": 0.3,
+        "max": 250
+      },
+      "xml": {
+        "satz": 0.2,
+        "max": 125
+      },
+      "beglaubigung": {
+        "satz": 0.2,
+        "min": 20,
+        "max": 70
+      },
+      "postPauschale": {
+        "anteil": 0.2,
+        "max": 20
+      },
+      "video": {
+        "beurkundung": 25,
+        "beglaubigung": 8
+      },
+      "ust": 0.19,
+      "wertGesellschaftsvertragMin": 30000,
+      "wertGesellschaftsvertragMax": 10000000,
+      "wertAnmeldungMin": 30000,
+      "wertAnmeldungMax": 1000000,
+      "wertSpaeterProzent": 0.01,
+      "wertEinzelkaufmann": 30000,
+      "wertGbr2": 45000,
+      "wertGbrJeWeiterer": 15000,
+      "wertJuristischePerson": 60000,
+      "wertOhneBedeutung": 5000
+    },
+    "register": {
+      "einzelkaufmann": 105,
+      "gesellschaftBis3": 150,
+      "jeWeitererGesellschafter": 60,
+      "gmbh": 225,
+      "gmbhSacheinlage": 360,
+      "spaeterGmbh": 105,
+      "spaeterGmbhWeitere": 60,
+      "spaeterOhneBedeutungB": 45,
+      "spaeterEk": 60,
+      "spaeterGesellschaft": 90,
+      "spaeterWeitereA": 45,
+      "prokura": 60,
+      "prokuraWeitere": 45,
+      "sitzGmbh": 210,
+      "sitzEk": 90,
+      "sitzGesellschaft": 120,
+      "liste": 45,
+      "bereitstellungAnteil": 0.333333333333,
+      "loeschungGmbh": 0
+    },
+    "gmbh": {
+      "stammkapitalMin": 25000,
+      "anteilMin": 1,
+      "einzahlungAnteil": 0.25,
+      "einzahlungGesamtMin": 12500,
+      "ugRuecklageAnteil": 0.25,
+      "musterMaxGesellschafter": 3,
+      "sperrjahrMonate": 12
+    },
+    "gewerbe": {
+      "bussgeldMax": 1000,
+      "fuehrungszeugnis": 13,
+      "gewerbezentralregister": 13,
+      "berufsgenossenschaftTage": 7,
+      "fragebogenMonate": 1,
+      "staedte": {
+        "berlin": {
+          "name": "Berlin",
+          "anmeldungPerson": 26,
+          "anmeldungOnline": 15,
+          "anmeldungJP": 31,
+          "jeVertreter": 13,
+          "ummeldung": null,
+          "abmeldung": null,
+          "quelle": "gewBerlin"
+        },
+        "hamburg": {
+          "name": "Hamburg",
+          "anmeldungPerson": null,
+          "anmeldungJeGesellschafter": 25,
+          "anmeldungJP": null,
+          "ummeldung": 25,
+          "abmeldung": 0,
+          "zweitschrift": 15,
+          "quelle": "gewHamburg"
+        },
+        "muenchen": {
+          "name": "München",
+          "anmeldungPersonVon": 50,
+          "anmeldungPersonBis": 60,
+          "ummeldung": 40,
+          "abmeldung": 35,
+          "quelle": "gewMuenchen"
+        },
+        "koeln": {
+          "name": "Köln",
+          "anmeldungPerson": 26,
+          "anmeldungJP": 33,
+          "jeVertreter": 13,
+          "ummeldung": 26,
+          "abmeldung": 0,
+          "zweitschrift": 15,
+          "quelle": "gewKoeln"
+        },
+        "stuttgart": {
+          "name": "Stuttgart",
+          "anmeldungPerson": 62,
+          "ummeldung": null,
+          "abmeldung": null,
+          "quelle": "gewStuttgart"
+        },
+        "leipzig": {
+          "name": "Leipzig",
+          "anmeldungPersonVon": 22,
+          "anmeldungPersonBis": 112,
+          "ummeldung": null,
+          "abmeldung": null,
+          "quelle": "gewLeipzig"
+        }
+      },
+      "_nichtGelesen": "Frankfurt am Main (Seite antwortet mit 403), Hannover, Dresden, Düsseldorf: Gebührenseite der Stadt nicht gelesen, daher nicht angezeigt."
+    },
+    "hgb": {
+      "bilanzUmsatz": 800000,
+      "bilanzUeberschuss": 80000
+    },
+    "ao": {
+      "buchfuehrungUmsatz": 800000,
+      "buchfuehrungGewinn": 80000
+    },
+    "ustg": {
+      "kuVorjahr": 25000,
+      "kuLaufend": 100000
+    },
+    "ihk": {
+      "freiNichtHR": 5200,
+      "gruenderGewinnMax": 25000,
+      "freibetragUmlage": 15340,
+      "kammern": {
+        "muenchen": {
+          "name": "IHK für München und Oberbayern",
+          "nichtHR": [
+            [
+              25000,
+              40
+            ],
+            [
+              null,
+              60
+            ]
+          ],
+          "hr": [
+            [
+              100000,
+              150
+            ],
+            [
+              null,
+              300
+            ]
+          ],
+          "umlage": 0.00117,
+          "quelle": "ihkMuenchen"
+        },
+        "frankfurt": {
+          "name": "IHK Frankfurt am Main",
+          "nichtHR": [
+            [
+              25000,
+              20
+            ],
+            [
+              null,
+              40
+            ]
+          ],
+          "hr": [
+            [
+              38000,
+              180
+            ],
+            [
+              null,
+              360
+            ]
+          ],
+          "umlage": 0.0014,
+          "quelle": "ihkFrankfurt"
+        },
+        "koeln": {
+          "name": "IHK Köln",
+          "nichtHR": [
+            [
+              24500,
+              35
+            ],
+            [
+              null,
+              85
+            ]
+          ],
+          "hr": null,
+          "umlage": 0.0018,
+          "quelle": "ihkKoeln",
+          "hrSpanne": [
+            155,
+            215
+          ]
+        }
+      }
+    },
+    "gkv": {
+      "bezugsgroesseMonat": 3955,
+      "stundenHalbtags": 20,
+      "stundenVoll": 30,
+      "anteilUeber30": 0.25,
+      "anteil20bis30": 0.5,
+      "anteilBis20": 0.75,
+      "anteilLohn": 0.5
+    },
+    "steuer": {
+      "kst": 0.15,
+      "soli": 0.055,
+      "gewstMesszahl": 0.035,
+      "hebesatzMin": 200,
+      "nichtAbziehbar": 0.05,
+      "schachtelKst": 0.1,
+      "schachtelGewst": 0.15,
+      "abgeltung": 0.25,
+      "teileinkuenfte": 0.6
+    },
+    "transparenzregisterJahr": 19.8
+  },
+  "at": {
+    "gmbh": {
+      "stammkapitalMin": 10000,
+      "einlageMin": 70,
+      "einzahlungAnteil": 0.25,
+      "barMin": 5000,
+      "vereinfachtGruendungskostenMax": 500,
+      "liquidationSperreMonate": 3
+    },
+    "flexco": {
+      "stammkapitalMin": 10000,
+      "einlageMin": 1
+    },
+    "firmenbuch": {
+      "eintragungGmbh": 475,
+      "eingabeGmbh": 47,
+      "papierZuschlag": 24,
+      "eintragungEinzel": 78,
+      "eingabeEinzel": 24,
+      "eintragungOgKg": 169,
+      "eingabeOgKg": 47,
+      "aenderungSatzung": 70,
+      "_vorher": "449 € vom 1.4.2025 bis 31.7.2026"
+    },
+    "mindestKoest": {
+      "jahr": 500,
+      "quartal": 125
+    },
+    "neufoegFrist": 14
+  },
+  "ch": {
+    "gmbh": {
+      "stammkapitalMin": 20000,
+      "liberierung": 1.0
+    },
+    "ag": {
+      "aktienkapitalMin": 100000,
+      "liberierungAnteil": 0.2,
+      "liberierungMin": 50000
+    },
+    "hr": {
+      "einzel": 80,
+      "einzelLoeschung": 30,
+      "gmbhAg": 420,
+      "statuten": 200,
+      "person": 20,
+      "domizil": 30,
+      "aufloesung": 70,
+      "loeschung": 80,
+      "schuldenruf": 25
+    },
+    "einzelHrPflichtUmsatz": 100000,
+    "mwstGrenze": 100000,
+    "ahvSatz": 0.081,
+    "emission": {
+      "satz": 0.01,
+      "freibetrag": 1000000
+    },
+    "liquidation": {
+      "sperreMonate": 12,
+      "sperreMitBestaetigungMonate": 3
+    },
+    "notar": {
+      "zh": {
+        "name": "Zürich",
+        "promille": 0.001,
+        "min": 500,
+        "max": 4000,
+        "mwst": true,
+        "quelle": "notarZH"
+      },
+      "be": {
+        "name": "Bern",
+        "bis": 200000,
+        "min": 1000,
+        "mittel": 1300,
+        "max": 1600,
+        "quelle": "notarBE"
+      },
+      "bs": {
+        "name": "Basel-Stadt",
+        "unter100k": [
+          750,
+          2000
+        ],
+        "bei100k": 2000,
+        "zuschlag": 0.0024,
+        "deckel": 50000,
+        "quelle": "notarBS"
+      },
+      "zg": {
+        "name": "Zug",
+        "promille": 0.002,
+        "min": 1000,
+        "max": 20000,
+        "quelle": "notarZG"
+      }
+    }
+  },
+  "sources": {
+    "gewo14": {
+      "url": "https://www.gesetze-im-internet.de/gewo/__14.html",
+      "label": {
+        "de": "§ 14 GewO, Anzeigepflicht",
+        "en": "s. 14 German Trade Regulation Act (GewO), duty to notify"
+      }
+    },
+    "gewo146": {
+      "url": "https://www.gesetze-im-internet.de/gewo/__146.html",
+      "label": {
+        "de": "§ 146 GewO, Bußgeldvorschriften",
+        "en": "s. 146 GewO, administrative fines"
+      }
+    },
+    "gewoIndex": {
+      "url": "https://www.gesetze-im-internet.de/gewo/index.html",
+      "label": {
+        "de": "Gewerbeordnung, Inhaltsübersicht (§§ 30 bis 38)",
+        "en": "German Trade Regulation Act, contents (ss. 30 to 38)"
+      }
+    },
+    "hwoA": {
+      "url": "https://www.gesetze-im-internet.de/hwo/anlage_a.html",
+      "label": {
+        "de": "Handwerksordnung, Anlage A (zulassungspflichtige Handwerke)",
+        "en": "Crafts Code, Annex A (licensed crafts)"
+      }
+    },
+    "jvkostg": {
+      "url": "https://www.gesetze-im-internet.de/jvkostg/anlage.html",
+      "label": {
+        "de": "JVKostG, Kostenverzeichnis (Nr. 1130, 1132)",
+        "en": "Judicial Administration Costs Act, schedule (no. 1130, 1132)"
+      }
+    },
+    "sgb7": {
+      "url": "https://www.gesetze-im-internet.de/sgb_7/__192.html",
+      "label": {
+        "de": "§ 192 SGB VII, Mitteilungspflichten der Unternehmer",
+        "en": "s. 192 Social Code VII, duties of employers to the accident insurer"
+      }
+    },
+    "hgb1": {
+      "url": "https://www.gesetze-im-internet.de/hgb/__1.html",
+      "label": {
+        "de": "§ 1 HGB, Istkaufmann",
+        "en": "s. 1 Commercial Code (HGB), merchant status"
+      }
+    },
+    "hgb29": {
+      "url": "https://www.gesetze-im-internet.de/hgb/__29.html",
+      "label": {
+        "de": "§ 29 HGB, Anmeldung der Firma",
+        "en": "s. 29 HGB, registering the business name"
+      }
+    },
+    "hgb241a": {
+      "url": "https://www.gesetze-im-internet.de/hgb/__241a.html",
+      "label": {
+        "de": "§ 241a HGB, Befreiung von Buchführung und Inventar",
+        "en": "s. 241a HGB, exemption from bookkeeping"
+      }
+    },
+    "ao138": {
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__138.html",
+      "label": {
+        "de": "§ 138 AO, Anzeigen über die Erwerbstätigkeit",
+        "en": "s. 138 Fiscal Code (AO), notifying a new business"
+      }
+    },
+    "ao141": {
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__141.html",
+      "label": {
+        "de": "§ 141 AO, Buchführungspflicht bestimmter Steuerpflichtiger",
+        "en": "s. 141 AO, bookkeeping duty for tax purposes"
+      }
+    },
+    "ustg19": {
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__19.html",
+      "label": {
+        "de": "§ 19 UStG, Besteuerung der Kleinunternehmer",
+        "en": "s. 19 VAT Act (UStG), small businesses"
+      }
+    },
+    "estg18": {
+      "url": "https://www.gesetze-im-internet.de/estg/__18.html",
+      "label": {
+        "de": "§ 18 EStG, selbständige Arbeit",
+        "en": "s. 18 Income Tax Act (EStG), independent professions"
+      }
+    },
+    "ihkg2": {
+      "url": "https://www.gesetze-im-internet.de/ihkg/__2.html",
+      "label": {
+        "de": "§ 2 IHKG, Kammerzugehörige",
+        "en": "s. 2 Chambers of Commerce Act (IHKG), members"
+      }
+    },
+    "ihkg3": {
+      "url": "https://www.gesetze-im-internet.de/ihkg/__3.html",
+      "label": {
+        "de": "§ 3 IHKG, Beiträge und Befreiungen",
+        "en": "s. 3 IHKG, contributions and exemptions"
+      }
+    },
+    "ihkMuenchen": {
+      "url": "https://www.ihk-muenchen.de/ihk/documents/Beitrag/Wirtschaftssatzung-2026.pdf",
+      "label": {
+        "de": "IHK für München und Oberbayern, Wirtschaftssatzung 2026",
+        "en": "Munich chamber of commerce, budget statute 2026"
+      }
+    },
+    "ihkFrankfurt": {
+      "url": "https://www.frankfurt-main.ihk.de/ueber-uns/rechtsgrundlagen-der-ihk-frankfurt-am-main/wirtschaftssatzungen/wirtschaftssatzung-2024-6961692",
+      "label": {
+        "de": "IHK Frankfurt am Main, Wirtschaftssatzungen",
+        "en": "Frankfurt chamber of commerce, budget statutes"
+      }
+    },
+    "ihkKoeln": {
+      "url": "https://www.ihk.de/koeln/hauptnavigation/ihre-ihk/wirtschaftssatzung-2026-6845768",
+      "label": {
+        "de": "IHK Köln, Wirtschaftssatzung 2026",
+        "en": "Cologne chamber of commerce, budget statute 2026"
+      }
+    },
+    "sgb5": {
+      "url": "https://www.gesetze-im-internet.de/sgb_5/__5.html",
+      "label": {
+        "de": "§ 5 SGB V, Versicherungspflicht (Abs. 5: hauptberuflich Selbständige)",
+        "en": "s. 5 Social Code V, compulsory health insurance (para. 5: self-employment as main occupation)"
+      }
+    },
+    "gkvHinweise": {
+      "url": "https://files.viactiv.de/uploads/sites/11/200319-Hauptberuflich-Selbstständig.pdf",
+      "label": {
+        "de": "GKV-Spitzenverband, Grundsätzliche Hinweise zum Begriff der hauptberuflich selbstständigen Erwerbstätigkeit vom 20.3.2019 (Abdruck einer Krankenkasse)",
+        "en": "Federal association of health insurers, guidance on self-employment as main occupation, 20 March 2019 (copy published by a health fund)"
+      },
+      "published": "2019-03-20"
+    },
+    "svbezgrv": {
+      "url": "https://www.gesetze-im-internet.de/svbezgrv_2026/__1.html",
+      "label": {
+        "de": "Sozialversicherungs-Rechengrößenverordnung 2026, § 1 Bezugsgröße",
+        "en": "Social insurance figures ordinance 2026, s. 1 reference value"
+      }
+    },
+    "gmbhg2": {
+      "url": "https://www.gesetze-im-internet.de/gmbhg/__2.html",
+      "label": {
+        "de": "§ 2 GmbHG, Form des Gesellschaftsvertrags, Musterprotokoll",
+        "en": "s. 2 GmbH Act (GmbHG), form of the articles, model protocol"
+      }
+    },
+    "gmbhg5": {
+      "url": "https://www.gesetze-im-internet.de/gmbhg/__5.html",
+      "label": {
+        "de": "§ 5 GmbHG, Stammkapital",
+        "en": "s. 5 GmbHG, share capital"
+      }
+    },
+    "gmbhg5a": {
+      "url": "https://www.gesetze-im-internet.de/gmbhg/__5a.html",
+      "label": {
+        "de": "§ 5a GmbHG, Unternehmergesellschaft",
+        "en": "s. 5a GmbHG, mini-GmbH (UG)"
+      }
+    },
+    "gmbhg7": {
+      "url": "https://www.gesetze-im-internet.de/gmbhg/__7.html",
+      "label": {
+        "de": "§ 7 GmbHG, Anmeldung und Mindesteinzahlung",
+        "en": "s. 7 GmbHG, registration and minimum payment"
+      }
+    },
+    "gmbhg65": {
+      "url": "https://www.gesetze-im-internet.de/gmbhg/__65.html",
+      "label": {
+        "de": "§ 65 GmbHG, Anmeldung und Bekanntmachung der Auflösung",
+        "en": "s. 65 GmbHG, registering and publishing the dissolution"
+      }
+    },
+    "gmbhg73": {
+      "url": "https://www.gesetze-im-internet.de/gmbhg/__73.html",
+      "label": {
+        "de": "§ 73 GmbHG, Sperrjahr",
+        "en": "s. 73 GmbHG, one-year blocking period"
+      }
+    },
+    "bgb705": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__705.html",
+      "label": {
+        "de": "§ 705 BGB, Rechtsnatur der GbR",
+        "en": "s. 705 Civil Code (BGB), civil-law partnership"
+      }
+    },
+    "bgb707": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__707.html",
+      "label": {
+        "de": "§ 707 BGB, Anmeldung zum Gesellschaftsregister",
+        "en": "s. 707 BGB, registering a partnership"
+      }
+    },
+    "bgb707a": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__707a.html",
+      "label": {
+        "de": "§ 707a BGB, Wirkungen der Eintragung (eGbR)",
+        "en": "s. 707a BGB, effects of registration (eGbR)"
+      }
+    },
+    "hreggebv": {
+      "url": "https://www.gesetze-im-internet.de/hreggebv/anlage.html",
+      "label": {
+        "de": "Handelsregistergebührenverordnung, Gebührenverzeichnis",
+        "en": "Commercial Register Fees Ordinance, fee schedule"
+      }
+    },
+    "gnotkg34": {
+      "url": "https://www.gesetze-im-internet.de/gnotkg/__34.html",
+      "label": {
+        "de": "§ 34 GNotKG, Gebührentabellen",
+        "en": "s. 34 Court and Notary Fees Act (GNotKG), fee tables"
+      }
+    },
+    "gnotkg105": {
+      "url": "https://www.gesetze-im-internet.de/gnotkg/__105.html",
+      "label": {
+        "de": "§ 105 GNotKG, Geschäftswert von Registeranmeldungen",
+        "en": "s. 105 GNotKG, value of register filings"
+      }
+    },
+    "gnotkg107": {
+      "url": "https://www.gesetze-im-internet.de/gnotkg/__107.html",
+      "label": {
+        "de": "§ 107 GNotKG, Gesellschaftsverträge und Satzungen",
+        "en": "s. 107 GNotKG, articles of association"
+      }
+    },
+    "gnotkgKV": {
+      "url": "https://www.gesetze-im-internet.de/gnotkg/anlage_1.html",
+      "label": {
+        "de": "GNotKG, Kostenverzeichnis (Nr. 21100 bis 32016)",
+        "en": "GNotKG, cost schedule (no. 21100 to 32016)"
+      }
+    },
+    "kstg8b": {
+      "url": "https://www.gesetze-im-internet.de/kstg_1977/__8b.html",
+      "label": {
+        "de": "§ 8b KStG, Beteiligungen an anderen Körperschaften",
+        "en": "s. 8b Corporate Tax Act (KStG), shareholdings"
+      }
+    },
+    "kstg23": {
+      "url": "https://www.gesetze-im-internet.de/kstg_1977/__23.html",
+      "label": {
+        "de": "§ 23 KStG, Steuersatz",
+        "en": "s. 23 KStG, tax rate"
+      }
+    },
+    "solzg4": {
+      "url": "https://www.gesetze-im-internet.de/solzg_1995/__4.html",
+      "label": {
+        "de": "§ 4 SolZG, Zuschlagsatz",
+        "en": "s. 4 Solidarity Surcharge Act, rate"
+      }
+    },
+    "gewstg9": {
+      "url": "https://www.gesetze-im-internet.de/gewstg/__9.html",
+      "label": {
+        "de": "§ 9 GewStG, Kürzungen (Nr. 2a)",
+        "en": "s. 9 Trade Tax Act (GewStG), deductions (no. 2a)"
+      }
+    },
+    "gewstg8": {
+      "url": "https://www.gesetze-im-internet.de/gewstg/__8.html",
+      "label": {
+        "de": "§ 8 GewStG, Hinzurechnungen (Nr. 5)",
+        "en": "s. 8 GewStG, add-backs (no. 5)"
+      }
+    },
+    "gewstg11": {
+      "url": "https://www.gesetze-im-internet.de/gewstg/__11.html",
+      "label": {
+        "de": "§ 11 GewStG, Steuermesszahl",
+        "en": "s. 11 GewStG, base rate"
+      }
+    },
+    "estg32d": {
+      "url": "https://www.gesetze-im-internet.de/estg/__32d.html",
+      "label": {
+        "de": "§ 32d EStG, Abgeltungsteuer",
+        "en": "s. 32d EStG, flat tax on investment income"
+      }
+    },
+    "estg3": {
+      "url": "https://www.gesetze-im-internet.de/estg/__3.html",
+      "label": {
+        "de": "§ 3 Nr. 40 EStG, Teileinkünfteverfahren",
+        "en": "s. 3 no. 40 EStG, partial-income method"
+      }
+    },
+    "gwg20": {
+      "url": "https://www.gesetze-im-internet.de/gwg_2017/__20.html",
+      "label": {
+        "de": "§ 20 GwG, Transparenzregister",
+        "en": "s. 20 Money Laundering Act, transparency register"
+      }
+    },
+    "gewBerlin": {
+      "url": "https://service.berlin.de/dienstleistung/121921/",
+      "label": {
+        "de": "Service Berlin, Gewerbe anmelden",
+        "en": "Berlin city services, trade registration"
+      }
+    },
+    "gewHamburg": {
+      "url": "https://www.hamburg.de/service/info/11258072/n0/",
+      "label": {
+        "de": "hamburg.de, Gewerbe anmelden",
+        "en": "hamburg.de, trade registration"
+      }
+    },
+    "gewMuenchen": {
+      "url": "https://stadt.muenchen.de/service/info/gewerbeanmeldung/1063423/n0/",
+      "label": {
+        "de": "Landeshauptstadt München, Gewerbeanmeldung",
+        "en": "City of Munich, trade registration"
+      }
+    },
+    "gewKoeln": {
+      "url": "https://www.stadt-koeln.de/wirtschaft/gewerbe/gewerbemeldestelle-faq",
+      "label": {
+        "de": "Stadt Köln, Gewerbemeldestelle (FAQ)",
+        "en": "City of Cologne, trade office (FAQ)"
+      }
+    },
+    "gewNrw": {
+      "url": "https://recht.nrw.de/system/files/2026-04/agt_tarifstelle-10_stand-25.04.2026.pdf",
+      "label": {
+        "de": "AVwGebO NRW, Tarifstelle 10 (Gewerberecht), Stand 25.04.2026",
+        "en": "North Rhine-Westphalia fee tariff, item 10 (trade law), as of 25 April 2026"
+      },
+      "published": "2026-04-25"
+    },
+    "gewStuttgart": {
+      "url": "https://www.stuttgart.de/organigramm/leistungen/gewerbe-anmelden.php",
+      "label": {
+        "de": "Landeshauptstadt Stuttgart, Gewerbe anmelden",
+        "en": "City of Stuttgart, trade registration"
+      }
+    },
+    "gewLeipzig": {
+      "url": "https://www.leipzig.de/service-portal/formulare/formular/gewerbeanmeldung/download",
+      "label": {
+        "de": "Stadt Leipzig, Gewerbeanmeldung",
+        "en": "City of Leipzig, trade registration"
+      }
+    },
+    "atGmbhg": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001720",
+      "label": {
+        "de": "GmbHG (Österreich), geltende Fassung im RIS",
+        "en": "Austrian GmbH Act, consolidated version (RIS)"
+      }
+    },
+    "atFlexkapgg": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20012473",
+      "label": {
+        "de": "Flexible-Kapitalgesellschafts-Gesetz (FlexCo), RIS",
+        "en": "Austrian Flexible Company Act (FlexCo), RIS"
+      }
+    },
+    "atGgg": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002667",
+      "label": {
+        "de": "Gerichtsgebührengesetz, Tarifpost 10 (Firmenbuch), RIS",
+        "en": "Austrian Court Fees Act, tariff item 10 (company register), RIS"
+      }
+    },
+    "atGewo": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007517",
+      "label": {
+        "de": "Gewerbeordnung 1994 (Österreich), RIS",
+        "en": "Austrian Trade Act 1994, RIS"
+      }
+    },
+    "atNeufoeg": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10005172",
+      "label": {
+        "de": "Neugründungs-Förderungsgesetz (NeuFöG), RIS",
+        "en": "Austrian New Business Promotion Act (NeuFöG), RIS"
+      }
+    },
+    "atAbgb": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622",
+      "label": {
+        "de": "ABGB §§ 1175 ff., Gesellschaft bürgerlichen Rechts, RIS",
+        "en": "Austrian Civil Code ss. 1175 ff., civil-law partnership, RIS"
+      }
+    },
+    "atKstg": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004569",
+      "label": {
+        "de": "Körperschaftsteuergesetz 1988 (Österreich), § 24 Mindeststeuer, RIS",
+        "en": "Austrian Corporate Tax Act 1988, s. 24 minimum tax, RIS"
+      }
+    },
+    "atWkg": {
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10007962",
+      "label": {
+        "de": "Wirtschaftskammergesetz 1998, §§ 122, 123 Umlagen, RIS",
+        "en": "Austrian Economic Chambers Act 1998, ss. 122, 123 levies, RIS"
+      }
+    },
+    "chOr": {
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/27/317_321_377/20261001/de/html/fedlex-data-admin-ch-eli-cc-27-317_321_377-20261001-de-html-4.html",
+      "label": {
+        "de": "Obligationenrecht (OR), Stand 1.10.2026, fedlex",
+        "en": "Swiss Code of Obligations, as of 1 October 2026, fedlex"
+      }
+    },
+    "chHregv": {
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2007/686/20261001/de/html/fedlex-data-admin-ch-eli-cc-2007-686-20261001-de-html.html",
+      "label": {
+        "de": "Handelsregisterverordnung (HRegV), fedlex",
+        "en": "Swiss Commercial Register Ordinance, fedlex"
+      }
+    },
+    "chGebv": {
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2020/180/20210101/de/html/fedlex-data-admin-ch-eli-cc-2020-180-20210101-de-html-6.html",
+      "label": {
+        "de": "Gebührenverordnung zum Handelsregister (GebV-HReg), Anhang, fedlex",
+        "en": "Swiss Commercial Register Fees Ordinance, annex, fedlex"
+      }
+    },
+    "chVshab": {
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2006/78/20180701/de/html/fedlex-data-admin-ch-eli-cc-2006-78-20180701-de-html-6.html",
+      "label": {
+        "de": "Verordnung über das SHAB, Anhang 2 (Gebühren), fedlex",
+        "en": "Swiss Official Gazette of Commerce ordinance, annex 2 (fees), fedlex"
+      }
+    },
+    "chStg": {
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1974/11_11_11/20240101/de/html/fedlex-data-admin-ch-eli-cc-1974-11_11_11-20240101-de-html-3.html",
+      "label": {
+        "de": "Bundesgesetz über die Stempelabgaben (StG), Art. 6 und 8, fedlex",
+        "en": "Swiss Stamp Duty Act, arts. 6 and 8, fedlex"
+      }
+    },
+    "chMwstg": {
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2009/615/20250331/de/html/fedlex-data-admin-ch-eli-cc-2009-615-20250331-de-html-4.html",
+      "label": {
+        "de": "Mehrwertsteuergesetz (MWSTG), Art. 10, fedlex",
+        "en": "Swiss VAT Act, art. 10, fedlex"
+      }
+    },
+    "chAhvg": {
+      "url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/63/837_843_843/20260101/de/html/fedlex-data-admin-ch-eli-cc-63-837_843_843-20260101-de-html-1.html",
+      "label": {
+        "de": "AHVG, Art. 8 und 64, fedlex",
+        "en": "Swiss Old-Age Insurance Act, arts. 8 and 64, fedlex"
+      }
+    },
+    "notarZH": {
+      "url": "https://www.notes.zh.ch/appl/zhlex_r.nsf/WebView/1ACC7E02DB4CD001C1258A4C002F06E5/$File/243_9.3.09_123.pdf",
+      "label": {
+        "de": "Notariatsgebührenverordnung Kanton Zürich, Ziff. 4.4.3.1",
+        "en": "Canton of Zurich notary fee ordinance, item 4.4.3.1"
+      }
+    },
+    "notarBE": {
+      "url": "https://www.belex.sites.be.ch/api/de/versions/2543/pdf_file_with_annexes",
+      "label": {
+        "de": "Gebührenverordnung Notariat Kanton Bern (GebVN), Art. 21, Anhang 4",
+        "en": "Canton of Bern notary fee ordinance, art. 21, annex 4"
+      }
+    },
+    "notarBS": {
+      "url": "https://bs.lexwork.naz.ch/de/dta/292.400.pdf",
+      "label": {
+        "de": "Notariatstarif Kanton Basel-Stadt, Ziff. 33 a (Stand 1.7.2016)",
+        "en": "Canton of Basel-City notary tariff, item 33 a (as of 1 July 2016)"
+      },
+      "published": "2016-07-01"
+    },
+    "notarZG": {
+      "url": "https://bgs.zg.ch/api/de/texts_of_law/163.4",
+      "label": {
+        "de": "Anwaltstarif Kanton Zug, § 18 Ziff. 11",
+        "en": "Canton of Zug lawyers' tariff, s. 18 item 11"
+      }
+    },
+    "gbo47": {
+      "url": "https://www.gesetze-im-internet.de/gbo/__47.html",
+      "label": {
+        "de": "§ 47 GBO, Eintragung einer GbR im Grundbuch",
+        "en": "s. 47 Land Register Code (GBO), registering a partnership's rights"
+      }
+    },
+    "gnotkg106": {
+      "url": "https://www.gesetze-im-internet.de/gnotkg/__106.html",
+      "label": {
+        "de": "§ 106 GNotKG, Höchstwert für Anmeldungen",
+        "en": "s. 106 GNotKG, maximum value of register filings"
+      }
+    },
+    "gnotkg92": {
+      "url": "https://www.gesetze-im-internet.de/gnotkg/__92.html",
+      "label": {
+        "de": "§ 92 GNotKG, Rahmengebühren",
+        "en": "s. 92 GNotKG, fee ranges"
+      }
+    }
+  },
+  "exemple": {
+    "_regle": "Ein Beispiel für die ganze Website (MASTERFACTORY §9.3): eine Gründerin allein, Online-Beratung (Gewerbe), Start 1.3.2027 in Köln; als Gesellschaft UG mit 1.000 € oder GmbH mit 25.000 €, eine Gesellschafterin und Geschäftsführerin, Musterprotokoll, Bargründung; 60.000 € Umsatz und 30.000 € Gewinn im Jahr. AT: Wien; CH: Zürich.",
+    "description": {
+      "de": "Beispiel: Gründerin allein, Online-Beratung in Köln, Start am 1. März 2027, 60.000 € Umsatz im Jahr",
+      "en": "Example: one founder, online consulting in Cologne, starting 1 March 2027, €60,000 turnover a year"
+    },
+    "valeurs": {
+      "stadt": 4,
+      "gesellschafter": 1,
+      "kapitalUG": 1000,
+      "kapitalGmbH": 25000,
+      "kapitalAT": 10000,
+      "kapitalCH": 20000,
+      "umsatz": 60000,
+      "gewinn": 30000,
+      "startMonat": 3,
+      "startJahr": 2027,
+      "muster": 1,
+      "online": 0,
+      "sach": 0,
+      "kanton": 1,
+      "kammer": 3
+    }
+  }
+}

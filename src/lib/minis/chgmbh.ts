@@ -1,0 +1,31 @@
+/** Page schweizer-gmbh-gruenden : acte notarié (tarif cantonal) + registre + droit d'émission. Montants en CHF. */
+import { chGruendung, kantonAusIndex, CH } from '../engine';
+import { T, chf, spanne, type L, EX } from './_kit';
+import { kantonOpts } from './_opts';
+import type { MiniSpec } from '../mini-types';
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Was kostet Ihre GmbH oder AG in der Schweiz?', 'What will your GmbH or AG cost in Switzerland?'),
+  cta: T(l, 'Wie viel Kapital Sie einzahlen', 'How much capital you pay in'),
+  exemple: (v) => T(l, `Beispiel: GmbH mit ${chf(v.kapital, l)} in Zürich`, `Example: GmbH with ${chf(v.kapital, l)} in Zurich`),
+  inputs: [
+    { id: 'form', label: T(l, 'Rechtsform', 'Legal form'), def: 1, options: [{ value: '1', label: 'GmbH' }, { value: '2', label: 'AG' }] },
+    { id: 'kapital', label: T(l, 'Stamm- oder Aktienkapital', 'Share capital'), def: EX.kapitalCH, unit: 'CHF', max: 1000000000 },
+    { id: 'kanton', label: T(l, 'Kanton', 'Canton'), def: EX.kanton, options: kantonOpts() },
+  ],
+  run: (v) => {
+    const k = kantonAusIndex(v.kanton) ?? 'zh', form = v.form === 2 ? 'ag' : 'gmbh';
+    const g = chGruendung(form, v.kapital, k);
+    return {
+      head: [T(l, `Gründungskosten (${CH.notar[k].name})`, `Formation costs (${CH.notar[k].name})`), g.summe ? spanne(g.summe, l, 'chf') : T(l, 'Notartarif nicht gelesen', 'notary tariff not read')],
+      rows: [
+        [T(l, 'Öffentliche Beurkundung (kantonaler Tarif)', 'Notarial deed (cantonal tariff)'), spanne(g.notar, l, 'chf')],
+        [T(l, 'Handelsregister (Eintragung)', 'Commercial register (entry)'), chf(g.hr, l)],
+        [T(l, 'Emissionsabgabe', 'Stamp duty on issue'), chf(g.emission, l)],
+        [T(l, 'Vor dem Eintrag einzuzahlen', 'To pay in before registration'), chf(g.einzahlung, l)],
+      ],
+      alert: !g.zulaessig ? T(l, `Mindestkapital ${form === 'ag' ? 'AG' : 'GmbH'}: ${chf(g.min, l)}.`, `Minimum capital for ${form === 'ag' ? 'an AG' : 'a GmbH'}: ${chf(g.min, l)}.`) : !g.notar ? T(l, 'Für dieses Kapital haben wir den Tarif des Kantons nicht gelesen.', 'We have not read the cantonal tariff for this capital.') : undefined,
+      note: T(l, 'Notar ohne Mehrwertsteuer und Auslagen. Die Veröffentlichung im SHAB ist in der Registergebühr enthalten.', 'Notary excluding VAT and expenses. Publication in the Swiss commercial gazette is included in the register fee.'),
+      sources: T(l, 'OR Art. 621, 632, 773, 777, 777c; GebV-HReg Anhang; StG Art. 6 Abs. 1 Bst. h, Art. 8; kantonale Notariatstarife ZH, BE, BS, ZG.', 'CO arts. 621, 632, 773, 777, 777c; register fee ordinance annex; Stamp Duty Act arts. 6, 8; cantonal notary tariffs.'),
+    };
+  },
+});

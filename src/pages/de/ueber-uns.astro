@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'de';
+---
+<PageLayout title="Gründungsrechner: wer hinter den Gebührenrechnern steht" description="Wer den Gründungsrechner herausgibt, woher die Gebühren für Notar, Handelsregister und Gewerbeamt kommen, was wir nicht sind und wie Sie Fehler melden." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Über uns' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über den Gründungsrechner</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Der Gründungsrechner wird von {AUTHOR_NAME} herausgegeben. Die Website beantwortet die Fragen, die sich jede Gründerin vor dem ersten Termin stellt: Welche Rechtsform passt? Bei welchen Stellen muss ich mich melden, und bis wann? Was kosten Gewerbeamt, Notar und Handelsregister wirklich?</p>
+    <h2>Warum es diese Website gibt</h2>
+    <p>Die Antworten stehen in Gebührentabellen, die kaum jemand liest: im Gerichts- und Notarkostengesetz, in der Handelsregistergebührenverordnung, in den Gebührenordnungen der Städte und den Beitragsordnungen der Kammern, im österreichischen Gerichtsgebührengesetz und in den Schweizer Tarifen. Viele Seiten im Netz nennen grobe Spannen oder Beträge ohne Quelle. Wir rechnen die Gebühren aus den Tabellen selbst und zeigen jeden Posten.</p>
+    <h2>Woher die Zahlen kommen</h2>
+    <p>Jeder Wert stammt aus dem Gesetzestext, einem Gebührenverzeichnis oder der amtlichen Seite einer Stadt, Kammer oder eines Kantons, gelesen am {displayDate(P.retrieved_at, 'de-DE')} und auf jeder Seite mit Fundstelle zitiert. Was wir nicht lesen konnten, zeigen wir nicht. Wie gerechnet wird, steht in der <a href={route('method', lang)}>Methode</a>.</p>
+    <h2>Was wir nicht sind</h2>
+    <p>{AUTHOR_NAME} ist weder Notar noch Rechtsanwalt noch Steuerberater und erbringt keine Rechtsdienstleistung. Wir sind keine Behörde und keine Kammer. Unsere Ergebnisse sind Berechnungen nach Ihren Angaben: verbindlich sind die Kostenrechnung des Notars, der Bescheid des Gerichts und der Gebührenbescheid Ihrer Stadt.</p>
+    <h2>Finanzierung und Daten</h2><p>Die Website ist kostenlos und ohne Anmeldung. Wir erhalten keine Provision und vermitteln weder Notare noch Banken noch Gründungsdienste. Die Rechnung läuft in Ihrem Browser: nichts, was Sie eingeben, wird gesendet.</p>
+    <h2>Auf Englisch</h2><p>Jede Seite gibt es auch auf Englisch, für alle, die aus dem Ausland in Deutschland, Österreich oder der Schweiz gründen und Begriffe wie Musterprotokoll, Stammkapital oder Gewerbeanmeldung zum ersten Mal hören.</p>
+    <h2>Schreiben Sie uns</h2><p>Eine Gebühr hat sich geändert, eine Rechnung weicht von Ihrer Notarrechnung ab, eine Regel ist falsch zusammengefasst: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Siehe auch die <a href={route('editorial', lang)}>Redaktionsgrundsätze</a> und das <a href={route('terms', lang)}>Impressum</a>.</p>
+    <p class="text-sm text-navy-700">Werte gelesen am <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'de-DE')}</time>.</p>
+  </div>
+</PageLayout>

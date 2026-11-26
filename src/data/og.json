@@ -1,0 +1,20 @@
+{
+ "accent": "#7A4E00",
+ "symbol": "GR",
+ "variants": [
+  {
+   "file": "og-de.png",
+   "title": "Gründung 2026\nKosten nachgerechnet",
+   "subtitle": "Gewerbe anmelden · UG · GmbH · Einzelfirma · Österreich · Schweiz",
+   "badge": "Amtliche Gebühren, Werte 2026 und 2027",
+   "brand": "Gründungsrechner"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Starting a business 2026\ncosts worked out",
+   "subtitle": "Trade registration · UG · GmbH · Sole trader · Austria · Switzerland",
+   "badge": "Official fees, 2026 and 2027 values",
+   "brand": "Gründungsrechner"
+  }
+ ]
+}
