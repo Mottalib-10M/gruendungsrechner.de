@@ -28,7 +28,7 @@ ${H.table(['Pflicht', 'Schwelle', 'Quelle'], [
   ['AHV als Selbständige', 'ab dem ersten Franken, mit sinkender Skala', H.src('chAhvg', 'Art. 8 AHVG')],
 ], 'Schweizer Bundesrecht, Stand des Lesetags', ['l', 'l', 'l'])}
 <h2>Was der Eintrag kostet</h2>
-<p>Die ${H.src('chGebv', 'Gebührenverordnung zum Handelsregister')} nennt für die Eintragung eines Einzelunternehmens ${H.chf(C(H).hr.einzel)} und für die Löschung ${H.chf(C(H).hr.einzelLoeschung)}. Manche Behördenseiten nennen einen höheren Betrag, weil sie Auslagen und Beglaubigungen einrechnen; wir folgen dem Verordnungstext. Eine Beurkundung ist nicht nötig, wohl aber eine beglaubigte Unterschrift auf der Anmeldung.</p>
+<p>Die ${H.src('chGebv', 'Gebührenverordnung zum Handelsregister')} nennt für die Eintragung eines Einzelunternehmens ${H.chf(C(H).hr.einzel)} und für die Löschung ${H.chf(C(H).hr.einzelLoeschung)}. Auslagen, etwa Übermittlungskosten, sind nach der Verordnung Teil der Gebühr und werden gesondert berechnet; die Rechnung des Handelsregisteramts kann deshalb höher ausfallen als dieser Ansatz. Eine Beurkundung ist nicht nötig, wohl aber eine beglaubigte Unterschrift auf der Anmeldung; beglaubigt das Handelsregisteramt selbst, kostet das ${H.chf(C(H).hr.beglaubigungVon)} bis ${H.chf(C(H).hr.beglaubigungBis)}.</p>
 <h2>Freie Berufe</h2>
 <p>Für Ärztinnen, Anwälte, Architektinnen und andere freie Berufe gilt die Eintragungspflicht des Obligationenrechts nicht in gleicher Weise; der Rechner zeigt für sie „freiwillig“. Sie können sich trotzdem eintragen lassen, etwa um einen Firmennamen zu schützen.</p>
 <h2>Haftung</h2>
@@ -56,7 +56,7 @@ ${H.table(['Duty', 'Threshold', 'Source'], [
   ['Old-age insurance as self-employed', 'from the first franc, with a sliding scale', H.src('chAhvg', 'art. 8 AHVG')],
 ], 'Swiss federal law, as of the date read', ['l', 'l', 'l'])}
 <h2>What the entry costs</h2>
-<p>The ${H.src('chGebv', 'commercial register fee ordinance')} sets ${H.chf(C(H).hr.einzel)} for entering a sole proprietorship and ${H.chf(C(H).hr.einzelLoeschung)} for deleting it. Some official pages quote a higher amount because they include expenses and certifications; we follow the text of the ordinance. No public deed is needed, but the signature on the filing must be certified.</p>
+<p>The ${H.src('chGebv', 'commercial register fee ordinance')} sets ${H.chf(C(H).hr.einzel)} for entering a sole proprietorship and ${H.chf(C(H).hr.einzelLoeschung)} for deleting it. Under the ordinance, expenses such as transmission costs are part of the fee and are charged separately, so the register office’s invoice can be higher than this rate. No public deed is needed, but the signature on the filing must be certified; if the register office certifies it, that costs ${H.chf(C(H).hr.beglaubigungVon)} to ${H.chf(C(H).hr.beglaubigungBis)}.</p>
 <h2>Liberal professions</h2>
 <p>For doctors, lawyers, architects and other liberal professions, the duty to register under the Code of Obligations does not apply in the same way; the calculator shows “optional” for them. They may still register, for instance to protect a business name.</p>
 <h2>Liability</h2>

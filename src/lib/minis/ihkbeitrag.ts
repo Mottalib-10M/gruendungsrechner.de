@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
   exemple: (v) => T(l, `Beispiel: ${eur(v.gewinn, l)} Gewinn im Jahr neben dem Job, erstes Jahr, nicht im Handelsregister`, `Example: ${eur(v.gewinn, l)} profit a year next to a job, first year, not on the register`),
   inputs: [
     { id: 'gewinn', label: T(l, 'Gewinn aus dem Nebengewerbe im Jahr', 'Annual profit from the side business'), def: 8000, unit: '€', max: 10000000 },
-    { id: 'kammer', label: T(l, 'IHK-Bezirk', 'Chamber district'), def: 3, options: kammerOpts() },
+    { id: 'kammer', label: T(l, 'Ihre IHK (Industrie- und Handelskammer)', 'Your chamber of commerce (IHK)'), def: 0, choisir: T(l, 'IHK wählen', 'Choose your chamber'), options: kammerOpts() },
     { id: 'jahr', label: T(l, 'Geschäftsjahr seit der Eröffnung', 'Year since opening'), def: 1, options: [1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: n === 5 ? T(l, '5. oder später', '5th or later') : `${n}.` })) },
     { id: 'gruender', label: T(l, 'In den fünf Jahren davor ohne eigenen Betrieb und ohne Beteiligung über 10 %?', 'No own business and no stake over 10% in the five years before?'), def: 1, options: yesNoOpts(l), avance: true },
     { id: 'hr', label: T(l, 'Im Handelsregister eingetragen?', 'On the commercial register?'), def: 0, options: yesNoOpts(l), avance: true },

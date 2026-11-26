@@ -4,11 +4,12 @@ import { AT, CH, KANTONE, r2 } from './params';
 /** GmbH oder FlexCo in Österreich: Gerichtsgebühren Firmenbuch (GGG TP 10). Notar: kein amtlicher Pauschaltarif gelesen. */
 export function atGmbh(e: { neufoeg: boolean; elektronisch: boolean }) {
   const F = AT.firmenbuch;
-  // NeuFöG § 1 Z 3: Gerichtsgebühren „für die Eintragungen“ (TP 10 Z I) entfallen; ob das die Eingabengebühr umfasst,
-  // sagt der Wortlaut nicht ausdrücklich: wir rechnen sie vorsichtshalber weiter mit.
+  // NeuFöG § 1 Z 3 + GGG TP 10 Anm. 8 (gelesen 26.11.2026): Eintragungsgebühren der Neugründung „samt der damit im
+  // Zusammenhang stehenden Eingabengebühren“ werden nicht erhoben.
+  const voll = F.eintragungGmbh + F.eingabeGmbh + (e.elektronisch ? 0 : F.papierZuschlag);
   const eintragung = e.neufoeg ? 0 : F.eintragungGmbh;
-  const eingabe = F.eingabeGmbh + (e.elektronisch ? 0 : F.papierZuschlag);
-  return { eintragung, eingabe, firmenbuch: eintragung + eingabe, ersparnisNeufoeg: e.neufoeg ? F.eintragungGmbh : 0, mindestKoestJahr: AT.mindestKoest.jahr, mindestKoestQuartal: AT.mindestKoest.quartal };
+  const eingabe = e.neufoeg ? 0 : voll - F.eintragungGmbh;
+  return { eintragung, eingabe, firmenbuch: eintragung + eingabe, ersparnisNeufoeg: e.neufoeg ? voll : 0, mindestKoestJahr: AT.mindestKoest.jahr, mindestKoestQuartal: AT.mindestKoest.quartal };
 }
 /** Einzelunternehmen, OG oder KG ins Firmenbuch; GesbR: keine Eintragung (nicht eintragungsfähig). */
 export type AtForm = 'gesbr' | 'og' | 'einzel';

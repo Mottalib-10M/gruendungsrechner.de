@@ -69,6 +69,8 @@ describe('Gewerbe', () => {
     expect(M.anmeldeGebuehr('koeln', 'jp', 1, 2)).toEqual([46, 46]);
   });
   it('Hamburg: Einzelunternehmen nicht veröffentlicht → null', () => { expect(M.anmeldeGebuehr('hamburg', 'person')).toBeNull(); });
+  it('Hamburg: Ummeldung und Abmeldung nicht auf der gelesenen Seite → null', () => { expect(M.ummeldeGebuehr('hamburg')).toBeNull(); expect(M.abmeldeGebuehr('hamburg')).toBeNull(); });
+  it('IHK Köln, im Handelsregister: drei Stufen 155 / 185 / 215', () => { expect([20000, 50000, 150000].map((g) => M.ihkBeitrag('koeln', g, true, 5, false).grund)).toEqual([155, 185, 215]); });
   it('freier Beruf nicht anzeigepflichtig', () => { expect(M.anzeigepflichtig('freiberuf')).toBe(false); expect(M.anzeigepflichtig('online')).toBe(true); });
   it('IHK: Kleingewerbe bis 5.200 € frei, Gründer Jahre 1-2 frei, 3-4 ohne Umlage', () => {
     expect(M.ihkBeitrag('muenchen', 5200, false, 5, false).summe).toBe(0);
@@ -107,7 +109,7 @@ describe('Holding und GKV', () => {
 describe('Österreich und Schweiz', () => {
   it('AT GmbH: 475 + 47, mit NeuFöG 47, Papier + 24', () => {
     expect(M.atGmbh({ neufoeg: false, elektronisch: true }).firmenbuch).toBe(522);
-    expect(M.atGmbh({ neufoeg: true, elektronisch: false }).firmenbuch).toBe(71);
+    expect(M.atGmbh({ neufoeg: true, elektronisch: false }).firmenbuch).toBe(0);
   });
   it('CH: ZH 20.000 → 500 CHF Notar; BS 200.000 → 2.240; Emissionsabgabe erst über 1 Mio.', () => {
     expect(M.notarCh('zh', 20000)).toEqual([500, 500]);

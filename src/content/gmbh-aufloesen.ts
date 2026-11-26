@@ -15,7 +15,7 @@ export default defineGuide({
   tool: 'mini',
   miniHref: 'handelsregistereintrag',
   related: ['handelsregistereintrag', 'gewerbe-abmelden', 'gmbh-gruendung-kosten', 'schweizer-gmbh-gruenden'],
-  sources: ['gmbhg65', 'gmbhg73', 'atGmbhg', 'chOr', 'chGebv', 'hreggebv'],
+  sources: ['gmbhg65', 'gmbhg73', 'atGmbhg', 'chOr', 'chGebv', 'chVshab', 'hreggebv'],
   de: {
     slug: 'gmbh-aufloesen',
     nav: 'GmbH auflösen',
@@ -31,7 +31,7 @@ ${H.table(['Schritt', 'Kosten', 'Rechtsgrundlage'], [
   ['Gläubigeraufruf in den Gesellschaftsblättern', 'Veröffentlichungskosten, nicht gerechnet', H.src('gmbhg65', '§ 65 Abs. 2 GmbHG')],
   ['Sperrjahr', '–', H.src('gmbhg73', '§ 73 GmbHG')],
   ['Anmeldung der Löschung', H.eur(loe(H).gesamt, 2), H.src('hreggebv', 'HRegGebV')],
-], `GmbH mit ${H.eur(kap(H))} Stammkapital; Notar mit Umsatzsteuer und Register, gerechnet mit dem Motor dieser Seite`, ['l', 'r', 'l'])}
+], `GmbH mit ${H.eur(kap(H))} Stammkapital; Notar mit Umsatzsteuer und Register, gerechnet mit dem Rechner dieser Seite`, ['l', 'r', 'l'])}
 <p>Während des Sperrjahrs führt der Liquidator die Geschäfte zu Ende, verkauft das Vermögen und bezahlt die Schulden. Bekannte Gläubiger müssen befriedigt oder gesichert sein. Wer vor Ablauf verteilt, haftet als Liquidator persönlich, und die Gesellschafter müssen zurückzahlen.</p>
 <h2>Österreich und die Schweiz</h2>
 ${H.table(['Land', 'Sperrfrist', 'Verteilung frühestens'], [
@@ -40,7 +40,7 @@ ${H.table(['Land', 'Sperrfrist', 'Verteilung frühestens'], [
   ['Schweiz', '12 Monate', H.date(H.M.sperrfrist('ch', pub(H)).ab)],
   ['Schweiz, mit Bestätigung', '3 Monate', H.date(H.M.sperrfrist('ch', pub(H), true).ab)],
 ], `Aufruf veröffentlicht am ${H.date(pub(H))}`, ['l', 'l', 'l'])}
-<p>In der Schweiz kostet die Eintragung der Auflösung ${H.chf(CH(H).hr.aufloesung)}, die Löschung ${H.chf(CH(H).hr.loeschung)} und jede Publikation des Schuldenrufs ${H.chf(CH(H).hr.schuldenruf)} (${H.src('chGebv', 'Gebührenverordnung')}). Für Österreich haben wir die Gebühren der Löschung nicht gelesen.</p>
+<p>In der Schweiz kostet die Eintragung der Auflösung ${H.chf(CH(H).hr.aufloesung)}, die Löschung ${H.chf(CH(H).hr.loeschung)} (${H.src('chGebv', 'Gebührenverordnung')}); jede Publikation des Schuldenrufs im Handelsamtsblatt kostet ${H.chf(CH(H).hr.schuldenruf)} (${H.src('chVshab', 'Verordnung über das SHAB')}). Für Österreich haben wir die Gebühren der Löschung nicht gelesen.</p>
 <h2>Was vorher kommt</h2>
 <p>Das Gewerbe meldet der Liquidator ab, sobald die Tätigkeit endet; dazu ${H.a('gewerbe-abmelden', 'die Seite zur Abmeldung')}.</p>`,
     faqs: (H) => [
@@ -65,7 +65,7 @@ ${H.table(['Step', 'Cost', 'Legal basis'], [
   ['Notice to creditors in the company gazette', 'publication cost, not included', H.src('gmbhg65', '§ 65(2) GmbHG')],
   ['Blocking year', '–', H.src('gmbhg73', '§ 73 GmbHG')],
   ['Filing the deletion', H.eur(loe(H).gesamt, 2), H.src('hreggebv', 'HRegGebV')],
-], `GmbH with ${H.eur(kap(H))} share capital; notary incl. VAT and register, computed with this page’s engine`, ['l', 'r', 'l'])}
+], `GmbH with ${H.eur(kap(H))} share capital; notary incl. VAT and register, computed with this page’s calculator`, ['l', 'r', 'l'])}
 <p>During the blocking year the liquidator completes business, sells the assets and pays the debts. Known creditors must be paid or secured. A liquidator who distributes before the year is up is personally liable, and the shareholders must pay back.</p>
 <h2>Austria and Switzerland</h2>
 ${H.table(['Country', 'Blocking period', 'Earliest distribution'], [
@@ -74,7 +74,7 @@ ${H.table(['Country', 'Blocking period', 'Earliest distribution'], [
   ['Switzerland', '12 months', H.date(H.M.sperrfrist('ch', pub(H)).ab)],
   ['Switzerland, with confirmation', '3 months', H.date(H.M.sperrfrist('ch', pub(H), true).ab)],
 ], `Notice published on ${H.date(pub(H))}`, ['l', 'l', 'l'])}
-<p>In Switzerland, entering the dissolution costs ${H.chf(CH(H).hr.aufloesung)}, the deletion ${H.chf(CH(H).hr.loeschung)} and each publication of the call to creditors ${H.chf(CH(H).hr.schuldenruf)} (${H.src('chGebv', 'fee ordinance')}). For Austria we have not read the deletion fees.</p>
+<p>In Switzerland, entering the dissolution costs ${H.chf(CH(H).hr.aufloesung)}, the deletion ${H.chf(CH(H).hr.loeschung)} (${H.src('chGebv', 'fee ordinance')}); each publication of the call to creditors in the official gazette costs ${H.chf(CH(H).hr.schuldenruf)} (${H.src('chVshab', 'gazette ordinance')}). For Austria we have not read the deletion fees.</p>
 <h2>What comes first</h2>
 <p>The liquidator deregisters the trade once trading ends; see ${H.a('gewerbe-abmelden', 'the deregistration page')}.</p>`,
     faqs: (H) => [

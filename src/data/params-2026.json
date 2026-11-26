@@ -165,8 +165,8 @@
           "anmeldungPerson": null,
           "anmeldungJeGesellschafter": 25,
           "anmeldungJP": null,
-          "ummeldung": 25,
-          "abmeldung": 0,
+          "ummeldung": null,
+          "abmeldung": null,
           "zweitschrift": 15,
           "quelle": "gewHamburg"
         },
@@ -285,13 +285,22 @@
               85
             ]
           ],
-          "hr": null,
+          "hr": [
+            [
+              24500,
+              155
+            ],
+            [
+              100000,
+              185
+            ],
+            [
+              null,
+              215
+            ]
+          ],
           "umlage": 0.0018,
-          "quelle": "ihkKoeln",
-          "hrSpanne": [
-            155,
-            215
-          ]
+          "quelle": "ihkKoeln"
         }
       }
     },
@@ -366,7 +375,9 @@
       "domizil": 30,
       "aufloesung": 70,
       "loeschung": 80,
-      "schuldenruf": 25
+      "schuldenruf": 25,
+      "beglaubigungVon": 10,
+      "beglaubigungBis": 30
     },
     "einzelHrPflichtUmsatz": 100000,
     "mwstGrenze": 100000,

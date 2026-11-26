@@ -5,9 +5,9 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'GesbR, OG oder Einzelunternehmen: was kostet der Eintrag?', 'GesbR, OG or sole trader: what does registration cost?'),
   cta: T(l, 'Doch eine GmbH in Österreich?', 'A GmbH in Austria instead?'),
-  exemple: T(l, 'Beispiel: zwei Partnerinnen in Wien, elektronische Eingabe', 'Example: two partners in Vienna, filed electronically'),
+  exemple: T(l, 'Beispiel: elektronische Eingabe', 'Example: filed electronically'),
   inputs: [
-    { id: 'form', label: T(l, 'Rechtsform', 'Legal form'), def: 1, options: [{ value: '1', label: T(l, 'GesbR (Gesellschaft bürgerlichen Rechts)', 'GesbR (civil-law partnership)') }, { value: '2', label: T(l, 'OG oder KG', 'OG or KG') }, { value: '3', label: T(l, 'Einzelunternehmen im Firmenbuch', 'Sole trader on the company register') }] },
+    { id: 'form', label: T(l, 'Rechtsform', 'Legal form'), def: 0, choisir: T(l, 'Rechtsform wählen', 'Choose a legal form'), options: [{ value: '1', label: T(l, 'GesbR (Gesellschaft bürgerlichen Rechts)', 'GesbR (civil-law partnership)') }, { value: '2', label: T(l, 'OG oder KG', 'OG or KG') }, { value: '3', label: T(l, 'Einzelunternehmen im Firmenbuch', 'Sole trader on the company register') }] },
     { id: 'elektronisch', label: T(l, 'Elektronisch eingereicht?', 'Filed electronically?'), def: 1, options: yesNoOpts(l), showIf: (v) => v.form !== 1 },
   ],
   run: (v) => {

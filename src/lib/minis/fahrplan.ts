@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
     { id: 'tag', label: T(l, 'Starttag', 'Start day'), def: 1, max: 31 },
     { id: 'monat', label: T(l, 'Monat', 'Month'), def: EX.startMonat, options: moisOptions(l) },
     { id: 'jahr', label: T(l, 'Jahr', 'Year'), def: EX.startJahr, options: jahrOptions() },
-    { id: 'art', label: T(l, 'Art der Tätigkeit', 'Type of activity'), def: 1, options: [{ value: '1', label: T(l, 'Gewerbe', 'Trade') }, { value: '2', label: T(l, 'Freier Beruf', 'Liberal profession') }] },
+    { id: 'art', label: T(l, 'Art der Tätigkeit', 'Type of activity'), def: 0, choisir: T(l, 'Tätigkeit wählen', 'Choose your activity'), options: [{ value: '1', label: T(l, 'Gewerbe (Handel, Handwerk, Dienstleistung)', 'Trade (retail, craft, services)') }, { value: '2', label: T(l, 'Freier Beruf (Ärztin, Anwalt, Künstlerin)', 'Liberal profession (doctor, lawyer, artist)') }] },
   ],
   run: (v) => {
     const letzter = new Date(Date.UTC(v.jahr, v.monat, 0)).getUTCDate();

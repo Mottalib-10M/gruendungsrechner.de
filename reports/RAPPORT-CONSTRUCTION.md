@@ -2,7 +2,7 @@
 
 ## État
 - Domaine préféré : **gruendungsrechner.de** ; autres : gruendungsrechner.com, firmenstartrechner.de (voir `DOMAINES.md`). Rien acheté.
-- 74 pages construites : 26 pages de contenu + accueil, en de et en, plus les pages de service (Über uns, Kontakt, Impressum, Datenschutz, Cookies, Redaktionsgrundsätze, Methode, Widget) et 2 pages embed (noindex).
+- 74 pages construites (relues le 2026-11-26 au soir, voir la section « Relecture » en bas) : 26 pages de contenu + accueil, en de et en, plus les pages de service (Über uns, Kontakt, Impressum, Datenschutz, Cookies, Redaktionsgrundsätze, Methode, Widget) et 2 pages embed (noindex).
 - 27 minis (simulateurs) dans `src/lib/minis/`, tous avec `data-exemple` ou `data-attente`, un seul personnage (`params.exemple`).
 - Menu : 5 rubriques (Gewerbe, Start, UG & GmbH, Später, AT & CH).
 - Favicon/logo propres (§19.1) : diagonale noir/rouge plein cadre, flèche montante or ; copie octet pour octet dans `_trame/icones-propres/gruendungsrechner.de.svg`. La ligne du registre `icones-drapeau.txt` existe (`gruendungsrechner.de de GR`), écrite par new-site.py ; je ne l'ai pas éditée à la main (le §19.1 demande `<domaine> <pays> propre` : à mettre à jour par l'outil ou l'éditeur).
@@ -35,3 +35,58 @@ Sourcés et lus : GNotKG (Tabelle B, §§ 105-107, 92, KV), HRegGebV, GmbHG, HGB
 - Aucun défaut de code `_trame` bloquant. `LANG_TAGS.en = "en-DE"` venait de mon cfg de prep (corrigé en en-GB), pas de la trame.
 - Le contrôle de nombres de content.test (nombres de 3+ chiffres) signale « s. 146 » / « Art. 931 » : il faut écrire « § » ; pas de défaut, mais piège à documenter.
 - Agents fork refusés (limite de 20 agents concurrents) : toutes les pages écrites par un seul agent.
+
+---
+
+# Relecture avant tests — 2026-11-26 (soir)
+
+Sources relues ce jour par téléchargement direct du texte officiel (pas de recherche web, pas de mémoire). Plan de test : `reports/PLAN-TEST.md`.
+
+## Confirmé (URL, phrase lue)
+- **HRegGebV** — https://www.gesetze-im-internet.de/hreggebv/anlage.html : 1100 « eines Einzelkaufmanns » 105 € ; 1101 150 € ; 1102 60 € ; 2100 GmbH/UG 225 € ; 2101 Sacheinlage 360 € ; 2300 210 € ; 2500/2501/2502 105/60/45 € ; 4000/4001 60/45 € ; 5002 45 € ; 6000 « Bereitstellung … 1/3 der für die Eintragung … bestimmten Gebühr ».
+- **GNotKG Anlage 2 (Tabelle B)** — https://www.gesetze-im-internet.de/gnotkg/anlage_2.html (Fundstelle BGBl. 2025 I Nr. 109) : 500 → 15 ; 1 000 → 19 ; 2 000 → 27 ; 5 000 → 45 ; 200 000 → 435 ; 500 000 → 935 : conforme aux paliers des paramètres. **KV** (anlage_1.html) : 21100 « 2,0 – mindestens 120,00 € », 21200 « 1,0 – mindestens 60,00 € », 24102 « 0,3 bis 0,5 – mindestens 30,00 € », 22110 0,5, 22111 0,3, 22113 « höchstens 250,00 € », 22114 « 0,2 – höchstens 125,00 € ».
+- **Autriche, GGG Tarifpost 10** — https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002667 (Fassung vom 26.11.2026) : Eingabe Einzelunternehmen 24 €, OG/KG/GmbH 47 € ; Eintragung Einzelunternehmer 78 €, OG/KG 169 €, GmbH 475 € (449 € jusqu'au 31.7.2026) ; supplément papier 24 € ; autre modification des statuts 70 €.
+- **Suisse, GebV-HReg, Anhang** — fedlex (URL des paramètres, `chGebv`) : « 1.1 Einzelunternehmen … Neueintragung 80.– », Löschung 30 ; 1.3 Kapitalgesellschaften « Neueintragung 420.– », statuts 200, personne 20, domicile 30, Auflösung 70, Löschung 80 ; 5.1 légalisation de signature 10–30. Art. 4 : « Auslagen sind Bestandteil der Gebühr und werden gesondert berechnet. »
+- **Suisse, VSHAB Anhang 2** (`chVshab`) : « Liquidationsschuldenrufe 25 » ; « Die Gebühren für die Veröffentlichung von Handelsregistereintragungen im SHAB sind in den Handelsregistergebühren … enthalten. »
+- **Tarifs notariaux** : Zürich NotGebV 4.4.3.1 « vom Kapital … 1‰ … für die übrigen Gesellschaften im Rahmen von 500–4000 » ; Zug § 18 Ziff. 11 « zwei Promille des Grundkapitals, aber mindestens 1000 und höchstens 20'000 ». Bern et Bâle-Ville : non relus ce soir (lus à la construction).
+- **Villes** : Berlin (26 / 31 / 13 / 15 €), Hamburg (« pro Gesellschafter 25 Euro », Zweitschrift 15 €), München (Anmeldung « Gebührenrahmen 50 bis 60 Euro », Ummeldung 40 € https://stadt.muenchen.de/service/info/gewerbeummeldung/1063422/n0/, Abmeldung 35 € …/gewerbeabmeldung/1063435/n0/), Köln (26 / 33 / 13 €, Abmeldung « Gebührenfrei », Zweitschrift 15 €), Stuttgart (62 €), Leipzig (« 22,00 bis 112,00 € nach 10. SächsKVZ »), tarif NRW 10.1.1.1.3.1 à .3 (26 / 33 / 13 €) et 10.1.1.1.4 (15 €).
+- **IHK** : München (40 / 60 ; 150 / 300 ; 0,117 %), Frankfurt (20 / 40 ; 180 / 360 ; 0,14 % ; la page à l'adresse « …-2024-… » porte bien « Bemessungsjahr … 2026 »), Köln (35 / 85 ; 0,18 %), franchise 15.340 €, créateurs 25.000 €, seuil 5.200 €.
+- Bezugsgröße 2027 : `svbezgrv_2027` répond 404 sur gesetze-im-internet.de → toujours non publiée, non utilisée.
+
+## Corrigé selon la source
+1. **Autriche, NeuFöG et Eingabengebühr** : la note 8 de la Tarifpost 10 GGG dit « Die Gebühren für die Eintragungen, die unmittelbar im Zusammenhang mit der Neugründung eines Betriebs anfallen, samt der damit im Zusammenhang stehenden Eingabengebühren, sind auch dann nicht zu erheben, wenn der amtliche Vordruck … bis spätestens 14 Tage nach dem Antrag … einlangt ». L'Eingabengebühr tombe donc aussi : avec NeuFöG, Firmenbuch = 0 € (avant : 47 €). Moteur (`alpen.ts`), outil `atgmbh`, page GmbH Österreich (résumé, tableau, FAQ : la phrase « nachträglich wird nichts erstattet » est retirée, remplacée par la règle des 14 jours), FAQ de la page GesbR, page Méthode, tableau de l'accueil.
+2. **IHK Köln, inscrits au registre** : trois paliers lus (155 € jusqu'à 24.500 €, 185 € jusqu'à 100.000 €, 215 € au-delà) au lieu d'une fourchette 155–215.
+3. **Suisse, Einzelfirma** : la phrase « Manche Behördenseiten nennen einen höheren Betrag, weil sie Auslagen und Beglaubigungen einrechnen » (cause supposée, page non identifiée) est remplacée par ce que dit l'ordonnance : débours facturés à part (art. 4), légalisation de signature 10 à 30 CHF (Anhang 5.1). Le montant de 80 CHF reste celui de l'ordonnance.
+4. **Suisse, Schuldenruf 25 CHF** : attribué à la bonne source (VSHAB, pas GebV-HReg) ; source `chVshab` ajoutée aux pages GmbH auflösen et Schweizer GmbH.
+5. Intro « Kosten der Gewerbeanmeldung legt jede Stadt selbst fest » → « jedes Land oder jede Stadt » (NRW : tarif du Land).
+
+## Retiré
+- **Hamburg, Ummeldung 25 € et Abmeldung 0 €** : la page lue ne donne que « pro Gesellschafter 25 Euro » et la Zweitschrift ; aucun montant pour Ummeldung ou Abmeldung. Valeurs mises à `null`, textes des pages Ummelden / Abmelden / Kosten et Méthode ajustés.
+
+## Toujours non lu, non affiché
+- Gewerbeanmeldung Frankfurt (403), Hannover, Dresden, Düsseldorf : adresses devinées en 404/403, pas de recherche disponible. Note : le tarif NRW (26 / 33 / 13 €) vaut pour tout le Land, donc pour Düsseldorf ; non ajouté (les textes parlent de « sechs Städte » à plusieurs endroits), à décider par l'éditeur.
+- IHK Berlin : non lue, non affichée. Honoraires de notaire en Autriche, coûts de radiation AT, seuil § 189 UGB : non lus, non affichés. Tarif Transparenzregister : dans les paramètres mais affiché nulle part.
+- Hinweise GKV-Spitzenverband : toujours sur la copie d'une caisse (marqué).
+
+## Boutons (avertissements « liste courte réglée d'avance »)
+Passés en boutons sans valeur d'avance (`choisir`) : accueil (activité, seul/à plusieurs, responsabilité ; le pays l'était déjà), `egbr` (projet de la GbR), `gesbr` (forme), `atgmbh` (voie de création), `gewerbekosten` (qui déclare), `ihkbeitrag` (chambre), `chgmbh` (forme, canton), `fahrplan` (type d'activité). Laissés en liste, car ce ne sont pas des choix de statut : année (5 outils), année d'exercice IHK, nombre d'associés de l'UG, taux de participation de la holding (défaut = cas d'une holding). Reste 8 avertissements par langue, non bloquants.
+
+## Phrases d'introduction (52 lues)
+Corrigées : GmbH Österreich (« kostet vor allem den Notar und die Gerichtsgebühren » faux avec NeuFöG), Handelsregistereintrag (« teilen sich » ambigu), Holding (syntaxe, § 8b KStG retiré de l'intro), Kleingewerbe (§ 1 HGB retiré), Schweizer GmbH (« Stempelsteuergesetz » n'existe pas sous ce nom), Kosten Gewerbeanmeldung, deux pluriels anglais. Les autres se lisent bien et ne disent rien de faux.
+
+## Lecture naïve du HTML (accueil + 7 pages en allemand, accueil + 6 pages en anglais)
+- Accueil : « drei Fragen » au-dessus d'un outil « in vier Fragen » → quatre.
+- « Motor dieser Seite / this page’s engine » (jargon, 20 endroits) → « Rechner / calculator ».
+- Réponse chiffrée remontée dans l'intro, au-dessus de l'outil : UG-Kosten, GmbH-Kosten, Kosten Gewerbeanmeldung, Schweizer GmbH, Nebengewerbe (seuil d'exonération), GbR.
+- Nebenberuflich : l'outil arrondissait le seuil (1.978 €) quand le texte disait 1.977,50 € → deux décimales partout.
+- Holding : exemple de l'outil 50.000 € vs texte 30.000 € → même exemple (personnage du site).
+- Sigles : « NeuFöG », « Mindest-KöSt », « IHK » développés dans les libellés et intros.
+- Aucun reste d'un autre site (nom, monnaie, mentions légales) ; aucun lien vers steuernselbststaendige.de, companysetupcost.com ou le portefeuille.
+
+## Contrôles
+build 74 pages ; vitest 228 tests verts (2 ajoutés) ; check:statique code 0 (check-motcle 0/54, check-regles 0 KO, site le plus proche 49 %).
+
+## Défauts de factory nouveaux
+- `check-simulateurs.py` : un choix Oui/Non (valeurs 0/1) n'est jamais signalé, car la valeur « 0 » est prise pour l'option vide ; et un `choisir` Oui/Non exige de renuméroter les options (0 = vide).
+- `MiniSim` : un groupe de boutons (`enBoutons`) n'affiche pas l'aide (`help`) du champ.
+- `check-simulateurs.py` n'affiche que les 20 premiers avertissements (`[:20]`) : le total réel n'est pas visible.

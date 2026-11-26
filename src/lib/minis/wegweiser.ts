@@ -6,15 +6,14 @@ const de = (l: L, slugDe: string, slugEn: string) => (l === 'en' ? `/en/${slugEn
 export default (l: L): MiniSpec => ({
   title: T(l, 'Ihre Gründung in vier Fragen', 'Your start-up in four questions'),
   cta: T(l, 'Zur ersten Station', 'Go to the first step'),
-  exemple: T(l, 'Beispiel: Gründerin allein, Online-Beratung, ohne Haftungsbeschränkung, in Deutschland', 'Example: one founder, online consulting, unlimited liability, in Germany'),
-  inputs: [
+    inputs: [
     { id: 'land', label: T(l, 'Wo gründen Sie?', 'Where are you starting?'), def: 0, choisir: T(l, 'Land wählen', 'Choose a country'), options: landOpts(l) },
-    { id: 'art', label: T(l, 'Was tun Sie?', 'What will you do?'), def: 1, options: [{ value: '1', label: T(l, 'Handel, Dienstleistung, Online-Geschäft', 'Trade, services, online business') }, { value: '2', label: T(l, 'Handwerk', 'Craft trade') }, { value: '3', label: T(l, 'Freier Beruf (Arzt, Anwalt, Ingenieur, Journalist, Lehrer, Künstler)', 'Liberal profession (doctor, lawyer, engineer, journalist, teacher, artist)') }] },
-    { id: 'personen', label: T(l, 'Allein oder zu mehreren?', 'Alone or with partners?'), def: 1, options: [{ value: '1', label: T(l, 'Allein', 'Alone') }, { value: '2', label: T(l, 'Zu zweit oder mehr', 'Two or more') }] },
-    { id: 'haftung', label: T(l, 'Soll Ihr Privatvermögen geschützt sein (Haftung beschränkt)?', 'Should your private assets be protected (limited liability)?'), def: 0, options: [{ value: '0', label: T(l, 'Nein', 'No') }, { value: '1', label: T(l, 'Ja', 'Yes') }] },
+    { id: 'art', label: T(l, 'Was tun Sie?', 'What will you do?'), def: 0, choisir: T(l, 'Tätigkeit wählen', 'Choose your activity'), options: [{ value: '1', label: T(l, 'Handel, Dienstleistung, Online-Geschäft', 'Trade, services, online business') }, { value: '2', label: T(l, 'Handwerk', 'Craft trade') }, { value: '3', label: T(l, 'Freier Beruf (Arzt, Anwalt, Ingenieur, Journalist, Lehrer, Künstler)', 'Liberal profession (doctor, lawyer, engineer, journalist, teacher, artist)') }] },
+    { id: 'personen', label: T(l, 'Allein oder zu mehreren?', 'Alone or with partners?'), def: 0, choisir: T(l, 'Allein oder zu mehreren?', 'Alone or with partners?'), options: [{ value: '1', label: T(l, 'Allein', 'Alone') }, { value: '2', label: T(l, 'Zu zweit oder mehr', 'Two or more') }] },
+    { id: 'haftung', label: T(l, 'Soll Ihr Privatvermögen geschützt sein (Haftung beschränkt)?', 'Should your private assets be protected (limited liability)?'), def: 0, choisir: T(l, 'Haftung wählen', 'Choose liability'), options: [{ value: '1', label: T(l, 'Nein', 'No') }, { value: '2', label: T(l, 'Ja', 'Yes') }] },
   ],
   run: (v) => {
-    const land = v.land, frei = v.art === 3, mehr = v.personen === 2, ltd = v.haftung === 1;
+    const land = v.land, frei = v.art === 3, mehr = v.personen === 2, ltd = v.haftung === 2;
     const rows: Array<[string, string]> = [];
     let head: [string, string], go: [string, string];
     if (land === 1) {

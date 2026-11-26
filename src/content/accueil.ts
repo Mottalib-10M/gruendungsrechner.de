@@ -29,7 +29,7 @@ function kostenTabelle(H: Helpers) {
     [de ? 'GmbH in Österreich, NeuFöG, elektronisch' : 'GmbH in Austria, NeuFöG, electronic', de ? 'Firmenbuch (ohne Notar)' : 'Company register (no notary)', H.eur(at(H).firmenbuch)],
     [de ? `GmbH in der Schweiz, ${H.chf(EX(H).kapitalCH)}, Zürich` : `GmbH in Switzerland, ${H.chf(EX(H).kapitalCH)}, Zurich`, de ? 'Beurkundung und Handelsregister' : 'Deed and commercial register', H.spanne(ch(H).summe, 'chf')],
   ];
-  return H.table(de ? ['Rechtsform', 'Wer kassiert', 'Gründungskosten'] : ['Legal form', 'Who charges', 'Formation cost'], rows, de ? 'Gerechnet mit dem Motor dieser Website aus den gelesenen Gebührentabellen' : 'Computed with this site’s engine from the fee tables we read', ['l', 'l', 'r']);
+  return H.table(de ? ['Rechtsform', 'Wer kassiert', 'Gründungskosten'] : ['Legal form', 'Who charges', 'Formation cost'], rows, de ? 'Gerechnet mit den Rechnern dieser Website aus den gelesenen Gebührentabellen' : 'Computed with this site’s calculators from the fee tables we read', ['l', 'l', 'r']);
 }
 function laenderTabelle(H: Helpers) {
   const de = H.lang === 'de';
@@ -50,7 +50,7 @@ const de: PageText = {
   title: 'Gründungsrechner 2026: Gewerbe, UG, GmbH, Notar, Register',
   description: 'Gründungsrechner 2026: Rechtsform, Schritte und Kosten Ihrer Gründung, von der Gewerbeanmeldung über UG und GmbH bis Österreich und Schweiz, amtlich gerechnet.',
   h1: 'Gründungsrechner: Ihre Gründung Schritt für Schritt',
-  intro: 'Beantworten Sie drei Fragen: der Wegweiser nennt die passende Rechtsform, die Stellen, bei denen Sie sich melden, und was die Gründung kostet.',
+  intro: 'Beantworten Sie vier Fragen: der Wegweiser nennt die passende Rechtsform, die Stellen, bei denen Sie sich melden, und was die Gründung kostet.',
   resume: (H) => `Eine Gründung besteht aus wenigen Entscheidungen und einer Reihe von Meldungen, und jede davon hat eine Frist und oft eine Gebühr. Zuerst klären Sie, ob Sie ein Gewerbe betreiben oder einen freien Beruf ausüben, dann wählen Sie die Rechtsform. Ein Einzelunternehmen kostet nur die Gewerbeanmeldung, in Köln etwa ${H.spanne(H.M.anmeldeGebuehr('koeln', 'person'))}. Eine UG mit Musterprotokoll kostet bei Notar und Register ${H.eur(ug(H).gesamt, 2)}, eine GmbH mit dem Mindestkapital von ${H.eur(D(H).gmbh.stammkapitalMin)} ab ${H.eur(gmbhM(H).gesamt, 2)}. Die Beträge auf dieser Website stammen nicht aus Schätzungen oder Umfragen, sondern aus den Gebührentabellen selbst: dem Gerichts- und Notarkostengesetz, der Handelsregistergebührenverordnung, den Gebührenseiten der Städte und der Kammern, dem österreichischen Gerichtsgebührengesetz und den Schweizer Tarifen. Wo wir eine Quelle nicht lesen konnten, zeigen wir keinen Betrag. Jeder Rechner nennt seine Rechtsgrundlage, und alle Werte gelten für 2026 und, soweit veröffentlicht, für 2027.`,
   body: (H) => `<h2>Die Gründung in fünf Schritten</h2>
 <ol>
@@ -61,7 +61,7 @@ const de: PageText = {
 <li><strong>Melden.</strong> Gewerbeamt am ersten Tag, Berufsgenossenschaft binnen ${D(H).gewerbe.berufsgenossenschaftTage} Tagen, Fragebogen ans Finanzamt binnen ${D(H).gewerbe.fragebogenMonate} Monat, Krankenkasse sofort. ${H.a('selbststaendig-machen', 'Der Fahrplan')} setzt die Daten.</li>
 </ol>
 <h2>Was die Gründung kostet</h2>
-<p>Die Tabelle fasst die typischen Fälle zusammen. Alle Beträge sind mit dem Motor dieser Website aus den Gebührentabellen gerechnet; die Rechner der einzelnen Seiten zeigen jeden Posten.</p>
+<p>Die Tabelle fasst die typischen Fälle zusammen. Alle Beträge sind mit den Rechnern dieser Website aus den Gebührentabellen gerechnet; die Rechner der einzelnen Seiten zeigen jeden Posten.</p>
 ${kostenTabelle(H)}
 <p>Auffällig ist der niedrige Betrag der UG. Er folgt aus einer Ausnahme im Gesetz: beim Musterprotokoll gilt der Mindestwert von ${H.eur(D(H).notar.wertGesellschaftsvertragMin)} nicht, den das Gerichts- und Notarkostengesetz sonst für Gesellschaftsverträge vorschreibt (${H.src('gnotkg107', '§ 107 Abs. 1 GNotKG')}). Der Notar rechnet mit dem echten Stammkapital, und bei kleinem Kapital greifen die Mindestgebühren. Die Gebühr des Registergerichts ist dagegen für UG und GmbH gleich (${H.src('hreggebv', 'HRegGebV')}). Ausführlich: ${H.a('ug-gruendung-kosten', 'UG-Gründung: Kosten')} und ${H.a('gmbh-gruendung-kosten', 'GmbH-Gründung: Kosten')}.</p>
 <h2>Deutschland, Österreich, Schweiz im Vergleich</h2>
@@ -117,7 +117,7 @@ const en: PageText = {
   title: 'Gründungsrechner 2026: start a business in Germany, AT, CH',
   description: 'Gründungsrechner in English: legal form, steps and costs of starting up, from trade registration to UG and GmbH, Austria and Switzerland, from official tables.',
   h1: 'Gründungsrechner: your formation step by step',
-  intro: 'The Gründungsrechner covers Germany, Austria and Switzerland. Answer three questions: the guide names the right legal form, the offices to report to and what formation costs.',
+  intro: 'The Gründungsrechner covers Germany, Austria and Switzerland. Answer four questions: the guide names the right legal form, the offices to report to and what formation costs.',
   resume: (H) => `Starting a business in Germany comes down to a few decisions and a series of reports, each with a deadline and often a fee. First you settle whether you run a trade or practise a liberal profession, then you choose the legal form. A sole trader business costs only the trade registration, ${H.spanne(H.M.anmeldeGebuehr('koeln', 'person'))} in Cologne, for example. A UG with the model protocol costs ${H.eur(ug(H).gesamt, 2)} at the notary and the register, a GmbH with the minimum capital of ${H.eur(D(H).gmbh.stammkapitalMin)} from ${H.eur(gmbhM(H).gesamt, 2)}. The amounts on this site come not from estimates or surveys but from the fee tables themselves: the Court and Notary Fees Act, the commercial register fee ordinance, the fee pages of cities and chambers, the Austrian Court Fees Act and the Swiss tariffs. Where we could not read a source, we show no amount. Every calculator names its legal basis, and all values apply for 2026 and, where published, for 2027.`,
   body: (H) => `<h2>Starting up with the Gründungsrechner in five steps</h2>
 <ol>
@@ -128,7 +128,7 @@ const en: PageText = {
 <li><strong>Report.</strong> Trade office on day one, accident insurer within ${D(H).gewerbe.berufsgenossenschaftTage} days, tax questionnaire within ${D(H).gewerbe.fragebogenMonate} month, health insurer straight away. ${H.a('selbststaendig-machen', 'The timeline')} sets the dates.</li>
 </ol>
 <h2>What formation costs</h2>
-<p>The table sums up the typical cases. All amounts are computed with this site’s engine from the fee tables; the calculators on each page show every item.</p>
+<p>The table sums up the typical cases. All amounts are computed with this site’s calculators from the fee tables; the calculators on each page show every item.</p>
 ${kostenTabelle(H)}
 <p>The low figure for the UG stands out. It follows from an exception in the law: with the model protocol, the ${H.eur(D(H).notar.wertGesellschaftsvertragMin)} minimum value that the Court and Notary Fees Act otherwise sets for articles of association does not apply (${H.src('gnotkg107', '§ 107(1) GNotKG')}). The notary works from the real share capital, and with small capital the minimum fees apply. The register court fee, by contrast, is the same for a UG and a GmbH (${H.src('hreggebv', 'HRegGebV')}). In detail: ${H.a('ug-gruendung-kosten', 'UG formation cost')} and ${H.a('gmbh-gruendung-kosten', 'GmbH formation cost')}.</p>
 <h2>Germany, Austria and Switzerland compared</h2>

@@ -1,13 +1,13 @@
 /** Page holding-gruenden : impôt sur un dividende dans une Holding vs. en privé. */
 import { holding, DE } from '../engine';
-import { T, eur, pct, type L } from './_kit';
+import { T, eur, pct, type L, EX } from './_kit';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wie viel Steuer spart die Holding auf eine Dividende?', 'How much tax does a holding save on a dividend?'),
   cta: T(l, 'Was die GmbH-Gründung kostet', 'What forming a GmbH costs'),
   exemple: (v) => T(l, `Beispiel: ${eur(v.dividende, l)} Dividende, Hebesatz ${v.hebesatz} %, 100 % Beteiligung`, `Example: ${eur(v.dividende, l)} dividend, multiplier ${v.hebesatz}%, 100% stake`),
   inputs: [
-    { id: 'dividende', label: T(l, 'Ausschüttung der Tochter-GmbH', 'Dividend from the subsidiary'), def: 50000, unit: '€', max: 1000000000 },
+    { id: 'dividende', label: T(l, 'Ausschüttung der Tochter-GmbH', 'Dividend from the subsidiary'), def: EX.gewinn, unit: '€', max: 1000000000 },
     { id: 'hebesatz', label: T(l, 'Gewerbesteuer-Hebesatz der Holding', 'Trade tax multiplier of the holding'), def: 400, unit: '%', max: 1000 },
     { id: 'beteiligung', label: T(l, 'Beteiligung zu Jahresbeginn', 'Stake at the start of the year'), def: 3, options: [{ value: '1', label: T(l, 'unter 10 %', 'below 10%') }, { value: '2', label: T(l, '10 % bis unter 15 %', '10% to below 15%') }, { value: '3', label: T(l, '15 % oder mehr', '15% or more') }] },
   ],

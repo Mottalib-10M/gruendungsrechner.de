@@ -16,16 +16,16 @@ export default defineGuide({
   tool: 'mini',
   miniHref: 'gewerbe-abmelden',
   related: ['gewerbe-abmelden', 'kosten-gewerbeanmeldung', 'gewerbe-anmelden', 'handelsregistereintrag', 'gmbh-gruenden'],
-  sources: ['gewo14', 'gewHamburg', 'gewMuenchen', 'gewKoeln'],
+  sources: ['gewo14', 'gewMuenchen', 'gewKoeln', 'gewNrw'],
   de: {
     slug: 'gewerbe-ummelden',
     nav: 'Gewerbe ummelden',
     card: 'Umzug, neue Tätigkeit, neue Rechtsform: Ummeldung, Abmeldung oder neue Anmeldung?',
     title: 'Gewerbe ummelden 2026: Umzug, Tätigkeit, Rechtsform, Kosten',
-    description: 'Gewerbe ummelden 2026: welches Formular bei Umzug, neuer Tätigkeit oder Wechsel zur GmbH gilt und was die Ummeldung in Köln, München und Hamburg kostet.',
+    description: 'Gewerbe ummelden 2026: welches Formular bei Umzug, neuer Tätigkeit oder Wechsel zur GmbH gilt und was die Ummeldung in Köln und in München jeweils kostet.',
     h1: 'Gewerbe ummelden: welches Formular für Ihre Änderung?',
     intro: 'Wählen Sie, was sich ändert, und Ihre Stadt: der Rechner sagt, ob eine Ummeldung reicht oder ob Sie ab- und neu anmelden müssen.',
-    resume: (H) => `Ändert sich an Ihrem Gewerbe etwas Wesentliches, verlangt § 14 GewO eine neue Anzeige, und zwar gleichzeitig mit der Änderung. Die Gewerbeanzeigeverordnung kennt drei Vordrucke: die Anmeldung (GewA 1), die Ummeldung (GewA 2) und die Abmeldung (GewA 3). Eine Ummeldung genügt, wenn Sie innerhalb derselben Gemeinde umziehen, Ihre Tätigkeit wechseln oder ausdehnen, oder wenn sich der eingetragene Firmenname ändert. Ziehen Sie in eine andere Gemeinde, melden Sie bei der alten ab und bei der neuen an. Wechseln Sie die Rechtsform, etwa vom Einzelunternehmen zur GmbH, entsteht ein neuer Gewerbetreibender: Sie melden Ihr Einzelunternehmen ab, und die GmbH meldet ihr Gewerbe neu an. Die Ummeldung kostet in Köln ${H.spanne(H.M.ummeldeGebuehr('koeln'))}, in München ${H.spanne(H.M.ummeldeGebuehr('muenchen'))} und in Hamburg ${H.spanne(H.M.ummeldeGebuehr('hamburg'))}. Für Berlin, Stuttgart und Leipzig nennt die gelesene Seite keinen Betrag für die Ummeldung.`,
+    resume: (H) => `Ändert sich an Ihrem Gewerbe etwas Wesentliches, verlangt § 14 GewO eine neue Anzeige, und zwar gleichzeitig mit der Änderung. Die Gewerbeanzeigeverordnung kennt drei Vordrucke: die Anmeldung (GewA 1), die Ummeldung (GewA 2) und die Abmeldung (GewA 3). Eine Ummeldung genügt, wenn Sie innerhalb derselben Gemeinde umziehen, Ihre Tätigkeit wechseln oder ausdehnen, oder wenn sich der eingetragene Firmenname ändert. Ziehen Sie in eine andere Gemeinde, melden Sie bei der alten ab und bei der neuen an. Wechseln Sie die Rechtsform, etwa vom Einzelunternehmen zur GmbH, entsteht ein neuer Gewerbetreibender: Sie melden Ihr Einzelunternehmen ab, und die GmbH meldet ihr Gewerbe neu an. Die Ummeldung kostet in Köln ${H.spanne(H.M.ummeldeGebuehr('koeln'))} und in München ${H.spanne(H.M.ummeldeGebuehr('muenchen'))}. Für Berlin, Hamburg, Stuttgart und Leipzig nennt die gelesene Seite keinen Betrag für die Ummeldung.`,
     body: (H) => `<h2>Gewerbe ummelden: welche Änderung welche Anzeige auslöst</h2>
 ${H.table(['Änderung', 'Anzeige'], [
   ['Umzug in derselben Gemeinde', 'Ummeldung'],
@@ -52,10 +52,10 @@ ${tab(H, true)}
     nav: 'Change trade registration',
     card: 'Moving, new activity, new legal form: change notice, deregistration or a fresh registration?',
     title: 'Gewerbe ummelden 2026: change your trade registration',
-    description: 'Gewerbe ummelden in English: which form applies when you move, change activity or switch to a GmbH, and what a change costs in Cologne, Munich and Hamburg.',
+    description: 'Gewerbe ummelden in English: which form applies when you move, change activity or switch to a GmbH, and what a change costs in Cologne and in Munich today.',
     h1: 'Gewerbe ummelden: which form for your change?',
     intro: 'Gewerbe ummelden means changing your German trade registration. Choose what changes and your city: the calculator tells you whether a change notice is enough or whether you must close and register again.',
-    resume: (H) => `When something essential about your trade changes, s. 14 of the Trade Regulation Act requires a new notice, at the same time as the change. The Trade Notification Ordinance has three forms: registration (GewA 1), change (GewA 2) and deregistration (GewA 3). A change notice is enough if you move within the same municipality, change or extend your activity, or if your registered business name changes. If you move to another municipality, you deregister with the old one and register with the new one. If you change legal form, for instance from sole trader to GmbH, a new trader comes into being: you close your sole business and the GmbH registers its own trade. A change notice costs ${H.spanne(H.M.ummeldeGebuehr('koeln'))} in Cologne, ${H.spanne(H.M.ummeldeGebuehr('muenchen'))} in Munich and ${H.spanne(H.M.ummeldeGebuehr('hamburg'))} in Hamburg. For Berlin, Stuttgart and Leipzig the page we read gives no amount for a change notice, so we leave it open.`,
+    resume: (H) => `When something essential about your trade changes, s. 14 of the Trade Regulation Act requires a new notice, at the same time as the change. The Trade Notification Ordinance has three forms: registration (GewA 1), change (GewA 2) and deregistration (GewA 3). A change notice is enough if you move within the same municipality, change or extend your activity, or if your registered business name changes. If you move to another municipality, you deregister with the old one and register with the new one. If you change legal form, for instance from sole trader to GmbH, a new trader comes into being: you close your sole business and the GmbH registers its own trade. A change notice costs ${H.spanne(H.M.ummeldeGebuehr('koeln'))} in Cologne and ${H.spanne(H.M.ummeldeGebuehr('muenchen'))} in Munich. For Berlin, Hamburg, Stuttgart and Leipzig the page we read gives no amount for a change notice, so we leave it open.`,
     body: (H) => `<h2>Gewerbe ummelden: which change triggers which notice</h2>
 ${H.table(['Change', 'Notice'], [
   ['Moving within the same municipality', 'Change notice'],

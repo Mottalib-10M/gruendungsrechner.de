@@ -6,11 +6,11 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet Ihre GmbH oder AG in der Schweiz?', 'What will your GmbH or AG cost in Switzerland?'),
   cta: T(l, 'Wie viel Kapital Sie einzahlen', 'How much capital you pay in'),
-  exemple: (v) => T(l, `Beispiel: GmbH mit ${chf(v.kapital, l)} in Zürich`, `Example: GmbH with ${chf(v.kapital, l)} in Zurich`),
+  exemple: (v) => T(l, `Beispiel: ${chf(v.kapital, l)} Kapital`, `Example: ${chf(v.kapital, l)} capital`),
   inputs: [
-    { id: 'form', label: T(l, 'Rechtsform', 'Legal form'), def: 1, options: [{ value: '1', label: 'GmbH' }, { value: '2', label: 'AG' }] },
+    { id: 'form', label: T(l, 'Rechtsform', 'Legal form'), def: 0, choisir: T(l, 'Rechtsform wählen', 'Choose a legal form'), options: [{ value: '1', label: 'GmbH' }, { value: '2', label: 'AG' }] },
     { id: 'kapital', label: T(l, 'Stamm- oder Aktienkapital', 'Share capital'), def: EX.kapitalCH, unit: 'CHF', max: 1000000000 },
-    { id: 'kanton', label: T(l, 'Kanton', 'Canton'), def: EX.kanton, options: kantonOpts() },
+    { id: 'kanton', label: T(l, 'Kanton', 'Canton'), def: 0, choisir: T(l, 'Kanton wählen', 'Choose a canton'), options: kantonOpts() },
   ],
   run: (v) => {
     const k = kantonAusIndex(v.kanton) ?? 'zh', form = v.form === 2 ? 'ag' : 'gmbh';

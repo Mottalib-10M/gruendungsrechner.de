@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   cta: T(l, 'Welche Rechtsform passt?', 'Which legal form fits?'),
   exemple: T(l, 'Beispiel: zwei Gesellschafterinnen, Online-Beratung', 'Example: two partners, online consulting'),
   inputs: [
-    { id: 'zweck', label: T(l, 'Was hat die GbR vor?', 'What will the partnership do?'), def: 3, options: [{ value: '1', label: T(l, 'Grundstück oder Wohnung kaufen', 'Buy land or a flat') }, { value: '2', label: T(l, 'Anteile an einer GmbH oder KG halten', 'Hold shares in a GmbH or KG') }, { value: '3', label: T(l, 'Nichts davon (Büro, Praxis, Projekt)', 'None of these (office, practice, project)') }] },
+    { id: 'zweck', label: T(l, 'Was hat die GbR vor?', 'What will the partnership do?'), def: 0, choisir: T(l, 'Vorhaben wählen', 'Choose what it will do'), options: [{ value: '1', label: T(l, 'Grundstück oder Wohnung kaufen', 'Buy land or a flat') }, { value: '2', label: T(l, 'Anteile an einer GmbH oder KG halten', 'Hold shares in a GmbH or KG') }, { value: '3', label: T(l, 'Nichts davon (Büro, Praxis, Projekt)', 'None of these (office, practice, project)') }] },
     { id: 'gesellschafter', label: T(l, 'Gesellschafter', 'Partners'), def: 2, max: 100 },
   ],
   run: (v) => {
