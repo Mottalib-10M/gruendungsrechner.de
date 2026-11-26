@@ -52,7 +52,7 @@ export function nachweise(b: Branche) {
 export type Kammer = (typeof KAMMERN)[number];
 export const kammerAusIndex = (i: number): Kammer | undefined => KAMMERN[i - 1];
 export function ihkBeitrag(k: Kammer, gewinn: number, hr: boolean, jahr: number, gruender: boolean) {
-  const I = DE.ihk, K = I.kammern[k] as { name: string; nichtHR: Array<[number | null, number]>; hr: Array<[number | null, number]> | null; hrSpanne?: [number, number]; umlage: number };
+  const I = DE.ihk, K = I.kammern[k] as unknown as { name: string; nichtHR: Array<[number | null, number]>; hr: Array<[number | null, number]> | null; hrSpanne?: [number, number]; umlage: number };
   const g = Math.max(0, gewinn);
   if (!hr && g <= I.freiNichtHR) return { grund: 0, umlage: 0, summe: 0, befreit: 'klein' as const, grundSpanne: null as [number, number] | null };
   const gruenderFrei = gruender && !hr && g <= I.gruenderGewinnMax;

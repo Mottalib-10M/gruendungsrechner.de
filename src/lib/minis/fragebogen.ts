@@ -5,15 +5,15 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Fragebogen: bis wann, und Kleinunternehmer ankreuzen?', 'Tax questionnaire: deadline and small-business box'),
   cta: T(l, 'Ihr ganzer Fahrplan mit Daten', 'Your full dated timeline'),
-  exemple: (v) => T(l, `Beispiel: Start am 1. März ${v.jahr}, ${eur(v.umsatz, l)} Umsatz bis Jahresende`, `Example: starting 1 March ${v.jahr}, ${eur(v.umsatz, l)} turnover to year end`),
+  exemple: (v) => T(l, `Beispiel: Start am 1. März ${v.jahr}, ${eur(v.umsatzStart, l)} Umsatz bis Jahresende`, `Example: starting 1 March ${v.jahr}, ${eur(v.umsatzStart, l)} turnover to year end`),
   inputs: [
     { id: 'monat', label: T(l, 'Startmonat', 'Start month'), def: EX.startMonat, options: moisOptions(l) },
     { id: 'jahr', label: T(l, 'Jahr', 'Year'), def: EX.startJahr, options: jahrOptions() },
-    { id: 'umsatz', label: T(l, 'Umsatz vom Start bis 31. Dezember', 'Turnover from start to 31 December'), help: T(l, 'Ohne Umsatzsteuer, nicht auf zwölf Monate hochgerechnet.', 'Net of VAT, not annualised.'), def: 20000, unit: '€', max: 100000000 },
+    { id: 'umsatzStart', label: T(l, 'Umsatz vom Start bis 31. Dezember', 'Turnover from start to 31 December'), help: T(l, 'Ohne Umsatzsteuer, nicht auf zwölf Monate hochgerechnet.', 'Net of VAT, not annualised.'), def: EX.umsatzStart, unit: '€', max: 100000000 },
   ],
   run: (v) => {
     const start = isoAus(v.jahr, v.monat, 1), ende = fristEnde(start, DE.gewerbe.fragebogenMonate);
-    const ku = v.umsatz <= DE.ustg.kuVorjahr;
+    const ku = v.umsatzStart <= DE.ustg.kuVorjahr;
     return {
       head: [T(l, 'Fragebogen spätestens am', 'Questionnaire due by'), datum(ende, l)],
       rows: [

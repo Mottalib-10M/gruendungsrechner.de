@@ -1,14 +1,14 @@
 /** Page nebengewerbe-anmelden : contribution IHK (exonération ≤ 5 200 €, créateurs années 1-4). */
 import { ihkBeitrag, kammerAusIndex, DE } from '../engine';
-import { T, eur, type L, yesNoOpts } from './_kit';
+import { T, eur, type L, yesNoOpts, EX } from './_kit';
 import { kammerOpts } from './_opts';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Kostet mich das Nebengewerbe einen IHK-Beitrag?', 'Will my side business owe a chamber fee?'),
   cta: T(l, 'Gilt mein Nebengewerbe noch als nebenberuflich?', 'Does my side business still count as part-time?'),
-  exemple: (v) => T(l, `Beispiel: ${eur(v.gewinn, l)} Gewinn im Jahr neben dem Job, erstes Jahr, nicht im Handelsregister`, `Example: ${eur(v.gewinn, l)} profit a year next to a job, first year, not on the register`),
+  exemple: (v) => T(l, `Beispiel: ${eur(v.nebengewinn, l)} Gewinn im Jahr neben dem Job, erstes Jahr, nicht im Handelsregister`, `Example: ${eur(v.nebengewinn, l)} profit a year next to a job, first year, not on the register`),
   inputs: [
-    { id: 'gewinn', label: T(l, 'Gewinn aus dem Nebengewerbe im Jahr', 'Annual profit from the side business'), def: 8000, unit: '€', max: 10000000 },
+    { id: 'nebengewinn', label: T(l, 'Gewinn aus dem Nebengewerbe im Jahr', 'Annual profit from the side business'), def: EX.nebengewinn, unit: '€', max: 10000000 },
     { id: 'kammer', label: T(l, 'Ihre IHK (Industrie- und Handelskammer)', 'Your chamber of commerce (IHK)'), def: 0, choisir: T(l, 'IHK wählen', 'Choose your chamber'), options: kammerOpts() },
     { id: 'jahr', label: T(l, 'Geschäftsjahr seit der Eröffnung', 'Year since opening'), def: 1, options: [1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: n === 5 ? T(l, '5. oder später', '5th or later') : `${n}.` })) },
     { id: 'gruender', label: T(l, 'In den fünf Jahren davor ohne eigenen Betrieb und ohne Beteiligung über 10 %?', 'No own business and no stake over 10% in the five years before?'), def: 1, options: yesNoOpts(l), avance: true },
@@ -16,7 +16,7 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v) => {
     const k = kammerAusIndex(v.kammer) ?? 'koeln';
-    const b = ihkBeitrag(k, v.gewinn, v.hr === 1, v.jahr, v.gruender === 1);
+    const b = ihkBeitrag(k, v.nebengewinn, v.hr === 1, v.jahr, v.gruender === 1);
     const grund = b.grundSpanne ? `${eur(b.grundSpanne[0], l)} ${T(l, 'bis', 'to')} ${eur(b.grundSpanne[1], l)}` : eur(b.grund, l);
     return {
       head: [T(l, `IHK-Beitrag im Jahr (${DE.ihk.kammern[k].name})`, `Chamber fee per year (${DE.ihk.kammern[k].name})`), b.grundSpanne ? `${grund} + ${eur(b.umlage, l, 2)}` : eur(b.summe, l, 2)],

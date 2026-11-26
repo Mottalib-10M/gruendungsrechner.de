@@ -1,6 +1,6 @@
 /** Page gbr-gruenden : GbR simple ou eGbR, inscription exigée de fait, coût (notaire + registre). */
 import { eintragungPersGes } from '../engine';
-import { T, eur, type L } from './_kit';
+import { T, eur, type L, EX } from './_kit';
 import { postenRows, quellenNotar } from './_kosten';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
@@ -9,10 +9,10 @@ export default (l: L): MiniSpec => ({
   exemple: T(l, 'Beispiel: zwei Gesellschafterinnen, Online-Beratung', 'Example: two partners, online consulting'),
   inputs: [
     { id: 'zweck', label: T(l, 'Was hat die GbR vor?', 'What will the partnership do?'), def: 0, choisir: T(l, 'Vorhaben wählen', 'Choose what it will do'), options: [{ value: '1', label: T(l, 'Grundstück oder Wohnung kaufen', 'Buy land or a flat') }, { value: '2', label: T(l, 'Anteile an einer GmbH oder KG halten', 'Hold shares in a GmbH or KG') }, { value: '3', label: T(l, 'Nichts davon (Büro, Praxis, Projekt)', 'None of these (office, practice, project)') }] },
-    { id: 'gesellschafter', label: T(l, 'Gesellschafter', 'Partners'), def: 2, max: 100 },
+    { id: 'partner', label: T(l, 'Gesellschafter', 'Partners'), def: EX.partner, max: 100 },
   ],
   run: (v) => {
-    const k = eintragungPersGes(Math.max(2, v.gesellschafter));
+    const k = eintragungPersGes(Math.max(2, v.partner));
     const pflicht = v.zweck !== 3;
     return {
       head: [T(l, 'Eintragung als eGbR kostet', 'Registering as eGbR costs'), eur(k.gesamt, l, 2)],

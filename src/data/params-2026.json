@@ -944,7 +944,7 @@
     }
   },
   "exemple": {
-    "_regle": "Ein Beispiel für die ganze Website (MASTERFACTORY §9.3): eine Gründerin allein, Online-Beratung (Gewerbe), Start 1.3.2027 in Köln; als Gesellschaft UG mit 1.000 € oder GmbH mit 25.000 €, eine Gesellschafterin und Geschäftsführerin, Musterprotokoll, Bargründung; 60.000 € Umsatz und 30.000 € Gewinn im Jahr. AT: Wien; CH: Zürich.",
+    "_regle": "Ein Beispiel für die ganze Website (MASTERFACTORY §9.3): eine Gründerin allein, Online-Beratung (Gewerbe), Start 1.3.2027 in Köln; als Gesellschaft UG mit 1.000 € oder GmbH mit 25.000 €, eine Gesellschafterin und Geschäftsführerin, Musterprotokoll, Bargründung; 60.000 € Umsatz und 30.000 € Gewinn im Jahr. AT: Wien; CH: Zürich. Eigene Lagen: partner = Gesellschafter einer GbR (mindestens zwei), umsatzStart = Umsatz vom Start bis Jahresende, nebengewinn = Gewinn eines Nebengewerbes. Kanton und IHK werden nicht vorbelegt (Auswahl per Knopf).",
     "description": {
       "de": "Beispiel: Gründerin allein, Online-Beratung in Köln, Start am 1. März 2027, 60.000 € Umsatz im Jahr",
       "en": "Example: one founder, online consulting in Cologne, starting 1 March 2027, €60,000 turnover a year"
@@ -963,8 +963,9 @@
       "muster": 1,
       "online": 0,
       "sach": 0,
-      "kanton": 1,
-      "kammer": 3
+      "partner": 2,
+      "umsatzStart": 20000,
+      "nebengewinn": 8000
     }
   }
 }

@@ -24,7 +24,7 @@ Portrait : Sabine, 45 ans, employée de bureau à Munich (30 h par semaine), à 
 ```
 --neuf '/de/|cliquer=[data-mini=wegweiser] fieldset:nth-of-type(1) button:nth-of-type(1)|cliquer=[data-mini=wegweiser] fieldset:nth-of-type(2) button:nth-of-type(1)|cliquer=[data-mini=wegweiser] fieldset:nth-of-type(3) button:nth-of-type(1)|cliquer=[data-mini=wegweiser] fieldset:nth-of-type(4) button:nth-of-type(1)'
 '/de/kosten-gewerbeanmeldung/|choisir=#outil-gewerbekosten-stadt=3|cliquer=[data-mini=gewerbekosten] [data-boutons] button:nth-of-type(1)'
-'/de/nebengewerbe-anmelden/|taper=#outil-ihkbeitrag-gewinn=6000|cliquer=[data-mini=ihkbeitrag] [data-boutons] button:nth-of-type(1)'
+'/de/nebengewerbe-anmelden/|taper=#outil-ihkbeitrag-nebengewinn=6000|cliquer=[data-mini=ihkbeitrag] [data-boutons] button:nth-of-type(1)'
 ```
 Attendu : accueil « Einzelunternehmen », 1. Gewerbeamt, 2. Finanzamt, lien « Ihr Fahrplan mit Daten » ; Gewerbeanmeldung in München « 50 € bis 60 € » ; IHK-Beitrag « 0,00 € », alerte « Befreit als Existenzgründer im 1. und 2. Jahr ».
 
