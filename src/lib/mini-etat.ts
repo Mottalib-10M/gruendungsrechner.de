@@ -113,7 +113,9 @@ export const boutonExemple = (champs: MiniInput[], touched: Record<string, boole
  *  ligne) ; `siens` vide : tout est l'exemple (mention d'exemple) ; `exemples` vide : tout est repris (`reprises`). */
 export function originesValeurs(champs: MiniInput[], touched: Record<string, boolean>, reprises: string[], parLecteur: Record<string, boolean>): { siens: MiniInput[]; exemples: MiniInput[] } | null {
   if (!reprises.length && !resultatExemple(touched)) return null;
-  const ex = champs.filter(exemplaire), sien = (i: MiniInput) => reprises.includes(i.id) || !!parLecteur[i.id];
+  const sien = (i: MiniInput) => reprises.includes(i.id) || !!parLecteur[i.id];
+  // Site (défaut D8) : un choix `choisir` repris de l'adresse est aussi « Ihre Angabe » (Fahrplan ?art=2 restait annoncé « Beispielzahlen »).
+  const ex = champs.filter((i) => exemplaire(i) || sien(i));
   return { siens: ex.filter(sien), exemples: ex.filter((i) => !sien(i)) };
 }
 /** Couleurs des tons (AVANT-APRES-3 §2), en hex : les sites n'ont pas tous la palette verte / ambre / rouge de Tailwind.

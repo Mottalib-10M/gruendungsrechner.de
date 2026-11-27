@@ -1,0 +1,10 @@
+/de/ {"ex":[],"ton":[],"rep":[],"choixEx":0,"parEx":[],"exTexteVisible":0} console propre
+/de/freiberufler-anmelden/ {"ex":["Beispiel: Journalistin, Start am 1. März 2027. Ändern Sie die Angaben, um Ihr eigenes Ergebnis zu sehen."],"ton":["Ja/rgb(22, 101, 52)"],"rep":["Freiberuflich rgb(22, 101, 52)"],"choixEx":0,"parEx":["2027"],"exTexteVisible":0} console propre
+/de/kosten-gewerbeanmeldung/?form=1&stadt=3&online=0 {"ex":["Ihre Angabe: Stadt: München. Noch Beispielwert: Online anmelden? Nein."],"ton":[],"rep":[],"choixEx":0,"parEx":["Nein"],"exTexteVisible":0} console propre
+/de/ug-gruendung-kosten/?gesellschafter=2 {"ex":["Ihre Angabe: Gesellschafter: 2. Noch Beispielwerte: Stammkapital der UG: 1.000 € · Gründung mit Musterprotokoll? Ja · Beurkundung per Video?"],"ton":[],"rep":[],"choixEx":0,"parEx":["Ja","Nein"],"exTexteVisible":0} console propre
+/de/selbststaendig-machen/?art=2 {"ex":["Beispielzahlen. Ändern Sie die Angaben, um Ihr eigenes Ergebnis zu sehen."],"ton":[],"rep":[],"choixEx":0,"parEx":["2027"],"exTexteVisible":0} console propre
+/de/nebenberuflich-selbststaendig/ {"ex":["Beispiel: Job 30 Stunden mit 2.800 € brutto, daneben 10 Stunden selbstständig. Ändern Sie die Angaben, um Ihr eigenes Ergebnis zu sehen."],"ton":["Ja/rgb(22, 101, 52)"],"rep":["Nebenberuflich rgb(22, 101, 52)"],"choixEx":0,"parEx":["Nein"],"exTexteVisible":0} console propre
+/de/kleingewerbe-anmelden/ {"ex":["Beispiel: 60.000 € Umsatz, 30.000 € Gewinn, ohne Angestellte. Ändern Sie die Angaben, um Ihr eigenes Ergebnis zu sehen."],"ton":[],"rep":["Kleingewerbe rgb(17, 17, 17)"],"choixEx":0,"parEx":["Nein, einfach"],"exTexteVisible":0} console propre
+/de/gewerbe-anmelden/ {"ex":["Beispiel: Online-Beratung. Ändern Sie die Angaben, um Ihr eigenes Ergebnis zu sehen."],"ton":[],"rep":[],"choixEx":0,"parEx":[],"exTexteVisible":0} console propre
+/en/freelancer-registration/ {"ex":["Example: journalist starting 1 March 2027. Change the answers to see your own result."],"ton":["Yes/rgb(22, 101, 52)"],"rep":["Liberal profession rgb(22, 101, 52)"],"choixEx":0,"parEx":["2027"],"exTexteVisible":0} console propre
+messages console : 0

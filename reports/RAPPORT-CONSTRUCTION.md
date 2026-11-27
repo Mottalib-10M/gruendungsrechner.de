@@ -189,3 +189,10 @@ Défauts de factory : aucun nouveau. Rappel : `libelles-trame.ts` « (Beispielwe
 ## Reproches du tour 03 traités (allègement, aucun fait nouveau)
 Délais « nach Beginn » (BG § 192 SGB VII, Fragebogen § 138 AO) ; Krankenkasse « Bescheid geben, sobald Sie beginnen » ; ELSTER « das Portal des Finanzamts » ; ligne IHK de l'accueil raccourcie ; « (5 von 6 Städten mit Betrag) » retiré ; Musterprotokoll à deux : alerte (§ 2 Abs. 1a GmbHG, déjà dans l'aide) ; Fahrplan « Freier Beruf » avec Übersetzerin ; Berufskammer sans la phrase IHK ; rubrique « Start » → « Erste Schritte ».
 Contrôles : tsc 0, vitest 309/309, build OK, check:statique 0.
+
+## Passage navigateur 1 (2d20553) : code 1
+- check:navigateur 0 défaut (layout, contraste, saisie…), erreurs JS 0.
+- ANOMALIE : `cliquer=[data-mini=fahrplan] [data-choix="2027"]` après `choisir=…monat=2` : écran inchangé. **Défaut D8 de `test-naif/captures.mjs` l. 184** : un bouton `data-par-exemple` n'est jamais « déjà choisi », même quand la mention est déjà partie (autre champ touché sur la carte) ; le clic ne change alors que l'attribut, invisible. Il faudrait aussi regarder `[data-exemple]` / `resultatExemple`. Contourné dans le site : 2027 cliqué avant le mois.
+- Vu : bouton 2027 enfoncé à l'arrivée sans « Beispiel: » (06) ; mention partie au clic sur ce même bouton (09) ; verdict d'exemple « Freiberuflich » sous la mention ; pastille « JA » verte lisible ; ligne « Ihre Angabe: … Noch Beispielwerte: … » (10, 11).
+- Écart de charte (site, pas D8) : `global.css` l. 151 colore tout `p.text-3xl` du mini en brun #7A4E00, donc une réponse neutre en text-3xl (Kleingewerbe) ressemblait au ton « attention ». Corrigé (d494809) : réponse sans `data-ton` en #111.
+- Passage 2 lancé (d494809), avec `?form=1&stadt=3&online=0` pour voir la ligne « reprises » entière.
