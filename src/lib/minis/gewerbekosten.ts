@@ -2,10 +2,12 @@
 import { anmeldeGebuehr, stadtAusIndex, stadt, P } from '../engine';
 import { T, spanne, type L, EX } from './_kit';
 import { stadtOpts } from './_opts';
+import { pfad } from './_schritte';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet die Gewerbeanmeldung in Ihrer Stadt?', 'What does trade registration cost in your city?'),
   cta: T(l, 'Muss ich überhaupt anmelden?', 'Do I need to register at all?'),
+  ensuite: { texte: T(l, 'Melden Sie das Gewerbe gleichzeitig mit dem Beginn beim Gewerbeamt der Gemeinde an, in der der Betrieb sitzt.', 'Register the trade at the same time as you start, at the trade office of the municipality where the business is based.'), lien: [T(l, 'Fahrplan mit Daten →', 'Dated timeline →'), pfad(l, 'selbststaendig-machen', 'self-employment-timeline', 'art=1')] },
   exemple: T(l, 'Beispiel: Anmeldung in Köln', 'Example: registering in Cologne'),
   inputs: [
     { id: 'stadt', label: T(l, 'Stadt', 'City'), def: EX.stadt, options: stadtOpts() },

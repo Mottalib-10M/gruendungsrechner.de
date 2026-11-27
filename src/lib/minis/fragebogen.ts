@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Fragebogen: bis wann, und Kleinunternehmer ankreuzen?', 'Tax questionnaire: deadline and small-business box'),
   cta: T(l, 'Ihr ganzer Fahrplan mit Daten', 'Your full dated timeline'),
+  ensuite: { texte: T(l, 'Schicken Sie den Fragebogen zur steuerlichen Erfassung über ELSTER, bis zum Datum oben; das ELSTER-Konto vorher beantragen (Freischaltung per Post).', 'Send the tax registration questionnaire via ELSTER by the date above; apply for the ELSTER account beforehand (activation by post).') },
   exemple: (v) => T(l, `Beispiel: Start am 1. März ${v.jahr}, ${eur(v.umsatzStart, l)} Umsatz bis Jahresende`, `Example: starting 1 March ${v.jahr}, ${eur(v.umsatzStart, l)} turnover to year end`),
   inputs: [
     { id: 'monat', label: T(l, 'Startmonat', 'Start month'), def: EX.startMonat, options: moisOptions(l) },

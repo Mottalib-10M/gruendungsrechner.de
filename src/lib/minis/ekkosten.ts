@@ -3,10 +3,12 @@ import { anmeldeGebuehr, eintragungEk, stadtAusIndex, stadt } from '../engine';
 import { T, eur, spanne, type L, yesNoOpts, EX } from './_kit';
 import { stadtOpts } from './_opts';
 import { postenRows, quellenNotar } from './_kosten';
+import { pfad } from './_schritte';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet Ihr Einzelunternehmen, mit oder ohne e.K.?', 'What does your sole trader business cost, with or without e.K.?'),
   cta: T(l, 'Kleingewerbe oder Kaufmann?', 'Small trader or merchant?'),
+  ensuite: { texte: T(l, 'Melden Sie das Gewerbe am ersten Tag beim Gewerbeamt an; danach binnen eines Monats den Fragebogen ans Finanzamt.', 'Register the trade on day one at the trade office; then send the tax questionnaire within one month.'), lien: [T(l, 'Fahrplan mit Daten →', 'Dated timeline →'), pfad(l, 'selbststaendig-machen', 'self-employment-timeline', 'art=1')] },
   exemple: T(l, 'Beispiel: Gründerin in Köln, ohne Handelsregister', 'Example: founder in Cologne, not on the register'),
   inputs: [
     { id: 'stadt', label: T(l, 'Stadt', 'City'), def: EX.stadt, options: stadtOpts() },

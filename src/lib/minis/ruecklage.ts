@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'In wie vielen Jahren wird Ihre UG zur GmbH?', 'How many years until your UG can become a GmbH?'),
   cta: T(l, 'Was die UG-Gründung kostet', 'What forming a UG costs'),
+  ensuite: { texte: T(l, 'Stellen Sie in jedem Jahresabschluss ein Viertel des Jahresüberschusses in die gesetzliche Rücklage ein.', 'In every set of annual accounts, put a quarter of the annual surplus into the statutory reserve.') },
   exemple: (v) => T(l, `Beispiel: ${eur(v.start, l)} Stammkapital, ${eur(v.ueberschuss, l)} Jahresüberschuss`, `Example: ${eur(v.start, l)} share capital, ${eur(v.ueberschuss, l)} annual surplus`),
   inputs: [
     { id: 'start', label: T(l, 'Stammkapital bei Gründung', 'Share capital at formation'), def: EX.kapitalUG, unit: '€', max: DE.gmbh.stammkapitalMin - 1 },

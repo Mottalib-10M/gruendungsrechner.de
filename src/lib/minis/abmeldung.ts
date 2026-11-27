@@ -6,6 +6,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Gewerbe aufgeben: was bis wann?', 'Closing your trade: what, by when?'),
   cta: T(l, 'Ummelden statt abmelden?', 'Change instead of close?'),
+  ensuite: { texte: T(l, 'Melden Sie das Gewerbe beim Gewerbeamt Ihrer Gemeinde ab (Formular GewA 3), gleichzeitig mit der Aufgabe.', 'Deregister the trade at your municipality’s trade office (form GewA 3) at the same time as you stop.') },
   exemple: T(l, 'Beispiel: Aufgabe am 1. des Monats in Köln', 'Example: closing on the 1st of the month in Cologne'),
   inputs: [
     { id: 'tag', label: T(l, 'Letzter Tag der Tätigkeit', 'Last day of trading'), def: 30, max: 31 },

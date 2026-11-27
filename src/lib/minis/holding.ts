@@ -1,10 +1,12 @@
 /** Page holding-gruenden : impôt sur un dividende dans une Holding vs. en privé. */
 import { holding, DE } from '../engine';
 import { T, eur, pct, type L, EX } from './_kit';
+import { pfad } from './_schritte';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wie viel Steuer spart die Holding auf eine Dividende?', 'How much tax does a holding save on a dividend?'),
   cta: T(l, 'Was die GmbH-Gründung kostet', 'What forming a GmbH costs'),
+  ensuite: { texte: T(l, 'Die Holding ist selbst eine GmbH oder UG: rechnen Sie ihre Gründungskosten beim Notar und Register.', 'The holding is itself a GmbH or UG: work out its notary and register costs.'), lien: [T(l, 'GmbH-Gründungskosten →', 'GmbH formation costs →'), pfad(l, 'gmbh-gruendung-kosten', 'gmbh-formation-cost')] },
   exemple: (v) => T(l, `Beispiel: ${eur(v.dividende, l)} Dividende, Hebesatz ${v.hebesatz} %, 100 % Beteiligung`, `Example: ${eur(v.dividende, l)} dividend, multiplier ${v.hebesatz}%, 100% stake`),
   inputs: [
     { id: 'dividende', label: T(l, 'Ausschüttung der Tochter-GmbH', 'Dividend from the subsidiary'), def: EX.gewinn, unit: '€', max: 1000000000 },

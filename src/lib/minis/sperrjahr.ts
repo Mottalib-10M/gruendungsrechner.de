@@ -6,6 +6,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Ab wann darf die GmbH verteilen und gelöscht werden?', 'When can the GmbH distribute and be struck off?'),
   cta: T(l, 'Kosten der Auflösung im Register', 'Register costs of dissolution'),
+  ensuite: { texte: T(l, 'Bis zu diesem Datum nichts an die Gesellschafter auszahlen; danach Restvermögen verteilen und das Ende der Liquidation zum Register anmelden.', 'Pay nothing out to the shareholders before this date; then distribute what is left and file the end of liquidation with the register.') },
   exemple: T(l, 'Beispiel: Aufruf an die Gläubiger am 1. März 2027 veröffentlicht', 'Example: creditors’ notice published on 1 March 2027'),
   inputs: [
     { id: 'land', label: T(l, 'Land', 'Country'), def: 0, choisir: T(l, 'Land wählen', 'Choose a country'), options: landOpts(l) },

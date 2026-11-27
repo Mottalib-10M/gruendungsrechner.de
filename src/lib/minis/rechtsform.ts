@@ -1,10 +1,12 @@
 /** Page firma-gruenden : forme juridique en Allemagne et son capital minimum (aucun coût détaillé). */
 import { rechtsform, DE } from '../engine';
 import { T, eur, type L, yesNoOpts } from './_kit';
+import { pfad } from './_schritte';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Welche Rechtsform passt zu Ihnen?', 'Which legal form suits you?'),
   cta: T(l, 'Gründungskosten der UG', 'UG formation costs'),
+  ensuite: { texte: T(l, 'Rechnen Sie die Gründungskosten dieser Rechtsform aus.', 'Work out the formation costs of this legal form.'), lien: [T(l, 'Kosten der Gewerbeanmeldung →', 'Trade registration costs →'), pfad(l, 'kosten-gewerbeanmeldung', 'trade-registration-cost')] },
   exemple: T(l, 'Beispiel: Gründerin allein, ohne Haftungsbeschränkung, kleiner Betrieb', 'Example: one founder, unlimited liability, small business'),
   inputs: [
     { id: 'gruender', label: T(l, 'Gründerinnen und Gründer', 'Founders'), def: 1, max: 50 },
@@ -18,9 +20,10 @@ export default (l: L): MiniSpec => ({
     const kap: Record<string, string> = { eu: T(l, 'kein Kapital', 'no capital'), ek: T(l, 'kein Kapital', 'no capital'), gbr: T(l, 'kein Kapital', 'no capital'), ohg: T(l, 'kein Kapital', 'no capital'), ug: T(l, 'ab 1 €, voll einzahlen', 'from €1, paid in full'), gmbh: `${eur(DE.gmbh.stammkapitalMin, l)}, ${T(l, 'davon mindestens', 'at least')} ${eur(DE.gmbh.einzahlungGesamtMin, l)} ${T(l, 'vorab', 'up front')}` };
     return {
       verdict: true,
-      head: [T(l, 'Passende Rechtsform', 'Suitable legal form'), T(l, ...name[f])],
+      reponse: T(l, ...name[f]),
+      head: [T(l, 'Mindestkapital', 'Minimum capital'), kap[f]],
+      ensuite: f === 'ug' ? { texte: T(l, 'Rechnen Sie Notar und Register der UG aus.', 'Work out the UG’s notary and register costs.'), lien: [T(l, 'UG-Kosten →', 'UG costs →'), pfad(l, 'ug-gruendung-kosten', 'ug-formation-cost', `gesellschafter=${Math.min(3, Math.max(1, v.gruender))}`)] } : f === 'gmbh' ? { texte: T(l, 'Rechnen Sie Notar und Register der GmbH aus.', 'Work out the GmbH’s notary and register costs.'), lien: [T(l, 'GmbH-Kosten →', 'GmbH costs →'), pfad(l, 'gmbh-gruendung-kosten', 'gmbh-formation-cost', `gesellschafter=${Math.max(1, v.gruender)}`)] } : f === 'gbr' ? { texte: T(l, 'Prüfen Sie, ob Ihre GbR ins Gesellschaftsregister muss.', 'Check whether your partnership must be registered.'), lien: [T(l, 'GbR gründen →', 'Set up a GbR →'), pfad(l, 'gbr-gruenden', 'gbr-partnership-registration')] } : f === 'ek' ? { texte: T(l, 'Rechnen Sie Gewerbeanmeldung und Eintrag als e.K. aus.', 'Work out trade registration and the e.K. entry.'), lien: [T(l, 'Kosten mit e.K. →', 'Costs with e.K. →'), pfad(l, 'einzelunternehmen-gruenden', 'sole-trader-cost', 'ek=1')] } : undefined,
       rows: [
-        [T(l, 'Mindestkapital', 'Minimum capital'), kap[f]],
         [T(l, 'Haftung', 'Liability'), f === 'ug' || f === 'gmbh' ? T(l, 'nur das Gesellschaftsvermögen', 'company assets only') : T(l, 'unbeschränkt, auch privat', 'unlimited, including private assets')],
         [T(l, 'Notar nötig', 'Notary needed'), f === 'ug' || f === 'gmbh' || f === 'ek' || f === 'ohg' ? T(l, 'ja', 'yes') : T(l, 'nein', 'no')],
       ],

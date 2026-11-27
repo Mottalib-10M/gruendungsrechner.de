@@ -6,6 +6,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Muss Ihre GbR ins Gesellschaftsregister?', 'Must your partnership be registered?'),
   cta: T(l, 'Welche Rechtsform passt?', 'Which legal form fits?'),
+  ensuite: { texte: T(l, 'Lassen Sie die Anmeldung zum Gesellschaftsregister beim Notar beglaubigen, bevor die GbR ein Grundstück oder Anteile erwirbt.', 'Have the partnership register filing certified by a notary before the partnership acquires land or shares.') },
   exemple: T(l, 'Beispiel: zwei Gesellschafterinnen, Online-Beratung', 'Example: two partners, online consulting'),
   inputs: [
     { id: 'zweck', label: T(l, 'Was hat die GbR vor?', 'What will the partnership do?'), def: 0, choisir: T(l, 'Vorhaben wählen', 'Choose what it will do'), options: [{ value: '1', label: T(l, 'Grundstück oder Wohnung kaufen', 'Buy land or a flat') }, { value: '2', label: T(l, 'Anteile an einer GmbH oder KG halten', 'Hold shares in a GmbH or KG') }, { value: '3', label: T(l, 'Nichts davon (Büro, Praxis, Projekt)', 'None of these (office, practice, project)') }] },

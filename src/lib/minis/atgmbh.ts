@@ -5,6 +5,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet die GmbH in Österreich beim Firmenbuch?', 'What does an Austrian GmbH cost at the company register?'),
   cta: T(l, 'Stammkapital in DE, AT und CH', 'Share capital in DE, AT and CH'),
+  ensuite: { texte: T(l, `Mit NeuFöG: das bestätigte Formular muss spätestens ${AT.neufoegFrist} Tage nach dem Antrag beim Firmenbuchgericht sein, sonst werden die Gebühren erhoben.`, `With NeuFöG: the confirmed form must reach the register court no later than ${AT.neufoegFrist} days after the application, or the fees are charged.`) },
   exemple: T(l, 'Beispiel: Gründerin allein in Wien, NeuFöG, elektronisch', 'Example: one founder in Vienna, NeuFöG, electronic'),
   inputs: [
     { id: 'weg', label: T(l, 'Gründungsweg', 'Route'), def: 0, choisir: T(l, 'Gründungsweg wählen', 'Choose a route'), options: [{ value: '1', label: T(l, 'Vereinfacht (ohne Notariatsakt)', 'Simplified (no notarial deed)') }, { value: '2', label: T(l, 'Mit Notariatsakt', 'With notarial deed') }] },

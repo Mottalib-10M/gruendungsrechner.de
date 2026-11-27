@@ -2,10 +2,12 @@
 import { chGruendung, kantonAusIndex, CH } from '../engine';
 import { T, chf, spanne, type L, EX } from './_kit';
 import { kantonOpts } from './_opts';
+import { pfad } from './_schritte';
 import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet Ihre GmbH oder AG in der Schweiz?', 'What will your GmbH or AG cost in Switzerland?'),
   cta: T(l, 'Wie viel Kapital Sie einzahlen', 'How much capital you pay in'),
+  ensuite: { texte: T(l, 'Zahlen Sie die Einlagen vor der Gründung auf ein Sperrkonto ein; danach öffentliche Beurkundung beim Notar und Eintrag ins Handelsregister.', 'Pay the contributions into a blocked account before formation; then the notarial deed and the commercial register entry.'), lien: [T(l, 'Wie viel Kapital Sie einzahlen →', 'How much capital you pay in →'), pfad(l, 'stammkapital-gmbh', 'gmbh-share-capital-payment', 'land=3')] },
   exemple: (v) => T(l, `Beispiel: ${chf(v.kapital, l)} Kapital`, `Example: ${chf(v.kapital, l)} capital`),
   inputs: [
     { id: 'form', label: T(l, 'Rechtsform', 'Legal form'), def: 0, choisir: T(l, 'Rechtsform wählen', 'Choose a legal form'), options: [{ value: '1', label: 'GmbH' }, { value: '2', label: 'AG' }] },

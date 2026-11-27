@@ -11,6 +11,7 @@ const LIB: Record<string, [string, string]> = {
 export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet die Eintragung oder Änderung?', 'What does the entry or change cost?'),
   cta: T(l, 'GmbH auflösen: das Sperrjahr', 'Dissolving a GmbH: the blocking year'),
+  ensuite: { texte: T(l, 'Lassen Sie die Anmeldung beim Notar beglaubigen; die Kosten oben enthalten Beglaubigung und Datenübermittlung ans Registergericht.', 'Have the filing certified by a notary; the costs above include certification and data transfer to the register court.') },
   exemple: (v) => T(l, `Beispiel: Geschäftsführerwechsel, ${eur(v.kapital, l)} Stammkapital`, `Example: change of director, ${eur(v.kapital, l)} share capital`),
   inputs: [
     { id: 'art', label: T(l, 'Was soll eingetragen werden?', 'What is to be registered?'), def: 1, options: SPAETER.map((a, i) => ({ value: String(i + 1), label: T(l, ...LIB[a]) })) },

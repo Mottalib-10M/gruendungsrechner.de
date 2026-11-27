@@ -6,6 +6,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Kostet mich das Nebengewerbe einen IHK-Beitrag?', 'Will my side business owe a chamber fee?'),
   cta: T(l, 'Gilt mein Nebengewerbe noch als nebenberuflich?', 'Does my side business still count as part-time?'),
+  ensuite: { texte: T(l, 'Sie müssen nichts beantragen: das Gewerbeamt informiert die IHK, die sich dann bei Ihnen meldet.', 'You do not need to apply: the trade office informs the chamber, which then contacts you.') },
   exemple: (v) => T(l, `Beispiel: ${eur(v.nebengewinn, l)} Gewinn im Jahr neben dem Job, erstes Jahr, nicht im Handelsregister`, `Example: ${eur(v.nebengewinn, l)} profit a year next to a job, first year, not on the register`),
   inputs: [
     { id: 'nebengewinn', label: T(l, 'Gewinn aus dem Nebengewerbe im Jahr', 'Annual profit from the side business'), def: EX.nebengewinn, unit: '€', max: 10000000 },
@@ -22,6 +23,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, `IHK-Beitrag im Jahr (${DE.ihk.kammern[k].name})`, `Chamber fee per year (${DE.ihk.kammern[k].name})`), b.grundSpanne ? `${grund} + ${eur(b.umlage, l, 2)}` : eur(b.summe, l, 2)],
       rows: [
         [T(l, 'Grundbeitrag', 'Basic fee'), grund],
+        ...(b.befreit === 'gruender12' ? [[T(l, 'Ab dem 3. Jahr (gleicher Gewinn)', 'From year 3 (same profit)'), (() => { const d = ihkBeitrag(k, v.nebengewinn, v.hr === 1, 3, v.gruender === 1); return d.grundSpanne ? `${eur(d.grundSpanne[0], l)} ${T(l, 'bis', 'to')} ${eur(d.grundSpanne[1], l)}` : eur(d.summe, l, 2); })()]] as Array<[string, string]> : []),
         [T(l, `Umlage (Gewinn über ${eur(DE.ihk.freibetragUmlage, l)})`, `Levy (profit above ${eur(DE.ihk.freibetragUmlage, l)})`), eur(b.umlage, l, 2)],
       ],
       alert: b.befreit === 'klein' ? T(l, `Befreit: nicht eingetragen und Gewinn bis ${eur(DE.ihk.freiNichtHR, l)}.`, `Exempt: not registered and profit up to ${eur(DE.ihk.freiNichtHR, l)}.`) : b.befreit === 'gruender12' ? T(l, 'Befreit als Existenzgründer im 1. und 2. Jahr.', 'Exempt as a new founder in years 1 and 2.') : b.befreit === 'gruender34' ? T(l, 'Im 3. und 4. Jahr nur Grundbeitrag, keine Umlage.', 'Years 3 and 4: basic fee only, no levy.') : undefined,

@@ -6,6 +6,7 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Wie viel Stammkapital zahlen Sie vor dem Eintrag ein?', 'How much share capital do you pay in before registration?'),
   cta: T(l, 'Gründungskosten der GmbH', 'GmbH formation costs'),
+  ensuite: { texte: T(l, 'Zahlen Sie diesen Betrag ein, bevor die Gesellschaft zum Register angemeldet wird.', 'Pay in this amount before the company is filed for registration.') },
   exemple: (v) => T(l, `Beispiel: Mindestkapital, ${v.gesellschafter} Gesellschafterin`, `Example: minimum capital, ${v.gesellschafter} shareholder`),
   inputs: [
     { id: 'land', label: T(l, 'Land', 'Country'), def: 0, choisir: T(l, 'Land wählen', 'Choose a country'), options: landOpts(l) },
