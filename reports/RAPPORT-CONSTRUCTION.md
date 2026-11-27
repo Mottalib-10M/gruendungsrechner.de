@@ -142,3 +142,31 @@ Notes : Sabine 7/6/7, Jonas 8/7/7, Helga 7/7/7 → 7,3 / 6,7 / 7,0 (tour 01 : 7,
 - `src/lib/mini-etat.ts`, `choixPresse` : une valeur venue de l'adresse (ou une année d'exemple) n'enfonce pas le bouton ; seul « Beispiel: 2 » s'affiche. Les 3 testeurs doutent que le résultat soit le leur, même quand la réponse de l'accueil a été reprise.
 - `src/lib/libelles-trame.ts`, `plusDeReglages` : « (Beispielwerte) » fait lire tout le calcul comme un exemple.
 - Le test `tests/trame-2026-11-27.test.ts` ne lit les specs qu'avec `KINDS()` ; il passe aussi quand l'étape suivante est fixe alors que la réponse change (rien ne l'oblige à suivre la réponse).
+
+---
+
+# Portage des correctifs D3 et D4 (factory du 27/11) — 2026-11-27 soir
+
+État : portage commité (825d700), passage navigateur + captures code 0 (`reports/logs/passage-tour03.log`), tour 03 lancé (3 testeurs opus).
+
+## Fichiers de trame (base `banc-D/_trame` 6910dfa, trame `_trame` = banc 3072a6b, vérifié identique)
+- Copiés (site = base) : `mini-etat.ts`, `mini-types.ts`, `libelles-trame.ts`, `MiniSimAutonome.tsx`, `Exemple.astro`, `check-saisie.mjs`, `gen-legal-pages.py`, tests 26c et 27 ; nouveaux : `exemple-page.ts`, tests 27b et 27c.
+- Fusion trois voies : `kit.tsx` (sans conflit), `MiniSim.tsx` (1 conflit : verdict tu, couleur navy-700 du site gardée), `PageLayout.astro` (1 conflit : prop `hero`, date en navy-700 du site gardée).
+- Points D4 à la main : aucune clé `remember` dans le site (rien à aligner) ; aucune date stockée en jours ; pas de `<Exemple>` (rien à passer `enLigne`).
+
+## Specs et pages
+- Étape suivante par issue : `hauptberuflich` (3 étapes : nebenberuflich / Kasse prüft / hauptberuflich, tirées du texte sourcé de la page, § 5 Abs. 5 SGB V) ; `ummeldung` (GewA 2 / GewA 3 + GewA 1 / nouvelle anmeldung, § 14 GewO, GewAnzV, texte de la page).
+- `_schritte` : démarches dans l'ordre des échéances (Gewerbeamt, Krankenkasse, BG 1 semaine, Finanzamt 1 mois, Kammer). Fahrplan et Freiberufler (sans Gewerbe) : étape suivante = BG à sa date, puis Fragebogen.
+- Accueil : une seule sortie (le lien du « Nächster Schritt » ; `go` retiré) ; UG : ligne « Zusammen, je nach Stadt » (notaire + registre + Gewerbeanmeldung des villes lues) ; Nebengewerbe : IHK avec l'exonération des créateurs (§ 3 Abs. 3 IHKG, params `gruenderGewinnMax`) ; « 5 von 6 Städten mit Betrag ».
+- UG (page) : ligne « Zusammen mit der Gewerbeanmeldung » ; chapeau et résumé : 449,94 € « eine Gründerin allein », 530,86 € « zu zweit » (moteur).
+- IHK (page) : ligne « Im 1. Jahr zusammen mit der Gewerbeanmeldung in <ville> » si la ville de la chambre a un montant lu (München, Köln).
+- Contrôles : build 74 pages, tsc 0, vitest 285/285, check:statique 0.
+
+## Vu au navigateur (captures du tour 03)
+- D3 : boutons repris de l'adresse enfoncés, sans « Beispiel » : « Ich allein » (10), « 2 » associés (13), « Freier Beruf » (15). Restent en exemple (normal) : Musterprotokoll « Beispiel: Ja », Geschäftsjahr « Beispiel: 1. ».
+- Ordre BG 8.2 avant Finanzamt 1.3 ; étape suivante BG d'abord ; totaux affichés (UG 561,86 € bis 590,86 € ; IHK 1re année München 50 € bis 60 €).
+
+## Tour 03 (commit 825d700)
+Notes : Sabine 7/6/7, Jonas 8/7/7, Helga 8/7/8 → 7,7 / 6,7 / 7,3 (tour 02 : 7,3 / 6,7 / 7,0). **Non validé** (check-test-naif : Facilité 6,7 < 7). Arrêt : aucune correction après le tour.
+Reproches principaux restants : (1) champs laissés à l'exemple sans bouton enfoncé (« Beispiel: Ja/1./2027 », dessin en attente d'AVANT-APRES-2) ; (2) pas de ville sur l'accueil ni sur la page UG, donc fourchettes au lieu d'un montant ; (3) jargon (ELSTER, BG sans nom, IHK, §) et texte long sous l'outil de l'accueil.
+Défauts de factory : aucun nouveau. Rappel : `libelles-trame.ts` « (Beispielwerte) » ; débordement des replis ouverts non contrôlé par check-layout.

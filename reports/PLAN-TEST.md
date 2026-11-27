@@ -75,3 +75,13 @@ Attendu :
 - Cas 1 : accueil « Nebengewerbe (Einzelunternehmen) », ligne « Gewerbeanmeldung, je nach Stadt (5 Städte gelesen) : 15 € bis 112 € », 5 démarches (Gewerbeamt, Finanzamt, Berufsgenossenschaft, Krankenkasse, IHK-Beitrag 0 € bis 5.200 €), étape suivante « Nebengewerbe anmelden » ; Gewerbeanmeldung München « 50 € bis 60 € » (forme reprise de l'adresse) ; IHK 0,00 € « Befreit als Existenzgründer… », ligne « Ab dem 3. Jahr ».
 - Cas 2 : accueil « UG oder GmbH », « Notar und Handelsregister (UG, 1.000 € Stammkapital, zwei Gesellschafter) : 530,86 € » ; page UG avec 2 associés repris : 530,86 €, libellé « Notar und Handelsregister Ihrer UG », note « Dazu kommen… ».
 - Cas 3 : accueil « Freier Beruf, allein », « Gewerbeanmeldung : keine, also 0 € », mêmes 5 démarches ; Fahrplan (Freier Beruf repris) : 1. Februar 2027, BG bis 8. Februar 2027, Fragebogen bis 1. März 2027, étape suivante ELSTER ; Freiberufler : « Freiberuflich », Fragebogen bis 1. März 2027.
+
+---
+
+# Mise à jour du 2026-11-27 soir (correctifs D3 et D4, tour 03)
+Commande : `reports/logs/lancer-tour03.sh` (mêmes gestes que le tour 02, `--sans-statique`, dossier `test-naif-2026-11-27-tour03`).
+Attendu en plus du tour 02 :
+- Boutons repris de l'adresse **enfoncés**, sans « Beispiel: … » dessous : `?form=1` (Gewerbeanmeldung, « Ich allein »), `?gesellschafter=2` (UG), `?art=2` (Fahrplan, « Freier Beruf »).
+- Démarches dans l'ordre des échéances : Gewerbeamt, Krankenkasse, Berufsgenossenschaft, Finanzamt, Kammer.
+- Accueil : une seule sortie, le lien du « Nächster Schritt » (cas 1 « Betrag für Ihre Stadt », cas 2 « UG-Kosten mit Ihren Angaben », cas 3 « Fahrplan mit Daten ») ; cas 1 : IHK « … als Existenzgründer … im 1. und 2. Jahr 0 € bis 25.000 € Gewinn », « 5 von 6 Städten mit Betrag » ; cas 2 : ligne « Zusammen, je nach Stadt ».
+- Cas 1 IHK : ligne « Im 1. Jahr zusammen mit der Gewerbeanmeldung in München » ; cas 2 UG : ligne « Zusammen mit der Gewerbeanmeldung, je nach Stadt », chapeau « … allein …, 530,86 € zu zweit » ; cas 3 Fahrplan : étape suivante « Bis 8. Februar 2027 … Berufsgenossenschaft … ».
