@@ -6,11 +6,12 @@ import { T, datum, type L } from './_kit';
 export type Kammer = 'ihk' | 'hwk' | 'beruf' | 'keine' | 'frei';
 export function schritteDE(l: L, o: { gewerbe: boolean; kammer: Kammer; start?: string }): Array<[string, string]> {
   const s = o.start, bg = s ? plusTage(s, DE.gewerbe.berufsgenossenschaftTage) : '', fb = s ? fristEnde(s, DE.gewerbe.fragebogenMonate) : '';
+  // Ordre des échéances (testeurs du 27/11 : BG le 8.2 listée après le Finanzamt le 1.3) : délais fixes, l'ordre vaut pour toute date.
   const rows: Array<[string, string]> = [
     [T(l, 'Gewerbeamt', 'Trade office'), !o.gewerbe ? T(l, 'keine Anmeldung', 'no registration') : s ? T(l, `Anmeldung am ${datum(s, l)}`, `register on ${datum(s, l)}`) : T(l, 'Anmeldung am ersten Tag', 'register on day one')],
-    [T(l, 'Finanzamt (Fragebogen)', 'Tax office (questionnaire)'), s ? T(l, `bis ${datum(fb, l)}`, `by ${datum(fb, l)}`) : T(l, 'binnen eines Monats', 'within one month')],
-    [T(l, 'Berufsgenossenschaft (Unfallversicherung)', 'Accident insurer (Berufsgenossenschaft)'), `${s ? T(l, `bis ${datum(bg, l)}`, `by ${datum(bg, l)}`) : T(l, 'binnen einer Woche', 'within one week')}${o.gewerbe ? T(l, ' (durch die Gewerbeanzeige erledigt)', ' (covered by the trade notice)') : T(l, ' (selbst melden)', ' (report it yourself)')}`],
     [T(l, 'Krankenkasse', 'Health insurer'), T(l, 'Änderung sofort mitteilen', 'report the change straight away')],
+    [T(l, 'Berufsgenossenschaft (Unfallversicherung)', 'Accident insurer (Berufsgenossenschaft)'), `${s ? T(l, `bis ${datum(bg, l)}`, `by ${datum(bg, l)}`) : T(l, 'binnen einer Woche', 'within one week')}${o.gewerbe ? T(l, ' (durch die Gewerbeanzeige erledigt)', ' (covered by the trade notice)') : T(l, ' (selbst melden)', ' (report it yourself)')}`],
+    [T(l, 'Finanzamt (Fragebogen)', 'Tax office (questionnaire)'), s ? T(l, `bis ${datum(fb, l)}`, `by ${datum(fb, l)}`) : T(l, 'binnen eines Monats', 'within one month')],
   ];
   const k: Record<Kammer, [string, string, string, string]> = {
     ihk: ['IHK (Industrie- und Handelskammer)', 'meldet sich von selbst: das Gewerbeamt informiert sie', 'Chamber of commerce (IHK)', 'contacts you itself: the trade office informs it'],

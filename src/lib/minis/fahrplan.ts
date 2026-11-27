@@ -1,5 +1,5 @@
 /** Page selbststaendig-machen : calendrier daté à partir de la date de début. */
-import { fristEnde, isoAus, DE } from '../engine';
+import { fristEnde, plusTage, isoAus, DE } from '../engine';
 import { schritteDE, pfad } from './_schritte';
 import { T, datum, moisOptions, jahrOptions, type L, EX } from './_kit';
 import type { MiniSpec } from '../mini-types';
@@ -22,7 +22,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, gew ? 'Erster Schritt am' : 'Tätigkeitsbeginn am', gew ? 'First step on' : 'Start of work on'), datum(start, l)],
       rows,
       go: gew ? undefined : [T(l, 'Wo Freiberufler sich melden →', 'Where freelancers register →'), pfad(l, 'freiberufler-anmelden', 'freelancer-registration')],
-      ensuite: gew ? undefined : { texte: T(l, `Den Fragebogen zur steuerlichen Erfassung schicken Sie über ELSTER ans Finanzamt, bis ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)}.`, `Send the tax registration questionnaire to the tax office via ELSTER by ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)}.`), lien: [T(l, 'Fragebogen und Kleinunternehmer →', 'Questionnaire and small-business scheme →'), pfad(l, 'kleinunternehmer-anmelden', 'tax-registration-questionnaire')] },
+      ensuite: gew ? undefined : { texte: T(l, `Bis ${datum(plusTage(start, DE.gewerbe.berufsgenossenschaftTage), l)} melden Sie sich selbst bei der Berufsgenossenschaft (Unfallversicherung); den Fragebogen zur steuerlichen Erfassung schicken Sie bis ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)} über ELSTER ans Finanzamt.`, `By ${datum(plusTage(start, DE.gewerbe.berufsgenossenschaftTage), l)}, report to the accident insurer (Berufsgenossenschaft) yourself; send the tax registration questionnaire via ELSTER to the tax office by ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)}.`), lien: [T(l, 'Fragebogen und Kleinunternehmer →', 'Questionnaire and small-business scheme →'), pfad(l, 'kleinunternehmer-anmelden', 'tax-registration-questionnaire')] },
       sources: T(l, '§ 14 GewO; § 192 Abs. 1 und 4 SGB VII; § 138 Abs. 1b und 4 AO.', 's. 14 GewO; s. 192(1), (4) SGB VII; s. 138(1b), (4) AO.'),
     };
   },

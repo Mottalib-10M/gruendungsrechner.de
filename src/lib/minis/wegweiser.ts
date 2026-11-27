@@ -1,6 +1,7 @@
-/** Accueil : quelle forme, quelles démarches (la liste unique de `_schritte`), et le montant tiré des paramètres ;
+/** Une seule sortie sous chaque résultat : le lien de « Nächster Schritt » (testeurs du 27/11 : deux liens concurrents).
+ *  Accueil : quelle forme, quelles démarches (la liste unique de `_schritte`), et le montant tiré des paramètres ;
  *  les liens reprennent les réponses par l'adresse (testeurs du 27/11 : « aucun montant », « tout ressaisir »). */
-import { gruendungKapGes, atGmbh, atEintragung, DE, AT, CH } from '../engine';
+import { gruendungKapGes, atGmbh, atEintragung, DE, AT, CH, STAEDTE } from '../engine';
 import { T, eur, chf, type L, EX } from './_kit';
 import { landOpts } from './_opts';
 import { kurzRows } from './_kosten';
@@ -30,10 +31,10 @@ export default (l: L): MiniSpec => ({
           rows: [
             ...kurzRows(k, l),
             [T(l, 'Gewerbeamt', 'Trade office'), T(l, `Anmeldung nach dem Eintrag, je nach Stadt ${bis(g.von, g.bis)}${frei ? ' (als Gesellschaft auch bei freiem Beruf)' : ''}`, `register after the entry, ${bis(g.von, g.bis)} depending on the city${frei ? ' (a company registers even in a liberal profession)' : ''}`)],
+            [T(l, 'Zusammen, je nach Stadt', 'Total, depending on the city'), `${eur(k.gesamt + g.von, l, 2)} ${T(l, 'bis', 'to')} ${eur(k.gesamt + g.bis, l, 2)}`],
           ],
           note: T(l, 'Das Stammkapital ist kein Kostenpunkt: es bleibt Vermögen der UG. Ihr eigenes Kapital und die Zahl der Gesellschafter tragen Sie auf der nächsten Seite ein.', 'The share capital is not a cost: it stays with the UG. Enter your own capital and number of shareholders on the next page.'),
-          go: [T(l, 'UG-Kosten mit Ihren Angaben →', 'UG costs with your details →'), pfad(l, 'ug-gruendung-kosten', 'ug-formation-cost', `gesellschafter=${n}`)],
-          ensuite: { texte: T(l, 'Das Stammkapital der UG zahlen Sie voll ein, bevor die Anmeldung zum Register geht.', 'Pay in the UG’s share capital in full before the register filing goes in.'), lien: [T(l, 'Wie viel vorher einzahlen →', 'How much to pay in first →'), pfad(l, 'stammkapital-gmbh', 'gmbh-share-capital-payment', 'land=1')] },
+          ensuite: { texte: T(l, 'Rechnen Sie mit Ihrem Stammkapital nach; das Stammkapital der UG zahlen Sie voll ein, bevor die Anmeldung zum Register geht.', 'Work it out with your own share capital; pay in the UG’s share capital in full before the register filing goes in.'), lien: [T(l, 'UG-Kosten mit Ihren Angaben →', 'UG costs with your details →'), pfad(l, 'ug-gruendung-kosten', 'ug-formation-cost', `gesellschafter=${n}`)] },
         };
       }
       const fahrplan = (art: number) => ({ texte: T(l, 'Tragen Sie Ihr Startdatum ein: der Fahrplan nennt jede Frist mit Datum.', 'Enter your start date: the timeline gives every deadline as a date.'), lien: [T(l, 'Fahrplan mit Daten →', 'Dated timeline →'), pfad(l, 'selbststaendig-machen', 'self-employment-timeline', `art=${art}`)] as [string, string] });
@@ -41,18 +42,16 @@ export default (l: L): MiniSpec => ({
         reponse: mehr ? T(l, 'Freier Beruf, zu mehreren (GbR)', 'Liberal profession, with partners (GbR)') : T(l, 'Freier Beruf, allein', 'Liberal profession, on your own'),
         head: [T(l, 'Gewerbeanmeldung', 'Trade registration'), T(l, 'keine, also 0 €', 'none, so €0')],
         rows: schritteDE(l, { gewerbe: false, kammer: 'frei' }),
-        go: [T(l, 'Wo Freiberufler sich melden →', 'Where freelancers register →'), pfad(l, 'freiberufler-anmelden', 'freelancer-registration')],
         ensuite: fahrplan(2),
       };
       const g = mehr ? gewerbeSpanne('persges', 2) : gewerbeSpanne('person');
       const rows = schritteDE(l, { gewerbe: true, kammer: v.art === 2 ? 'hwk' : 'ihk' });
-      if (neben && v.art !== 2) rows[rows.length - 1] = [T(l, 'IHK-Beitrag', 'Chamber fee (IHK)'), T(l, `0 € bei Gewinn bis ${eur(DE.ihk.freiNichtHR, l)} im Jahr (ohne Handelsregister)`, `€0 with profit up to ${eur(DE.ihk.freiNichtHR, l)} a year (not on the register)`)];
+      if (neben && v.art !== 2) rows[rows.length - 1] = [T(l, 'IHK-Beitrag', 'Chamber fee (IHK)'), T(l, `ohne Handelsregister 0 € bei Gewinn bis ${eur(DE.ihk.freiNichtHR, l)} im Jahr; als Existenzgründer (5 Jahre ohne eigenen Betrieb) im 1. und 2. Jahr 0 € bis ${eur(DE.ihk.gruenderGewinnMax, l)} Gewinn`, `not on the register: €0 with profit up to ${eur(DE.ihk.freiNichtHR, l)} a year; as a new founder (no business of your own for 5 years) €0 in years 1 and 2 up to ${eur(DE.ihk.gruenderGewinnMax, l)} profit`)];
       return {
         reponse: mehr ? T(l, 'GbR', 'Civil-law partnership (GbR)') : neben ? T(l, 'Nebengewerbe (Einzelunternehmen)', 'Side business (sole trader)') : T(l, 'Einzelunternehmen', 'Sole trader'),
-        head: [T(l, `Gewerbeanmeldung${mehr ? ' für zwei Gesellschafter' : ''}, je nach Stadt (${g.staedte} Städte gelesen)`, `Trade registration${mehr ? ' for two partners' : ''}, depending on the city (${g.staedte} cities read)`), bis(g.von, g.bis)],
+        head: [T(l, `Gewerbeanmeldung${mehr ? ' für zwei Gesellschafter' : ''}, je nach Stadt (${g.staedte} von ${STAEDTE.length} Städten mit Betrag)`, `Trade registration${mehr ? ' for two partners' : ''}, depending on the city (${g.staedte} of ${STAEDTE.length} cities with an amount)`), bis(g.von, g.bis)],
         rows,
-        go: [T(l, 'Betrag für Ihre Stadt →', 'Amount for your city →'), pfad(l, 'kosten-gewerbeanmeldung', 'trade-registration-cost', `form=${mehr ? 2 : 1}`)],
-        ensuite: neben ? { texte: T(l, 'Neben dem Job: ob ein IHK-Beitrag anfällt und was für die Krankenkasse zählt.', 'Next to a job: whether a chamber fee is due and what counts for health insurance.'), lien: [T(l, 'Nebengewerbe anmelden →', 'Register a side business →'), pfad(l, 'nebengewerbe-anmelden', 'side-business-chamber-fee')] } : fahrplan(1),
+        ensuite: { texte: neben ? T(l, 'Melden Sie das Nebengewerbe am ersten Tag beim Gewerbeamt Ihrer Gemeinde an; das Gewerbeamt informiert die IHK.', 'Register the side business at your municipality’s trade office on day one; the trade office informs the chamber.') : T(l, 'Am ersten Tag melden Sie das Gewerbe beim Gewerbeamt Ihrer Gemeinde an.', 'On day one, register the trade at your municipality’s trade office.'), lien: [T(l, 'Betrag für Ihre Stadt →', 'Amount for your city →'), pfad(l, 'kosten-gewerbeanmeldung', 'trade-registration-cost', `form=${mehr ? 2 : 1}`)] },
       };
     }
     if (land === 2) {

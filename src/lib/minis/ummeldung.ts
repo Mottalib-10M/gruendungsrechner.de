@@ -28,9 +28,16 @@ export default (l: L): MiniSpec => ({
     const rows: Array<[string, string]> = [[T(l, `Gebühr in ${d.name}`, `Fee in ${d.name}`), spanne(kosten, l)]];
     if (fall.f === 'abAn') rows.push([T(l, 'Abmeldung bei der alten Gemeinde', 'Deregistration with the old municipality'), T(l, 'Gebühr dort erfragen', 'ask there for the fee')]);
     if (fall.f === 'neu') rows.push([T(l, `Abmeldung des alten Betriebs in ${d.name}`, `Closing the old business in ${d.name}`), spanne(abmeldeGebuehr(s), l)]);
+    // Étape suivante par issue (§ 14 Abs. 1 GewO, GewAnzV) : même délai, démarche différente.
+    const ensuite = { texte: fall.f === 'um'
+      ? T(l, `Geben Sie die Ummeldung (GewA 2) beim Gewerbeamt ${d.name} ab, gleichzeitig mit der Änderung.`, `Hand in the change notice (GewA 2) at the ${d.name} trade office, at the same time as the change.`)
+      : fall.f === 'abAn'
+        ? T(l, `Melden Sie bei der alten Gemeinde ab (GewA 3) und beim Gewerbeamt ${d.name} an (GewA 1), gleichzeitig mit dem Umzug.`, `Deregister with the old municipality (GewA 3) and register at the ${d.name} trade office (GewA 1), at the same time as the move.`)
+        : T(l, `Melden Sie das Einzelunternehmen ab (GewA 3); die Gesellschaft meldet ihr Gewerbe beim Gewerbeamt ${d.name} neu an (GewA 1).`, `Deregister the sole business (GewA 3); the company registers its own trade at the ${d.name} trade office (GewA 1).`) };
     return {
       verdict: true,
       reponse: head,
+      ensuite,
       head: rows[0],
       rows: rows.slice(1),
       alert: fall.f === 'neu' ? T(l, 'Eine neue Rechtsform ist ein neuer Gewerbetreibender: der alte meldet ab (GewA 3), die Gesellschaft meldet an (GewA 1).', 'A new legal form is a new trader: the old one deregisters (GewA 3), the company registers (GewA 1).') : undefined,

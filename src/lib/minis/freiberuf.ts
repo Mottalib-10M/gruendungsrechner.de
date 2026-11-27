@@ -1,5 +1,5 @@
 /** Page freiberufler-anmelden : Katalogberuf / ähnlicher Beruf / Gewerbe, organismes à prévenir, date du Fragebogen. */
-import { fristEnde, isoAus, DE } from '../engine';
+import { fristEnde, plusTage, isoAus, DE } from '../engine';
 import { schritteDE, pfad } from './_schritte';
 import { T, datum, moisOptions, jahrOptions, type L, EX } from './_kit';
 import type { MiniSpec } from '../mini-types';
@@ -32,7 +32,7 @@ export default (l: L): MiniSpec => ({
       reponse: head,
       head: [T(l, 'Fragebogen ans Finanzamt', 'Tax questionnaire'), T(l, `bis ${frist}`, `by ${frist}`)],
       rows,
-      ensuite: b.k === 'gewerbe' ? { texte: T(l, 'Am ersten Tag melden Sie das Gewerbe beim Gewerbeamt Ihrer Gemeinde an.', 'On day one, register the trade at your municipality’s trade office.'), lien: [T(l, 'Was die Anmeldung kostet →', 'What registration costs →'), pfad(l, 'kosten-gewerbeanmeldung', 'trade-registration-cost', 'form=1')] } : undefined,
+      ensuite: b.k === 'gewerbe' ? { texte: T(l, 'Am ersten Tag melden Sie das Gewerbe beim Gewerbeamt Ihrer Gemeinde an.', 'On day one, register the trade at your municipality’s trade office.'), lien: [T(l, 'Was die Anmeldung kostet →', 'What registration costs →'), pfad(l, 'kosten-gewerbeanmeldung', 'trade-registration-cost', 'form=1')] } : { texte: T(l, `Bis ${datum(plusTage(isoAus(v.jahr, v.monat, 1), DE.gewerbe.berufsgenossenschaftTage), l)} melden Sie sich selbst bei der Berufsgenossenschaft (Unfallversicherung); den Fragebogen zur steuerlichen Erfassung schicken Sie bis ${datum(fristEnde(isoAus(v.jahr, v.monat, 1), DE.gewerbe.fragebogenMonate), l)} über ELSTER ans Finanzamt.`, `By ${datum(plusTage(isoAus(v.jahr, v.monat, 1), DE.gewerbe.berufsgenossenschaftTage), l)}, report to the accident insurer (Berufsgenossenschaft) yourself; send the tax registration questionnaire via ELSTER to the tax office by ${datum(fristEnde(isoAus(v.jahr, v.monat, 1), DE.gewerbe.fragebogenMonate), l)}.`), lien: [T(l, 'Fragebogen und Kleinunternehmer →', 'Questionnaire and small-business scheme →'), pfad(l, 'kleinunternehmer-anmelden', 'tax-registration-questionnaire')] },
       alert: b.k === 'aehnlich' ? T(l, 'Das Finanzamt prüft, ob Ausbildung und Tätigkeit einem Katalogberuf gleichen; ohne Studium oder gleichwertiges Wissen wird es ein Gewerbe.', 'The tax office checks whether training and work match a listed profession; without a degree or equivalent knowledge it is a trade.') : undefined,
       sources: T(l, '§ 18 Abs. 1 Nr. 1 EStG; § 138 Abs. 1, 1b, 4 AO; § 2 Abs. 1 IHKG.', 's. 18(1) no. 1 EStG; s. 138(1), (1b), (4) AO; s. 2(1) IHKG.'),
     };
