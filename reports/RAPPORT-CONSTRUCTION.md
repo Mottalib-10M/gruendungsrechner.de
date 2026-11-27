@@ -170,3 +170,22 @@ Notes : Sabine 7/6/7, Jonas 8/7/7, Helga 7/7/7 → 7,3 / 6,7 / 7,0 (tour 01 : 7,
 Notes : Sabine 7/6/7, Jonas 8/7/7, Helga 8/7/8 → 7,7 / 6,7 / 7,3 (tour 02 : 7,3 / 6,7 / 7,0). **Non validé** (check-test-naif : Facilité 6,7 < 7). Arrêt : aucune correction après le tour.
 Reproches principaux restants : (1) champs laissés à l'exemple sans bouton enfoncé (« Beispiel: Ja/1./2027 », dessin en attente d'AVANT-APRES-2) ; (2) pas de ville sur l'accueil ni sur la page UG, donc fourchettes au lieu d'un montant ; (3) jargon (ELSTER, BG sans nom, IHK, §) et texte long sous l'outil de l'accueil.
 Défauts de factory : aucun nouveau. Rappel : `libelles-trame.ts` « (Beispielwerte) » ; débordement des replis ouverts non contrôlé par check-layout.
+
+---
+
+# Portage D5 à D8 (copie banc-D/_trame 5bb4402) — pilote D7/D8 — 2026-11-27 soir
+
+État (en cours) : portage commité 2d20553 ; passage navigateur + captures tour 04 lancé (`reports/logs/lancer-tour04.sh`, script de la copie, verrou `~/Documents/GitHub/.playwright.lock` via `banc-D/_trame/avec-verrou-playwright.sh`, identique à celui de `_trame`).
+
+## Fichiers (base de fusion 3072a6b = D4, dernier porté)
+- Copiés (site = base) : `.gitignore` (+ `__pycache__/`, 15 .pyc retirés de l'index), `check-trame.py`, `MiniSimAutonome.tsx`, `exemple-page.ts`, `libelles-trame.ts`, `mini-etat.ts`, `mini-types.ts`, tests 27, 27b, 27c, testeurs-naifs ×2 ; nouveaux : tests 27d, 27e, 27f.
+- Fusion : `kit.tsx` sans conflit ; `MiniSim.tsx` 3 conflits (repli D6, `Lignes fort` D5) → trame, avec le navy-700 du site au lieu de navy-600.
+- Contournement retiré : aucun (le site n'avait pas copié l'assouplissement de la l. 84 ; test 27 = trame).
+
+## À la main
+- `ton` : freiberuf (favorable / attention / defavorable), hauptberuflich (nebenberuflich favorable, hauptberuflich defavorable, Einzelfall et vermutet attention), anzeigepflicht / kaufmann / erlaubnis / einzelfirma : attention sur l'obligation ; pas de ton sur « Nein, kein Gewerbe », « Keine Erlaubnis », « Kleingewerbe », « freiwillig » (la pastille « Ja » contredirait le texte), ni sur les recommandations de forme (wegweiser, rechtsform, ugodergmbh) ni sur ummeldung.
+- Verdicts d'exemple désormais visibles sous la mention : einzelfirma-schweiz, firma-gruenden, freiberufler, kleingewerbe, nebenberuflich (relus : vrais pour l'exemple).
+- `choixPresse` / `data-choix-exemple` : aucun usage propre au site.
+## Reproches du tour 03 traités (allègement, aucun fait nouveau)
+Délais « nach Beginn » (BG § 192 SGB VII, Fragebogen § 138 AO) ; Krankenkasse « Bescheid geben, sobald Sie beginnen » ; ELSTER « das Portal des Finanzamts » ; ligne IHK de l'accueil raccourcie ; « (5 von 6 Städten mit Betrag) » retiré ; Musterprotokoll à deux : alerte (§ 2 Abs. 1a GmbHG, déjà dans l'aide) ; Fahrplan « Freier Beruf » avec Übersetzerin ; Berufskammer sans la phrase IHK ; rubrique « Start » → « Erste Schritte ».
+Contrôles : tsc 0, vitest 309/309, build OK, check:statique 0.
