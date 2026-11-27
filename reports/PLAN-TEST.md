@@ -53,3 +53,25 @@ Attendu : accueil « Einzelunternehmen », 1. Finanzamt (Fragebogen binnen eines
 
 ## Non fait ici (interdit par le brief de relecture)
 Aucune capture, aucun Playwright, aucun `check:navigateur` : les sélecteurs ci-dessus sont déduits du HTML produit (`dist/`), pas essayés dans un navigateur. Premier geste à vérifier au lancement : `fieldset:nth-of-type(n)` dans `[data-mini=wegweiser]`.
+
+
+---
+
+# Mise à jour du 2026-11-27 (correctif D porté, tour 02)
+
+Commande (port `auto`, un `--neuf` par persona, dans l'ordre des testeurs 1, 2, 3) :
+```
+bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh . auto reports/test-naif-2026-11-27-tour02/captures --langue=de-DE --site=gruendungsrechner.de \
+ /de/ /de/kosten-gewerbeanmeldung/ /de/ug-gruendung-kosten/ /de/selbststaendig-machen/ /de/freiberufler-anmelden/ /de/gmbh-gruenden-oesterreich/ /de/schweizer-gmbh-gruenden/ \
+ --neuf '/de/|W1=1|W2=1|W3=1|W4=1|W5=2' '/de/kosten-gewerbeanmeldung/?form=1|choisir=#outil-gewerbekosten-stadt=3' '/de/nebengewerbe-anmelden/|taper=#outil-ihkbeitrag-nebengewinn=6000|cliquer=[data-mini=ihkbeitrag] fieldset:nth-of-type(1) [data-choix="1"]' \
+ --neuf '/de/|W1=1|W2=1|W3=2|W4=2' '/de/ug-gruendung-kosten/?gesellschafter=2|taper=#outil-ugkosten-kapital=2000' \
+ --neuf '/de/|W1=1|W2=3|W3=1|W4=1' '/de/selbststaendig-machen/?art=2|choisir=#outil-fahrplan-monat=2|cliquer=[data-mini=fahrplan] [data-choix="2027"]' '/de/freiberufler-anmelden/|choisir=#outil-freiberuf-beruf=4|choisir=#outil-freiberuf-monat=2'
+```
+`Wn=k` ci-dessus = `cliquer=[data-mini=wegweiser] fieldset:nth-of-type(n) [data-choix="k"]` (écrit en entier dans la commande lancée).
+Accueil : 1 pays (1 DE), 2 activité (1 Handel/Dienstleistung, 3 Freier Beruf), 3 seul / à plusieurs, 4 responsabilité (1 Nein, 2 Ja), 5 « Neben einem Job? » (n'apparaît qu'en DE, sans responsabilité limitée, hors Freier Beruf ; 2 = Ja).
+Les liens du résultat reprennent les réponses par l'adresse : `?form=1` (Gewerbeanmeldung), `?gesellschafter=2` (UG), `?art=2` (Fahrplan) ; les cas suivent ces liens.
+
+Attendu :
+- Cas 1 : accueil « Nebengewerbe (Einzelunternehmen) », ligne « Gewerbeanmeldung, je nach Stadt (5 Städte gelesen) : 15 € bis 112 € », 5 démarches (Gewerbeamt, Finanzamt, Berufsgenossenschaft, Krankenkasse, IHK-Beitrag 0 € bis 5.200 €), étape suivante « Nebengewerbe anmelden » ; Gewerbeanmeldung München « 50 € bis 60 € » (forme reprise de l'adresse) ; IHK 0,00 € « Befreit als Existenzgründer… », ligne « Ab dem 3. Jahr ».
+- Cas 2 : accueil « UG oder GmbH », « Notar und Handelsregister (UG, 1.000 € Stammkapital, zwei Gesellschafter) : 530,86 € » ; page UG avec 2 associés repris : 530,86 €, libellé « Notar und Handelsregister Ihrer UG », note « Dazu kommen… ».
+- Cas 3 : accueil « Freier Beruf, allein », « Gewerbeanmeldung : keine, also 0 € », mêmes 5 démarches ; Fahrplan (Freier Beruf repris) : 1. Februar 2027, BG bis 8. Februar 2027, Fragebogen bis 1. März 2027, étape suivante ELSTER ; Freiberufler : « Freiberuflich », Fragebogen bis 1. März 2027.
