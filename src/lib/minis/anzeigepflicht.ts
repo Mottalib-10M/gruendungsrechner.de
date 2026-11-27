@@ -19,6 +19,7 @@ export default (l: L): MiniSpec => ({
     const wo: Record<string, [string, string]> = { freiberuf: ['Finanzamt (Fragebogen), gegebenenfalls Berufskammer', 'Tax office (questionnaire), possibly your professional chamber'], landwirtschaft: ['Finanzamt, landwirtschaftliche Berufsgenossenschaft', 'Tax office, agricultural accident insurer'], vermietung: ['Finanzamt mit der Steuererklärung', 'Tax office through your tax return'], hobby: ['Niemand, solange es privat und gelegentlich bleibt', 'Nobody, as long as it stays private and occasional'] };
     return {
       verdict: true,
+      ton: ja ? 'attention' : undefined,
       reponse: ja ? T(l, 'Ja, Gewerbe anmelden', 'Yes, register a trade') : T(l, 'Nein, kein Gewerbe', 'No, not a trade'),
       head: ja ? [T(l, 'Wann', 'When'), T(l, 'gleichzeitig mit dem Beginn, nicht vorher und nicht später', 'at the same time as you start, not before, not after')] : [T(l, 'Stattdessen melden Sie sich bei', 'Instead you report to'), T(l, ...(wo[t] ?? wo.hobby))],
       ensuite: ja ? undefined : t === 'freiberuf' ? { texte: T(l, 'Freier Beruf: Fragebogen ans Finanzamt binnen eines Monats nach dem Start.', 'Liberal profession: tax questionnaire within one month of starting.'), lien: [T(l, 'Wo Freiberufler sich melden →', 'Where freelancers register →'), pfad(l, 'freiberufler-anmelden', 'freelancer-registration')] } : { texte: T(l, ...(wo[t] ?? wo.hobby)) },

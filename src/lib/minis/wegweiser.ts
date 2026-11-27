@@ -1,7 +1,7 @@
 /** Une seule sortie sous chaque résultat : le lien de « Nächster Schritt » (testeurs du 27/11 : deux liens concurrents).
  *  Accueil : quelle forme, quelles démarches (la liste unique de `_schritte`), et le montant tiré des paramètres ;
  *  les liens reprennent les réponses par l'adresse (testeurs du 27/11 : « aucun montant », « tout ressaisir »). */
-import { gruendungKapGes, atGmbh, atEintragung, DE, AT, CH, STAEDTE } from '../engine';
+import { gruendungKapGes, atGmbh, atEintragung, DE, AT, CH } from '../engine';
 import { T, eur, chf, type L, EX } from './_kit';
 import { landOpts } from './_opts';
 import { kurzRows } from './_kosten';
@@ -46,10 +46,10 @@ export default (l: L): MiniSpec => ({
       };
       const g = mehr ? gewerbeSpanne('persges', 2) : gewerbeSpanne('person');
       const rows = schritteDE(l, { gewerbe: true, kammer: v.art === 2 ? 'hwk' : 'ihk' });
-      if (neben && v.art !== 2) rows[rows.length - 1] = [T(l, 'IHK-Beitrag', 'Chamber fee (IHK)'), T(l, `ohne Handelsregister 0 € bei Gewinn bis ${eur(DE.ihk.freiNichtHR, l)} im Jahr; als Existenzgründer (5 Jahre ohne eigenen Betrieb) im 1. und 2. Jahr 0 € bis ${eur(DE.ihk.gruenderGewinnMax, l)} Gewinn`, `not on the register: €0 with profit up to ${eur(DE.ihk.freiNichtHR, l)} a year; as a new founder (no business of your own for 5 years) €0 in years 1 and 2 up to ${eur(DE.ihk.gruenderGewinnMax, l)} profit`)];
+      if (neben && v.art !== 2) rows[rows.length - 1] = [T(l, 'IHK-Beitrag', 'Chamber fee (IHK)'), T(l, `0 € bis ${eur(DE.ihk.freiNichtHR, l)} Gewinn im Jahr; als Gründer (5 Jahre ohne eigenen Betrieb) im 1. und 2. Jahr 0 € bis ${eur(DE.ihk.gruenderGewinnMax, l)} (ohne Handelsregister)`, `€0 up to ${eur(DE.ihk.freiNichtHR, l)} profit a year; as a new founder (no business of your own for 5 years) €0 in years 1 and 2 up to ${eur(DE.ihk.gruenderGewinnMax, l)} (not on the register)`)];
       return {
         reponse: mehr ? T(l, 'GbR', 'Civil-law partnership (GbR)') : neben ? T(l, 'Nebengewerbe (Einzelunternehmen)', 'Side business (sole trader)') : T(l, 'Einzelunternehmen', 'Sole trader'),
-        head: [T(l, `Gewerbeanmeldung${mehr ? ' für zwei Gesellschafter' : ''}, je nach Stadt (${g.staedte} von ${STAEDTE.length} Städten mit Betrag)`, `Trade registration${mehr ? ' for two partners' : ''}, depending on the city (${g.staedte} of ${STAEDTE.length} cities with an amount)`), bis(g.von, g.bis)],
+        head: [T(l, `Gewerbeanmeldung${mehr ? ' für zwei Gesellschafter' : ''}, je nach Stadt`, `Trade registration${mehr ? ' for two partners' : ''}, depending on the city`), bis(g.von, g.bis)],
         rows,
         ensuite: { texte: neben ? T(l, 'Melden Sie das Nebengewerbe am ersten Tag beim Gewerbeamt Ihrer Gemeinde an; das Gewerbeamt informiert die IHK.', 'Register the side business at your municipality’s trade office on day one; the trade office informs the chamber.') : T(l, 'Am ersten Tag melden Sie das Gewerbe beim Gewerbeamt Ihrer Gemeinde an.', 'On day one, register the trade at your municipality’s trade office.'), lien: [T(l, 'Betrag für Ihre Stadt →', 'Amount for your city →'), pfad(l, 'kosten-gewerbeanmeldung', 'trade-registration-cost', `form=${mehr ? 2 : 1}`)] },
       };

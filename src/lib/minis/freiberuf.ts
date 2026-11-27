@@ -16,7 +16,7 @@ const BERUFE: Array<{ de: string; en: string; k: K }> = [
 export default (l: L): MiniSpec => ({
   title: T(l, 'Freier Beruf: wo melden Sie sich?', 'Liberal profession: where do you register?'),
   cta: T(l, 'Fragebogen und Kleinunternehmer', 'Questionnaire and small-business scheme'),
-  ensuite: { texte: T(l, 'Den Fragebogen zur steuerlichen Erfassung schicken Sie über ELSTER ans Finanzamt, binnen eines Monats nach dem Start.', 'Send the tax registration questionnaire to the tax office via ELSTER within one month of starting.'), lien: [T(l, 'Fragebogen und Kleinunternehmer →', 'Questionnaire and small-business scheme →'), pfad(l, 'kleinunternehmer-anmelden', 'tax-registration-questionnaire')] },
+  ensuite: { texte: T(l, 'Den Fragebogen zur steuerlichen Erfassung schicken Sie online über ELSTER, das Portal des Finanzamts, binnen eines Monats nach dem Start.', 'Send the tax registration questionnaire to the tax office via ELSTER within one month of starting.'), lien: [T(l, 'Fragebogen und Kleinunternehmer →', 'Questionnaire and small-business scheme →'), pfad(l, 'kleinunternehmer-anmelden', 'tax-registration-questionnaire')] },
   exemple: T(l, 'Beispiel: Journalistin, Start am 1. März 2027', 'Example: journalist starting 1 March 2027'),
   inputs: [
     { id: 'beruf', label: T(l, 'Ihr Beruf', 'Your profession'), def: 4, options: BERUFE.map((b, i) => ({ value: String(i + 1), label: T(l, b.de, b.en) })) },
@@ -29,6 +29,7 @@ export default (l: L): MiniSpec => ({
     const rows = schritteDE(l, { gewerbe: b.k === 'gewerbe', kammer: b.k === 'kammer' ? 'beruf' : b.k === 'gewerbe' ? 'ihk' : 'keine', start: isoAus(v.jahr, v.monat, 1) });
     return {
       verdict: true,
+      ton: b.k === 'gewerbe' ? 'defavorable' : b.k === 'aehnlich' ? 'attention' : 'favorable',
       reponse: head,
       head: [T(l, 'Fragebogen ans Finanzamt', 'Tax questionnaire'), T(l, `bis ${frist}`, `by ${frist}`)],
       rows,

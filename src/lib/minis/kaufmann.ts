@@ -20,6 +20,7 @@ export default (l: L): MiniSpec => ({
     const head = status === 'kaufmann' ? T(l, 'Kaufmann: Handelsregister Pflicht', 'Merchant: register compulsory') : status === 'pruefen' ? T(l, 'Grenzfall: IHK fragen', 'Borderline: ask the chamber') : T(l, 'Kleingewerbe', 'Small trader');
     return {
       verdict: true,
+      ton: status === 'kaufmann' || status === 'pruefen' ? 'attention' : undefined,
       reponse: head,
       head: [T(l, 'Eintragung ins Handelsregister', 'Commercial register entry'), status === 'kaufmann' ? T(l, 'Pflicht', 'compulsory') : T(l, 'freiwillig möglich', 'optional')],
       ensuite: status === 'kaufmann' ? { texte: T(l, 'Melden Sie die Firma über einen Notar zur Eintragung ins Handelsregister an.', 'File the business name for entry in the commercial register through a notary.'), lien: [T(l, 'Was der Eintrag kostet →', 'What the entry costs →'), pfad(l, 'einzelunternehmen-gruenden', 'sole-trader-cost', 'ek=1')] } : status === 'pruefen' ? { texte: T(l, 'Fragen Sie Ihre IHK, ob Ihr Betrieb eine kaufmännische Einrichtung braucht.', 'Ask your chamber of commerce whether your business needs commercial-scale organisation.') } : undefined,

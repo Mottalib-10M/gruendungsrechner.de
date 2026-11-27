@@ -9,15 +9,15 @@ export function schritteDE(l: L, o: { gewerbe: boolean; kammer: Kammer; start?: 
   // Ordre des échéances (testeurs du 27/11 : BG le 8.2 listée après le Finanzamt le 1.3) : délais fixes, l'ordre vaut pour toute date.
   const rows: Array<[string, string]> = [
     [T(l, 'Gewerbeamt', 'Trade office'), !o.gewerbe ? T(l, 'keine Anmeldung', 'no registration') : s ? T(l, `Anmeldung am ${datum(s, l)}`, `register on ${datum(s, l)}`) : T(l, 'Anmeldung am ersten Tag', 'register on day one')],
-    [T(l, 'Krankenkasse', 'Health insurer'), T(l, 'Änderung sofort mitteilen', 'report the change straight away')],
-    [T(l, 'Berufsgenossenschaft (Unfallversicherung)', 'Accident insurer (Berufsgenossenschaft)'), `${s ? T(l, `bis ${datum(bg, l)}`, `by ${datum(bg, l)}`) : T(l, 'binnen einer Woche', 'within one week')}${o.gewerbe ? T(l, ' (durch die Gewerbeanzeige erledigt)', ' (covered by the trade notice)') : T(l, ' (selbst melden)', ' (report it yourself)')}`],
-    [T(l, 'Finanzamt (Fragebogen)', 'Tax office (questionnaire)'), s ? T(l, `bis ${datum(fb, l)}`, `by ${datum(fb, l)}`) : T(l, 'binnen eines Monats', 'within one month')],
+    [T(l, 'Krankenkasse', 'Health insurer'), T(l, 'Bescheid geben, sobald Sie beginnen', 'tell them as soon as you start')],
+    [T(l, 'Berufsgenossenschaft (Unfallversicherung)', 'Accident insurer (Berufsgenossenschaft)'), `${s ? T(l, `bis ${datum(bg, l)}`, `by ${datum(bg, l)}`) : T(l, 'binnen einer Woche nach Beginn', 'within one week of starting')}${o.gewerbe ? T(l, ' (durch die Gewerbeanzeige erledigt)', ' (covered by the trade notice)') : T(l, ' (selbst melden)', ' (report it yourself)')}`],
+    [T(l, 'Finanzamt (Fragebogen)', 'Tax office (questionnaire)'), s ? T(l, `bis ${datum(fb, l)}`, `by ${datum(fb, l)}`) : T(l, 'binnen eines Monats nach Beginn', 'within one month of starting')],
   ];
   const k: Record<Kammer, [string, string, string, string]> = {
     ihk: ['IHK (Industrie- und Handelskammer)', 'meldet sich von selbst: das Gewerbeamt informiert sie', 'Chamber of commerce (IHK)', 'contacts you itself: the trade office informs it'],
     hwk: ['Handwerkskammer', 'Handwerksrolle prüfen', 'Chamber of crafts', 'check the crafts register'],
     beruf: ['Berufskammer und Versorgungswerk', 'Pflichtmitglied, nach Landesrecht', 'Professional chamber and pension scheme', 'compulsory member, under state law'],
-    frei: ['Berufskammer', 'Pflicht nur für Kammerberufe (Ärztin, Anwalt, Architektin); IHK nur bei Eintrag im Handelsregister', 'Professional chamber', 'compulsory only for chamber professions (doctor, lawyer, architect); IHK only if on the commercial register'],
+    frei: ['Berufskammer', 'Pflicht nur für Kammerberufe wie Ärztin, Anwalt, Architektin', 'Professional chamber', 'compulsory only for chamber professions such as doctor, lawyer, architect'],
     keine: ['Kammer', 'keine Pflichtkammer; IHK nur bei Eintrag im Handelsregister', 'Chamber', 'no compulsory chamber; IHK only if on the commercial register'],
   };
   const [kd, wd, ke, we] = k[o.kammer];

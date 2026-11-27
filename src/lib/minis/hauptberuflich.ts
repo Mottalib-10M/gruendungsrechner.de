@@ -26,6 +26,7 @@ export default (l: L): MiniSpec => ({
         : { texte: T(l, 'Melden Sie die Selbstständigkeit Ihrer Krankenkasse, sobald Sie starten, und wählen Sie: freiwillig gesetzlich oder privat versichert.', 'Tell your health insurer about the self-employment as soon as you start, and choose: voluntary statutory or private cover.') };
     return {
       verdict: true,
+      ton: ({ ja: 'defavorable', nein: 'favorable', pruefung: 'attention', vermutung: 'attention' } as const)[r.ergebnis],
       reponse: head,
       ensuite,
       head: [T(l, 'Folge für die Krankenversicherung', 'Consequence for health insurance'), r.ergebnis === 'nein' ? T(l, 'Versicherung über den Job bleibt, kein eigener Beitrag auf den Gewinn', 'Cover through your job stays; no separate contribution on profit') : T(l, 'Eigene Versicherung als Selbstständige, Beitrag auf den Gewinn', 'Own cover as a self-employed person, contributions on profit')],

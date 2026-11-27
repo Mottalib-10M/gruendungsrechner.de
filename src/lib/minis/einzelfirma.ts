@@ -15,6 +15,7 @@ export default (l: L): MiniSpec => ({
     const e = einzelfirma(v.umsatz, v.frei === 1);
     return {
       verdict: true,
+      ton: e.hrPflicht ? 'attention' : undefined,
       reponse: e.hrPflicht ? T(l, 'Handelsregister: Eintrag Pflicht', 'Commercial register: entry compulsory') : T(l, 'Handelsregister: freiwillig', 'Commercial register: optional'),
       head: [T(l, 'Gebühr der Eintragung', 'Registration fee'), chf(e.hrGebuehr, l)],
       rows: [

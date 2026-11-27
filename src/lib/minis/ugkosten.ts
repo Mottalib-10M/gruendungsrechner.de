@@ -22,7 +22,8 @@ export default (l: L): MiniSpec => ({
       // Total « tout compris » (testeurs du 27/11) : notaire + registre + Gewerbeanmeldung des villes lues.
       rows: [...kurzRows(k, l), (() => { const g = gewerbeSpanne('jp'); return [T(l, 'Zusammen mit der Gewerbeanmeldung, je nach Stadt', 'Total with trade registration, depending on the city'), `${eur(k.gesamt + g.von, l, 2)} ${T(l, 'bis', 'to')} ${eur(k.gesamt + g.bis, l, 2)}`] as [string, string]; })()],
       note: T(l, 'Dazu kommen Dokumentenpauschale und Registerabrufe des Notars (meist wenige Euro). Das Stammkapital ist kein Kostenpunkt: es bleibt Vermögen der UG.', 'On top come the notary’s copying charges and register look-ups (usually a few euros). The share capital is not a cost: it stays with the UG.'),
-      alert: v.muster !== 1 ? T(l, `Ohne Musterprotokoll gilt der Mindestwert von ${eur(DE.notar.wertGesellschaftsvertragMin, l)}: die Beurkundung wird teurer.`, `Without the model protocol the minimum value of ${eur(DE.notar.wertGesellschaftsvertragMin, l)} applies, so notarisation costs more.`) : undefined,
+      alert: v.muster !== 1 ? T(l, `Ohne Musterprotokoll gilt der Mindestwert von ${eur(DE.notar.wertGesellschaftsvertragMin, l)}: die Beurkundung wird teurer.`, `Without the model protocol the minimum value of ${eur(DE.notar.wertGesellschaftsvertragMin, l)} applies, so notarisation costs more.`)
+        : v.gesellschafter >= 2 ? T(l, 'Mit Musterprotokoll darf nur einer von Ihnen Geschäftsführer sein. Beide? Dann „Nein“ wählen.', 'With the model protocol only one of you may be managing director. Both? Then choose “No”.') : undefined,
       details: postenRows(k, l),
       sources: quellenNotar(l),
     };

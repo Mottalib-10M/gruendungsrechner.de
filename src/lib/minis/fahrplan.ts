@@ -12,7 +12,7 @@ export default (l: L): MiniSpec => ({
     { id: 'tag', label: T(l, 'Starttag', 'Start day'), def: 1, max: 31 },
     { id: 'monat', label: T(l, 'Monat', 'Month'), def: EX.startMonat, options: moisOptions(l) },
     { id: 'jahr', label: T(l, 'Jahr', 'Year'), def: EX.startJahr, options: jahrOptions() },
-    { id: 'art', label: T(l, 'Art der Tätigkeit', 'Type of activity'), def: 0, choisir: T(l, 'Tätigkeit wählen', 'Choose your activity'), options: [{ value: '1', label: T(l, 'Gewerbe (Handel, Handwerk, Dienstleistung)', 'Trade (retail, craft, services)') }, { value: '2', label: T(l, 'Freier Beruf (Ärztin, Anwalt, Künstlerin)', 'Liberal profession (doctor, lawyer, artist)') }] },
+    { id: 'art', label: T(l, 'Art der Tätigkeit', 'Type of activity'), def: 0, choisir: T(l, 'Tätigkeit wählen', 'Choose your activity'), options: [{ value: '1', label: T(l, 'Gewerbe (Handel, Handwerk, Dienstleistung)', 'Trade (retail, craft, services)') }, { value: '2', label: T(l, 'Freier Beruf (Ärztin, Anwalt, Ingenieurin, Journalist, Übersetzerin, Künstler)', 'Liberal profession (doctor, lawyer, engineer, journalist, translator, artist)') }] },
   ],
   run: (v) => {
     const letzter = new Date(Date.UTC(v.jahr, v.monat, 0)).getUTCDate();
@@ -22,7 +22,7 @@ export default (l: L): MiniSpec => ({
       head: [T(l, gew ? 'Erster Schritt am' : 'Tätigkeitsbeginn am', gew ? 'First step on' : 'Start of work on'), datum(start, l)],
       rows,
       go: gew ? undefined : [T(l, 'Wo Freiberufler sich melden →', 'Where freelancers register →'), pfad(l, 'freiberufler-anmelden', 'freelancer-registration')],
-      ensuite: gew ? undefined : { texte: T(l, `Bis ${datum(plusTage(start, DE.gewerbe.berufsgenossenschaftTage), l)} melden Sie sich selbst bei der Berufsgenossenschaft (Unfallversicherung); den Fragebogen zur steuerlichen Erfassung schicken Sie bis ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)} über ELSTER ans Finanzamt.`, `By ${datum(plusTage(start, DE.gewerbe.berufsgenossenschaftTage), l)}, report to the accident insurer (Berufsgenossenschaft) yourself; send the tax registration questionnaire via ELSTER to the tax office by ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)}.`), lien: [T(l, 'Fragebogen und Kleinunternehmer →', 'Questionnaire and small-business scheme →'), pfad(l, 'kleinunternehmer-anmelden', 'tax-registration-questionnaire')] },
+      ensuite: gew ? undefined : { texte: T(l, `Bis ${datum(plusTage(start, DE.gewerbe.berufsgenossenschaftTage), l)} melden Sie sich selbst bei der Berufsgenossenschaft (Unfallversicherung); den Fragebogen zur steuerlichen Erfassung schicken Sie bis ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)} online über ELSTER, das Portal des Finanzamts.`, `By ${datum(plusTage(start, DE.gewerbe.berufsgenossenschaftTage), l)}, report to the accident insurer (Berufsgenossenschaft) yourself; send the tax registration questionnaire via ELSTER to the tax office by ${datum(fristEnde(start, DE.gewerbe.fragebogenMonate), l)}.`), lien: [T(l, 'Fragebogen und Kleinunternehmer →', 'Questionnaire and small-business scheme →'), pfad(l, 'kleinunternehmer-anmelden', 'tax-registration-questionnaire')] },
       sources: T(l, '§ 14 GewO; § 192 Abs. 1 und 4 SGB VII; § 138 Abs. 1b und 4 AO.', 's. 14 GewO; s. 192(1), (4) SGB VII; s. 138(1b), (4) AO.'),
     };
   },

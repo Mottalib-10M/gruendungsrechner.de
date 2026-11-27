@@ -9,7 +9,7 @@ const CORE: Record<Locale, Record<string, string>> = {
 // Libellés courts : l'en-tête doit tenir à 1 024 px (brief de construction rapide, point 7).
 const SITUATIONS: Array<{ de: [string, string]; en: [string, string]; ids: string[] }> = [
   { de: ['Gewerbe', 'Anmelden, Kosten, Ummelden, Abmelden'], en: ['Trade', 'Register, fees, change, close'], ids: ['gewerbe-anmelden', 'kosten-gewerbeanmeldung', 'kleingewerbe-anmelden', 'gewerbeschein-beantragen', 'nebengewerbe-anmelden', 'gewerbe-ummelden', 'gewerbe-abmelden'] },
-  { de: ['Start', 'Fahrplan, Rechtsform, Finanzamt'], en: ['Getting started', 'Timeline, legal form, tax office'], ids: ['selbststaendig-machen', 'firma-gruenden', 'freiberufler-anmelden', 'kleinunternehmer-anmelden', 'nebenberuflich-selbststaendig', 'einzelunternehmen-gruenden', 'gbr-gruenden'] },
+  { de: ['Erste Schritte', 'Fahrplan, Rechtsform, Finanzamt'], en: ['Getting started', 'Timeline, legal form, tax office'], ids: ['selbststaendig-machen', 'firma-gruenden', 'freiberufler-anmelden', 'kleinunternehmer-anmelden', 'nebenberuflich-selbststaendig', 'einzelunternehmen-gruenden', 'gbr-gruenden'] },
   { de: ['UG & GmbH', 'Kosten, Kapital, Rücklage'], en: ['UG & GmbH', 'Costs, capital, reserve'], ids: ['ug-gruendung-kosten', 'gmbh-gruendung-kosten', 'ug-gruenden', 'gmbh-gruenden', 'stammkapital-gmbh'] },
   { de: ['Später', 'Register, Holding, Auflösung'], en: ['Later on', 'Register, holding, winding up'], ids: ['handelsregistereintrag', 'holding-gruenden', 'gmbh-aufloesen'] },
   { de: ['AT & CH', 'Österreich und Schweiz'], en: ['Austria & Switzerland', 'GmbH, partnership, sole trader'], ids: ['gmbh-gruenden-oesterreich', 'gesbr-gruenden', 'schweizer-gmbh-gruenden', 'einzelfirma-gruenden-schweiz'] },

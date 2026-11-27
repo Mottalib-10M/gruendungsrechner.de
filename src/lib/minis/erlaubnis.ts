@@ -20,6 +20,7 @@ export default (l: L): MiniSpec => ({
     const head = n.erlaubnis ? T(l, `Erlaubnis nötig (${PARAGRAF[b]})`, `Permit required (${PARAGRAF[b]})`) : n.handwerksrolle ? T(l, 'Eintrag in die Handwerksrolle', 'Crafts register entry') : b === 'ueberwacht' ? T(l, 'Keine Erlaubnis, aber Prüfung', 'No permit, but a check') : T(l, 'Keine Erlaubnis nötig', 'No permit needed');
     return {
       verdict: true,
+      ton: n.erlaubnis || n.handwerksrolle || b === 'ueberwacht' ? 'attention' : undefined,
       reponse: head,
       head: [T(l, 'Nachweise zusammen', 'Documents in total'), eur(n.summe, l)],
       rows: [
