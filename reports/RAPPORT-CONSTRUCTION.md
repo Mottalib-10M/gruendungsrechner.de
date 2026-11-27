@@ -109,3 +109,36 @@ Reproches principaux : (1) le résultat du Wegweiser n'affiche aucun montant et 
 Reprise : rien à refaire. Arbre propre, captures du passage du 27/11 00:39 (code 0, après le correctif captures a9fa674, code = a44e762) relues et conservées. Seuls les 3 testeurs, la synthèse et version.txt ont été faits.
 
 Défaut de factory vu : `check-layout` ne contrôle pas les pages aux replis ouverts. En « -replis », les URL de source (Kosten Gewerbeanmeldung) et la liste des métiers (Freiberufler) débordent en largeur.
+
+---
+
+# Portage du correctif D (factory du 27/11) — 2026-11-27
+
+État : portage commité (963636d), plan de test (74c642b), passage navigateur + captures code 0, tour 02 fait. **Non validé** (check-test-naif : Facilité 6,7 < 7). Arrêt : aucune correction après le tour (brief).
+
+## Fichiers de trame
+- Fusion trois voies (base `banc-D/_trame` 6bc88c2) : `MiniSim.tsx` (5 conflits : `cta` du site gardé, couleurs navy-700 du site gardées, reste = trame), `NumberField.tsx` (2 : `placeholder` du site gardé + `margeUnite`), `mini-specs.ts` (1 : getSpec du site + cache `DEJA`), `kit.tsx`, `format.ts` (sans conflit).
+- Copiés (identiques à la base ou nouveaux) : `mini-etat.ts`, `mini-types.ts`, `libelles-trame.ts`, `MiniSimAutonome.tsx`, `Exemple.astro`, tests 25 et 27, 13 scripts (dont `check-charte.py`, `check-reste-autre-site.py`, `onglet-neuf.mjs`) ; `package.json` : 3 contrôles ajoutés à `check:statique`.
+- Correctif C : déjà présent (77d1d66).
+
+## Specs et pages
+- `ensuite` sur les 27 specs (aucun `sansEnsuite`), texte tiré de ce que le site affichait déjà avec sa source (§ 14 GewO, § 138 AO / ELSTER, § 192 SGB VII, §§ 5a, 7 GmbHG, GGG TP 10 Anm. 8, OR, Gewerbeanzeigeverordnung) ; étapes propres à la réponse pour anzeigepflicht, erlaubnis, kaufmann, rechtsform, ugodergmbh, freiberuf, fahrplan, gesbr.
+- `reponse` (verdict en gros, ligne secondaire) : wegweiser, anzeigepflicht, erlaubnis, einzelfirma, freiberuf, hauptberuflich, kaufmann, rechtsform, ugodergmbh, ummeldung.
+- `decisif` : hauptberuflich.mitarbeiter. `dateExemple` : aucun (toutes les dates d'exemple sont futures : 1.3.2027 etc.). `<Exemple>` : sans objet (aucun texte d'exemple sous un outil ; `sousOutil` inutilisé, le corps est déjà replié).
+- Reproches du tour 01 traités :
+  1. Wegweiser : montant dans chaque résultat, tiré des paramètres (Gewerbeanmeldung min-max des villes lues, Notar + Register de l'UG par le moteur, Firmenbuch AT, HR CH) ; liens qui reprennent les réponses par l'adresse (`?form=`, `?gesellschafter=`, `?art=`).
+  2. Une seule liste de démarches DE (`src/lib/minis/_schritte.ts`) : accueil, Fahrplan et Freiberufler (Gewerbeamt, Finanzamt, Berufsgenossenschaft, Krankenkasse, Kammer).
+  3. Question « Neben einem Job? » (DE, sans responsabilité limitée, hors Freier Beruf) → « Nebengewerbe (Einzelunternehmen) », IHK 0 € jusqu'à 5.200 € de gain, lien Nebengewerbe.
+  4. « Freier Beruf, allein » au lieu de « Einzelunternehmen » ; Übersetzerin dans les exemples ; titre en `tailleTitre` (trame).
+  5. UG/GmbH : « Notar und Handelsregister Ihrer UG/GmbH » + « Dazu kommen… » (plus de « Gründungskosten » lu comme un total) ; aide Musterprotokoll (un seul gérant à deux).
+  6. IHK : ligne « Ab dem 3. Jahr (gleicher Gewinn) » ; Fahrplan Freier Beruf : lien vers la page Freiberufler au lieu de « Welche Rechtsform passt? ».
+- check-motcle (nouveau) : 3 chapeaux « Terme : » réécrits (Freiberufler, Holding, Kleingewerbe en).
+- Contrôles : build 74 pages, tsc 0, vitest 263/263, check:statique code 0.
+
+## Tour 02 (2026-11-27, commit 74c642b)
+Notes : Sabine 7/6/7, Jonas 8/7/7, Helga 7/7/7 → 7,3 / 6,7 / 7,0 (tour 01 : 7,3 / 6,0 / 7,0). Non validé (Facilité 6,7). Détail : `reports/test-naif-2026-11-27-tour02/synthese.md`.
+
+## Défauts de factory vus au portage
+- `src/lib/mini-etat.ts`, `choixPresse` : une valeur venue de l'adresse (ou une année d'exemple) n'enfonce pas le bouton ; seul « Beispiel: 2 » s'affiche. Les 3 testeurs doutent que le résultat soit le leur, même quand la réponse de l'accueil a été reprise.
+- `src/lib/libelles-trame.ts`, `plusDeReglages` : « (Beispielwerte) » fait lire tout le calcul comme un exemple.
+- Le test `tests/trame-2026-11-27.test.ts` ne lit les specs qu'avec `KINDS()` ; il passe aussi quand l'étape suivante est fixe alors que la réponse change (rien ne l'oblige à suivre la réponse).

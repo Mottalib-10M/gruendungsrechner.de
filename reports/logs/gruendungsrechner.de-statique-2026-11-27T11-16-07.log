@@ -1,0 +1,148 @@
+
+> gruendungsrechner.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> gruendungsrechner.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+11:16:10 [types] Generated 30ms
+11:16:10 [build] output: "static"
+11:16:10 [build] mode: "static"
+11:16:10 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/gruendungsrechner.de/dist/
+11:16:10 [build] Collecting build info...
+11:16:10 [build] ✓ Completed in 49ms.
+11:16:10 [build] Building static entrypoints...
+11:16:12 [vite] ✓ built in 1.78s
+11:16:13 [vite] ✓ built in 862ms
+11:16:13 [build] Rearranging server assets...
+
+ generating static routes 
+11:16:13   ├─ /404.html (+12ms) 
+11:16:13   ├─ /de/cookies/index.html (+5ms) 
+11:16:13   ├─ /de/datenschutz/index.html (+5ms) 
+11:16:13   ├─ /de/impressum/index.html (+4ms) 
+11:16:13   ├─ /de/kontakt/index.html (+4ms) 
+11:16:13   ├─ /de/methode/index.html (+8ms) 
+11:16:13   ├─ /de/redaktionsgrundsaetze/index.html (+4ms) 
+11:16:13   ├─ /de/ueber-uns/index.html (+4ms) 
+11:16:13   ├─ /de/widget/index.html (+5ms) 
+11:16:13   ├─ /de/gewerbe-anmelden/index.html (+26ms) 
+11:16:13   ├─ /de/kosten-gewerbeanmeldung/index.html (+6ms) 
+11:16:13   ├─ /de/kleingewerbe-anmelden/index.html (+8ms) 
+11:16:13   ├─ /de/gewerbeschein-beantragen/index.html (+5ms) 
+11:16:13   ├─ /de/nebengewerbe-anmelden/index.html (+7ms) 
+11:16:13   ├─ /de/gewerbe-ummelden/index.html (+5ms) 
+11:16:13   ├─ /de/gewerbe-abmelden/index.html (+7ms) 
+11:16:13   ├─ /de/selbststaendig-machen/index.html (+5ms) 
+11:16:13   ├─ /de/firma-gruenden/index.html (+7ms) 
+11:16:13   ├─ /de/freiberufler-anmelden/index.html (+5ms) 
+11:16:13   ├─ /de/kleinunternehmer-anmelden/index.html (+5ms) 
+11:16:13   ├─ /de/nebenberuflich-selbststaendig/index.html (+5ms) 
+11:16:13   ├─ /de/einzelunternehmen-gruenden/index.html (+5ms) 
+11:16:13   ├─ /de/gbr-gruenden/index.html (+4ms) 
+11:16:13   ├─ /de/ug-gruendung-kosten/index.html (+6ms) 
+11:16:13   ├─ /de/ug-gruenden/index.html (+4ms) 
+11:16:13   ├─ /de/gmbh-gruenden/index.html (+5ms) 
+11:16:13   ├─ /de/gmbh-gruendung-kosten/index.html (+5ms) 
+11:16:13   ├─ /de/stammkapital-gmbh/index.html (+5ms) 
+11:16:13   ├─ /de/handelsregistereintrag/index.html (+6ms) 
+11:16:13   ├─ /de/holding-gruenden/index.html (+5ms) 
+11:16:13   ├─ /de/gmbh-aufloesen/index.html (+7ms) 
+11:16:13   ├─ /de/gmbh-gruenden-oesterreich/index.html (+6ms) 
+11:16:13   ├─ /de/gesbr-gruenden/index.html (+8ms) 
+11:16:13   ├─ /de/schweizer-gmbh-gruenden/index.html (+6ms) 
+11:16:13   ├─ /de/einzelfirma-gruenden-schweiz/index.html (+6ms) 
+11:16:13   ├─ /de/index.html (+9ms) 
+11:16:13   ├─ /embed/ug-formation-cost/index.html (+4ms) 
+11:16:13   ├─ /embed/ug-gruendungskosten/index.html (+4ms) 
+11:16:13   ├─ /en/about/index.html (+4ms) 
+11:16:13   ├─ /en/contact/index.html (+3ms) 
+11:16:13   ├─ /en/cookies/index.html (+3ms) 
+11:16:13   ├─ /en/editorial-policy/index.html (+3ms) 
+11:16:13   ├─ /en/legal-notice/index.html (+2ms) 
+11:16:13   ├─ /en/method/index.html (+4ms) 
+11:16:13   ├─ /en/privacy/index.html (+3ms) 
+11:16:13   ├─ /en/widget/index.html (+3ms) 
+11:16:13   ├─ /en/register-a-trade/index.html (+4ms) 
+11:16:13   ├─ /en/trade-registration-cost/index.html (+4ms) 
+11:16:13   ├─ /en/small-trade-or-merchant/index.html (+5ms) 
+11:16:13   ├─ /en/trade-licence-permits/index.html (+4ms) 
+11:16:13   ├─ /en/side-business-chamber-fee/index.html (+6ms) 
+11:16:13   ├─ /en/change-trade-registration/index.html (+3ms) 
+11:16:13   ├─ /en/deregister-a-trade/index.html (+4ms) 
+11:16:13   ├─ /en/self-employment-timeline/index.html (+3ms) 
+11:16:13   ├─ /en/choose-legal-form/index.html (+4ms) 
+11:16:13   ├─ /en/freelancer-registration/index.html (+4ms) 
+11:16:13   ├─ /en/tax-registration-questionnaire/index.html (+5ms) 
+11:16:13   ├─ /en/part-time-self-employed-health-insurance/index.html (+3ms) 
+11:16:13   ├─ /en/sole-trader-cost/index.html (+4ms) 
+11:16:13   ├─ /en/gbr-partnership-registration/index.html (+3ms) 
+11:16:13   ├─ /en/ug-formation-cost/index.html (+5ms) 
+11:16:13   ├─ /en/ug-to-gmbh-reserve/index.html (+3ms) 
+11:16:13   ├─ /en/ug-or-gmbh-capital/index.html (+3ms) 
+11:16:13   ├─ /en/gmbh-formation-cost/index.html (+5ms) 
+11:16:13   ├─ /en/gmbh-share-capital-payment/index.html (+3ms) 
+11:16:13   ├─ /en/commercial-register-entry-cost/index.html (+4ms) 
+11:16:13   ├─ /en/holding-company-dividend-tax/index.html (+3ms) 
+11:16:13   ├─ /en/dissolve-gmbh-blocking-year/index.html (+5ms) 
+11:16:13   ├─ /en/austria-gmbh-formation-cost/index.html (+4ms) 
+11:16:13   ├─ /en/austria-partnership-gesbr/index.html (+5ms) 
+11:16:13   ├─ /en/swiss-gmbh-formation-cost/index.html (+4ms) 
+11:16:13   ├─ /en/swiss-sole-proprietorship/index.html (+4ms) 
+11:16:13   ├─ /en/index.html (+5ms) 
+11:16:13   ├─ /index.html (+6ms) 
+11:16:13 ✓ Completed in 435ms.
+
+11:16:13 [build] ✓ Completed in 3.13s.
+11:16:13 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+11:16:13 [build] 74 page(s) built in 3.22s
+11:16:13 [build] Complete!
+typo-nbsp: 5 espace(s) rendue(s) insécable(s) dans 2 page(s)
+typo-nbsp: 3 décimale(s) passée(s) à la virgule
+check-snippets : 58 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/gruendungsrechner.de
+
+
+ Test Files  10 passed (10)
+      Tests  263 passed (263)
+   Start at  11:16:19
+   Duration  1.27s (transform 3.57s, setup 0ms, import 5.20s, tests 936ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 58 pages indexables, 0 à corriger
+
+. : 58 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 73 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 77 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 75 source(s) (75 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 54 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 58 pages, 58 avec hreflang, 0 à corriger
+. : 29 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (75 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 73 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : vorlagenrechner.de (27 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 322 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/54 page(s) où le terme-clé du titre manque {}
+check-charte : 48 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 17 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour 74c642b (reports/logs/.statique-ok)
