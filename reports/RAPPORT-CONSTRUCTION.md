@@ -196,3 +196,14 @@ Contrôles : tsc 0, vitest 309/309, build OK, check:statique 0.
 - Vu : bouton 2027 enfoncé à l'arrivée sans « Beispiel: » (06) ; mention partie au clic sur ce même bouton (09) ; verdict d'exemple « Freiberuflich » sous la mention ; pastille « JA » verte lisible ; ligne « Ihre Angabe: … Noch Beispielwerte: … » (10, 11).
 - Écart de charte (site, pas D8) : `global.css` l. 151 colore tout `p.text-3xl` du mini en brun #7A4E00, donc une réponse neutre en text-3xl (Kleingewerbe) ressemblait au ton « attention ». Corrigé (d494809) : réponse sans `data-ton` en #111.
 - Passage 2 lancé (d494809), avec `?form=1&stadt=3&online=0` pour voir la ligne « reprises » entière.
+
+## Passage 2 (d494809) : code 0, puis défaut D8 vu, passage 3 lancé (e401dc8)
+- Console (script maison sous le verrou, `reports/logs/console-D8-tour04.log`, 9 pages) : 0 erreur, 0 avertissement (hydratation comprise). Note : `captures.mjs` n'écoute que `pageerror`, pas `console.error` : il ne voit pas un avertissement d'hydratation.
+- **Défaut D8, `src/lib/mini-etat.ts` `originesValeurs` (l. 116 de la copie)** : `champs.filter(exemplaire)` écarte les champs `choisir`. Une réponse reprise de l'adresse sur un champ `choisir` (Fahrplan `?art=2`, Gewerbeanmeldung `?form=1`) n'apparaît pas dans « Ihre Angabe » ; si c'est la seule reprise, la carte dit « Beispielzahlen » au-dessus du choix du lecteur. Contourné dans le site (champ `choisir` repris compté) + test `tests/site-2026-11-27-d8.test.ts`.
+- Défaut ancien (C/D3), conséquence D8 : `valeurRetenue` ignore la valeur 0 ; un « Nein » (0) venu de l'adresse ou de la mémoire n'est jamais repris, donc une carte avec un Oui/Non à 0 ne peut jamais atteindre la ligne « reprises » entière. Noté, non contourné.
+
+## Passage 3 (e401dc8) : code 0, erreurs JS 0, check:navigateur 0. Lignes « Ihre Angaben von der vorigen Seite » (10) et « Ihre Angabe: Art … Noch Beispielwerte » (11) vues. Testeurs du tour 04 : en cours.
+
+## Tour 04 (commit e401dc8) — VALIDÉ
+Notes : Sabine 8/7/8, Jonas 8/8/7, Helga 7/7/8 → 7,7 / 7,3 / 7,7 (tour 03 : 7,7 / 6,7 / 7,3). `check-test-naif.py` (copie) : 0 défaut. Détail : `reports/test-naif-2026-11-27-tour04/synthese.md`. Arrêt : aucune correction après le tour.
+Reproches restants : (1) pas de ville sur l'accueil / la page UG (fourchettes) ; (2) ligne IHK de l'accueil et ligne BG ambiguës ; (3) pastille « JA » sans question oui/non (Freiberufler), et jargon.

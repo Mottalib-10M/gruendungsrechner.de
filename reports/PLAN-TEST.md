@@ -85,3 +85,11 @@ Attendu en plus du tour 02 :
 - Démarches dans l'ordre des échéances : Gewerbeamt, Krankenkasse, Berufsgenossenschaft, Finanzamt, Kammer.
 - Accueil : une seule sortie, le lien du « Nächster Schritt » (cas 1 « Betrag für Ihre Stadt », cas 2 « UG-Kosten mit Ihren Angaben », cas 3 « Fahrplan mit Daten ») ; cas 1 : IHK « … als Existenzgründer … im 1. und 2. Jahr 0 € bis 25.000 € Gewinn », « 5 von 6 Städten mit Betrag » ; cas 2 : ligne « Zusammen, je nach Stadt ».
 - Cas 1 IHK : ligne « Im 1. Jahr zusammen mit der Gewerbeanmeldung in München » ; cas 2 UG : ligne « Zusammen mit der Gewerbeanmeldung, je nach Stadt », chapeau « … allein …, 530,86 € zu zweit » ; cas 3 Fahrplan : étape suivante « Bis 8. Februar 2027 … Berufsgenossenschaft … ».
+
+---
+
+# Mise à jour du 2026-11-27 nuit (D5 à D8, tour 04)
+Commande : `reports/logs/lancer-tour04.sh` (outils de la copie `reports/trame-2026-11-27/banc-D/_trame/test-naif`, même verrou).
+Ajouts au parcours commun, pour voir D8 : `/de/freiberufler-anmelden/|cliquer=[data-mini=freiberuf] [data-choix="2027"]` (clic sur le bouton d'exemple déjà enfoncé : la mention part), `/de/kosten-gewerbeanmeldung/?form=1&stadt=3&online=1` (tout repris : « Ihre Angaben von der vorigen Seite »), `/de/ug-gruendung-kosten/?gesellschafter=2` et `/de/selbststaendig-machen/?art=2` (repris en partie : « Ihre Angabe … Noch Beispielwerte »).
+Cas 3 : 2027 cliqué AVANT le mois (après un autre champ touché, le clic sur le bouton d'exemple ne change rien à l'écran : anomalie de captures.mjs).
+Numéros : cas 1 = 13-15, cas 2 = 16-17, cas 3 = 18-20.
