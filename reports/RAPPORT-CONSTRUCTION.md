@@ -90,3 +90,22 @@ build 74 pages ; vitest 228 tests verts (2 ajoutés) ; check:statique code 0 (ch
 - `check-simulateurs.py` : un choix Oui/Non (valeurs 0/1) n'est jamais signalé, car la valeur « 0 » est prise pour l'option vide ; et un `choisir` Oui/Non exige de renuméroter les options (0 = vide).
 - `MiniSim` : un groupe de boutons (`enBoutons`) n'affiche pas l'aide (`help`) du champ.
 - `check-simulateurs.py` n'affiche que les 20 premiers avertissements (`[:20]`) : le total réel n'est pas visible.
+
+---
+
+# Test naïf — tour 01 (2026-11-27, reprise après coupure)
+
+**Non validé** (`check-test-naif.py` : 2 défauts). Commit testé `a44e762`. Dossier : `reports/test-naif-2026-11-26-tour01/`.
+
+| Testeur | Clarté | Facilité | Utilité |
+|---|---|---|---|
+| 1 Sabine 45 ans, Nebengewerbe München | 7 | 5 | 7 |
+| 2 Jonas 24 ans, UG à deux Berlin | 8 | 7 | 7 |
+| 3 Helga 61 ans, Freiberuflerin | 7 | 6 | 7 |
+| Moyenne | 7,3 | 6,0 | 7,0 |
+
+Reproches principaux : (1) le résultat du Wegweiser n'affiche aucun montant et renvoie vers une page sans prix ; (2) les démarches diffèrent entre l'accueil, le Fahrplan et la page Freiberufler (Berufsgenossenschaft et Krankenkasse absentes de l'accueil), et l'accueil ne donne aucune date ; (3) les réponses de l'accueil ne sont pas reprises sur les pages suivantes, le cas « Nebengewerbe » n'est pas proposé, et le gros titre affiche « Einzelunternehme/n » coupé. Détail ligne par ligne dans `synthese.md`. Aucune correction après le tour (consigne de l'éditeur).
+
+Reprise : rien à refaire. Arbre propre, captures du passage du 27/11 00:39 (code 0, après le correctif captures a9fa674, code = a44e762) relues et conservées. Seuls les 3 testeurs, la synthèse et version.txt ont été faits.
+
+Défaut de factory vu : `check-layout` ne contrôle pas les pages aux replis ouverts. En « -replis », les URL de source (Kosten Gewerbeanmeldung) et la liste des métiers (Freiberufler) débordent en largeur.

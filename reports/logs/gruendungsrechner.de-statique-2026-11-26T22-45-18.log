@@ -1,0 +1,113 @@
+
+> gruendungsrechner.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> gruendungsrechner.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+22:45:43 [types] Generated 897ms
+22:45:43 [build] output: "static"
+22:45:43 [build] mode: "static"
+22:45:43 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/gruendungsrechner.de/dist/
+22:45:43 [build] Collecting build info...
+22:45:43 [build] ✓ Completed in 1.17s.
+22:45:43 [build] Building static entrypoints...
+22:45:54 [vite] ✓ built in 10.74s
+22:45:59 [vite] ✓ built in 4.59s
+22:45:59 [build] Rearranging server assets...
+
+ generating static routes 
+22:45:59   ├─ /404.html (+310ms) 
+22:46:00   ├─ /de/cookies/index.html (+24ms) 
+22:46:00   ├─ /de/datenschutz/index.html (+31ms) 
+22:46:00   ├─ /de/impressum/index.html (+16ms) 
+22:46:00   ├─ /de/kontakt/index.html (+65ms) 
+22:46:00   ├─ /de/methode/index.html (+535ms) 
+22:46:00   ├─ /de/redaktionsgrundsaetze/index.html (+38ms) 
+22:46:00   ├─ /de/ueber-uns/index.html (+28ms) 
+22:46:00   ├─ /de/widget/index.html (+19ms) 
+22:46:00   ├─ /de/gewerbe-anmelden/index.html (+139ms) 
+22:46:01   ├─ /de/kosten-gewerbeanmeldung/index.html (+37ms) 
+22:46:01   ├─ /de/kleingewerbe-anmelden/index.html (+103ms) 
+22:46:01   ├─ /de/gewerbeschein-beantragen/index.html (+45ms) 
+22:46:01   ├─ /de/nebengewerbe-anmelden/index.html (+51ms) 
+22:46:01   ├─ /de/gewerbe-ummelden/index.html (+220ms) 
+22:46:01   ├─ /de/gewerbe-abmelden/index.html (+16ms) 
+22:46:01   ├─ /de/selbststaendig-machen/index.html (+18ms) 
+22:46:01   ├─ /de/firma-gruenden/index.html (+633ms) 
+22:46:02   ├─ /de/freiberufler-anmelden/index.html (+709ms) 
+22:46:02   ├─ /de/kleinunternehmer-anmelden/index.html (+37ms) 
+22:46:02   ├─ /de/nebenberuflich-selbststaendig/index.html (+25ms) 
+22:46:03   ├─ /de/einzelunternehmen-gruenden/index.html (+559ms) 
+22:46:03   ├─ /de/gbr-gruenden/index.html (+57ms) 
+22:46:03   ├─ /de/ug-gruendung-kosten/index.html (+103ms) 
+22:46:03   ├─ /de/ug-gruenden/index.html (+21ms) 
+22:46:03   ├─ /de/gmbh-gruenden/index.html (+37ms) 
+22:46:03   ├─ /de/gmbh-gruendung-kosten/index.html (+101ms) 
+22:46:03   ├─ /de/stammkapital-gmbh/index.html (+50ms) 
+22:46:03   ├─ /de/handelsregistereintrag/index.html (+28ms) 
+22:46:03   ├─ /de/holding-gruenden/index.html (+20ms) 
+22:46:04   ├─ /de/gmbh-aufloesen/index.html (+35ms) 
+22:46:04   ├─ /de/gmbh-gruenden-oesterreich/index.html (+24ms) 
+22:46:04   ├─ /de/gesbr-gruenden/index.html (+279ms) 
+22:46:04   ├─ /de/schweizer-gmbh-gruenden/index.html (+26ms) 
+22:46:04   ├─ /de/einzelfirma-gruenden-schweiz/index.html (+29ms) 
+22:46:04   ├─ /de/index.html (+70ms) 
+22:46:04   ├─ /embed/ug-formation-cost/index.html (+48ms) 
+22:46:04   ├─ /embed/ug-gruendungskosten/index.html (+88ms) 
+22:46:04   ├─ /en/about/index.html (+28ms) 
+22:46:04   ├─ /en/contact/index.html (+21ms) 
+22:46:04   ├─ /en/cookies/index.html (+13ms) 
+22:46:04   ├─ /en/editorial-policy/index.html (+17ms) 
+22:46:04   ├─ /en/legal-notice/index.html (+15ms) 
+22:46:04   ├─ /en/method/index.html (+63ms) 
+22:46:04   ├─ /en/privacy/index.html (+45ms) 
+22:46:04   ├─ /en/widget/index.html (+31ms) 
+22:46:04   ├─ /en/register-a-trade/index.html (+35ms) 
+22:46:04   ├─ /en/trade-registration-cost/index.html (+61ms) 
+22:46:04   ├─ /en/small-trade-or-merchant/index.html (+151ms) 
+22:46:05   ├─ /en/trade-licence-permits/index.html (+12ms) 
+22:46:05   ├─ /en/side-business-chamber-fee/index.html (+73ms) 
+22:46:05   ├─ /en/change-trade-registration/index.html (+86ms) 
+22:46:05   ├─ /en/deregister-a-trade/index.html (+19ms) 
+22:46:05   ├─ /en/self-employment-timeline/index.html (+14ms) 
+22:46:05   ├─ /en/choose-legal-form/index.html (+15ms) 
+22:46:05   ├─ /en/freelancer-registration/index.html (+13ms) 
+22:46:05   ├─ /en/tax-registration-questionnaire/index.html (+15ms) 
+22:46:05   ├─ /en/part-time-self-employed-health-insurance/index.html (+30ms) 
+22:46:05   ├─ /en/sole-trader-cost/index.html (+2.63s) 
+22:46:08   ├─ /en/gbr-partnership-registration/index.html (+399ms) 
+22:46:08   ├─ /en/ug-formation-cost/index.html (+55ms) 
+22:46:08   ├─ /en/ug-to-gmbh-reserve/index.html (+119ms) 
+22:46:08   ├─ /en/ug-or-gmbh-capital/index.html (+39ms) 
+22:46:08   ├─ /en/gmbh-formation-cost/index.html (+33ms) 
+22:46:08   ├─ /en/gmbh-share-capital-payment/index.html (+23ms) 
+22:46:08   ├─ /en/commercial-register-entry-cost/index.html (+16ms) 
+22:46:08   ├─ /en/holding-company-dividend-tax/index.html (+553ms) 
+22:46:09   ├─ /en/dissolve-gmbh-blocking-year/index.html (+1.14s) 
+22:46:10   ├─ /en/austria-gmbh-formation-cost/index.html (+96ms) 
+22:46:10   ├─ /en/austria-partnership-gesbr/index.html (+30ms) 
+22:46:10   ├─ /en/swiss-gmbh-formation-cost/index.html (+25ms) 
+22:46:10   ├─ /en/swiss-sole-proprietorship/index.html (+610ms) 
+22:46:11   ├─ /en/index.html (+51ms) 
+22:46:11   ├─ /index.html (+51ms) 
+22:46:11 ✓ Completed in 11.76s.
+
+22:46:11 [build] ✓ Completed in 27.51s.
+22:46:11 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+22:46:11 [build] 74 page(s) built in 29.02s
+22:46:11 [build] Complete!
+typo-nbsp: 5 espace(s) rendue(s) insécable(s) dans 2 page(s)
+typo-nbsp: 3 décimale(s) passée(s) à la virgule
+check-snippets : 58 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/gruendungsrechner.de
+
+
+ Test Files  9 passed (9)
+      Tests  237 passed (237)
+   Start at  22:46:38
+   Duration  16.31s (transform 103.29s, setup 0ms, import 111.25s, tests 4.01s, environment 8ms)
+
