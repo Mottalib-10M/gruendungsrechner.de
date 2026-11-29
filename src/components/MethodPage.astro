@@ -27,7 +27,7 @@ const th = 'border-b border-navy-300 bg-navy-50 px-3 py-2 text-left font-semibol
 const td = 'border-b border-navy-100 px-3 py-2';
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: t('Start', 'Home'), path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header></div>
   <div class="prose prose-slate max-w-none">
     <p>{t(`Jeder Wert, den die Rechner anwenden, steht in einer einzigen Datei, src/data/params-2026.json, mit seiner Fundstelle, gelesen am ${d(P.retrieved_at)}. Keine Seite tippt einen Betrag von Hand: die Zahlen unten werden beim Bau der Seite aus dieser Datei eingesetzt. Beträge für Deutschland und Österreich stehen in Euro, für die Schweiz in Franken.`, `Every value the calculators apply sits in one file, src/data/params-2026.json, with its reference, read on ${d(P.retrieved_at)}. No page types an amount by hand: the figures below are filled in from that file when the site is built. Amounts for Germany and Austria are in euros, for Switzerland in francs.`)}</p>
 

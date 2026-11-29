@@ -8,7 +8,7 @@ import { P } from '../../lib/engine/params';
 const lang = 'de';
 ---
 <PageLayout title="Gründungsrechner: wer hinter den Gebührenrechnern steht" description="Wer den Gründungsrechner herausgibt, woher die Gebühren für Notar, Handelsregister und Gewerbeamt kommen, was wir nicht sind und wie Sie Fehler melden." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path: route('about', lang) }])]} breadcrumbs={[{ label: 'Über uns' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über den Gründungsrechner</h1></header>
+  <div class="hero"><header class="mb-4"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Über den Gründungsrechner</h1></header></div>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>Der Gründungsrechner wird von {AUTHOR_NAME} herausgegeben. Die Website beantwortet die Fragen, die sich jede Gründerin vor dem ersten Termin stellt: Welche Rechtsform passt? Bei welchen Stellen muss ich mich melden, und bis wann? Was kosten Gewerbeamt, Notar und Handelsregister wirklich?</p>
