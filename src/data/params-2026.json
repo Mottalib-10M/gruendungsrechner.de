@@ -4,7 +4,7 @@
   "retrieved_at": "2026-11-26",
   "valid_from": "2026-01-01",
   "valid_to": "2027-12-31",
-  "_2027": "Keine Änderung veröffentlicht für HRegGebV, GNotKG, GmbHG, GewO §§ 14/146, IHKG § 3, UStG § 19, AO §§ 138/141 (DE), GmbHG, GGG TP 10 (Valorisierung nur über § 31a GGG, keine Verordnung 2027), NeuFöG, KStG § 24 (AT), OR, GebV-HReg, StG, MWSTG (CH). Bezugsgröße 2027 und IHK-Wirtschaftssatzungen 2027: noch nicht veröffentlicht, daher nicht verwendet. KSt DE 2027: 15 %.",
+  "_2027": "Keine Änderung veröffentlicht für HRegGebV, GNotKG, GmbHG, GewO §§ 14/146, IHKG § 3, UStG § 19, AO §§ 138/141 (DE), GmbHG, GGG TP 10 (Valorisierung nur über § 31a GGG, keine Verordnung 2027), NeuFöG, KStG § 24 (AT), OR, GebV-HReg, StG, MWSTG (CH). Bezugsgröße 2027: 4.130 € im Monat (SV-Rechengrößenverordnung 2027, § 1, BR-Drs. 576/26, vom Bundesrat am 20.11.2026 gebilligt, gilt ab 1.1.2027; gelesen am 2026-12-11). IHK-Wirtschaftssatzungen 2027: noch nicht veröffentlicht, daher nicht verwendet. KSt DE 2027: 15 %.",
   "de": {
     "notar": {
       "tabelleB": {
@@ -306,6 +306,7 @@
     },
     "gkv": {
       "bezugsgroesseMonat": 3955,
+      "bezugsgroesseMonat2027": 4130,
       "stundenHalbtags": 20,
       "stundenVoll": 30,
       "anteilUeber30": 0.25,
@@ -568,6 +569,14 @@
         "en": "Federal association of health insurers, guidance on self-employment as main occupation, 20 March 2019 (copy published by a health fund)"
       },
       "published": "2019-03-20"
+    },
+    "svbezgrv2027": {
+      "url": "https://dserver.bundestag.de/brd/2026/0576-26.pdf",
+      "label": {
+        "de": "Sozialversicherungs-Rechengrößenverordnung 2027, § 1 Bezugsgröße (BR-Drs. 576/26)",
+        "en": "Social insurance figures ordinance 2027, s. 1 reference value (Bundesrat paper 576/26)"
+      },
+      "retrieved": "2026-12-11"
     },
     "svbezgrv": {
       "url": "https://www.gesetze-im-internet.de/svbezgrv_2026/__1.html",

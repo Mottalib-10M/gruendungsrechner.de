@@ -21,8 +21,9 @@ export function holding(dividende: number, hebesatzProzent: number, beteiligung:
  * vom 20.3.2019 (Grundannahmen nach Stunden und Einkommen, Anteile der monatlichen Bezugsgröße).
  */
 export type Hauptberuf = 'ja' | 'nein' | 'pruefung' | 'vermutung';
-export function hauptberuflich(e: { stundenSelbst: number; einkommenSelbstMonat: number; stundenJob: number; lohnMonat: number; vollzeitJob: boolean; mitarbeiter: boolean }) {
-  const G = DE.gkv, bg = G.bezugsgroesseMonat;
+export function hauptberuflich(e: { stundenSelbst: number; einkommenSelbstMonat: number; stundenJob: number; lohnMonat: number; vollzeitJob: boolean; mitarbeiter: boolean; jahr?: number }) {
+  // Bezugsgröße des gewählten Jahres : 2026 par défaut, 2027 dès jahr >= 2027 (SVBezGrV 2027, § 1).
+  const G = DE.gkv, bg = (e.jahr ?? 2026) >= 2027 ? G.bezugsgroesseMonat2027 : G.bezugsgroesseMonat;
   if (e.mitarbeiter) return { ergebnis: 'vermutung' as Hauptberuf, grund: 'mitarbeiter' as const, grenze: 0 };
   const hatJob = e.vollzeitJob || e.stundenJob > 0;
   if (hatJob) {

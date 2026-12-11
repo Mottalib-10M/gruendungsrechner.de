@@ -103,6 +103,9 @@ describe('Holding und GKV', () => {
   it('GKV: Job 30 h und 3.000 € → nicht hauptberuflich; nur selbst 25 h und 2.500 € → hauptberuflich', () => {
     expect(M.hauptberuflich({ stundenSelbst: 10, einkommenSelbstMonat: 800, stundenJob: 30, lohnMonat: 3000, vollzeitJob: false, mitarbeiter: false }).ergebnis).toBe('nein');
     expect(M.hauptberuflich({ stundenSelbst: 25, einkommenSelbstMonat: 2500, stundenJob: 0, lohnMonat: 0, vollzeitJob: false, mitarbeiter: false }).ergebnis).toBe('ja');
+    // Bezugsgröße 2027 (SVBezGrV 2027, § 1) : 4 130 € → Lohngrenze 2 065 €, 2026 : 3 955 € → 1 977,50 €
+    expect(M.hauptberuflich({ stundenSelbst: 10, einkommenSelbstMonat: 0, stundenJob: 25, lohnMonat: 2000, vollzeitJob: false, mitarbeiter: false }).grenze).toBe(1977.5);
+    expect(M.hauptberuflich({ stundenSelbst: 10, einkommenSelbstMonat: 0, stundenJob: 25, lohnMonat: 2000, vollzeitJob: false, mitarbeiter: false, jahr: 2027 })).toMatchObject({ ergebnis: 'pruefung', grenze: 2065 });
   });
 });
 

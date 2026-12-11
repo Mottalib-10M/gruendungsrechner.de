@@ -3,6 +3,7 @@ import type { Helpers } from '../lib/guide-types';
 
 const K = (H: Helpers) => H.M.DE.gkv;
 const g = (H: Helpers, a: number) => H.eur(K(H).bezugsgroesseMonat * a, 2);
+const g27 = (H: Helpers, a: number) => H.eur(K(H).bezugsgroesseMonat2027 * a, 2);
 
 export default defineGuide({
   id: 'nebenberuflich-selbststaendig',
@@ -12,7 +13,7 @@ export default defineGuide({
   tool: 'mini',
   miniHref: 'nebengewerbe-anmelden',
   related: ['nebengewerbe-anmelden', 'selbststaendig-machen', 'freiberufler-anmelden', 'gewerbe-anmelden'],
-  sources: ['sgb5', 'gkvHinweise', 'svbezgrv'],
+  sources: ['sgb5', 'gkvHinweise', 'svbezgrv', 'svbezgrv2027'],
   de: {
     slug: 'nebenberuflich-selbststaendig',
     nav: 'Nebenberuflich selbstständig',
@@ -21,7 +22,7 @@ export default defineGuide({
     description: 'Nebenberuflich selbstständig 2026: prüfen Sie nach den Hinweisen des GKV-Spitzenverbands, ob Ihre Tätigkeit für die Krankenkasse Haupt- oder Nebenberuf ist.',
     h1: 'Nebenberuflich selbstständig: was sagt die Krankenkasse?',
     intro: 'Geben Sie Stunden und Einkommen aus Job und Selbstständigkeit ein: der Rechner wendet die Grundannahmen der Krankenkassen an.',
-    resume: (H) => `Für die gesetzliche Krankenversicherung ist eine Frage entscheidend: ist die Selbstständigkeit Ihr Hauptberuf? Nach § 5 Abs. 5 SGB V ist nicht pflichtversichert, wer hauptberuflich selbstständig ist, auch wenn er nebenher angestellt ist. Hauptberuflich ist die Tätigkeit, die nach Zeit und Einkommen deutlich überwiegt und den Mittelpunkt der Erwerbstätigkeit bildet. Der GKV-Spitzenverband hat dafür 2019 Grundannahmen beschlossen, die alle Kassen anwenden. Mit einem Job über 20 Wochenstunden und einem Lohn über der Hälfte der monatlichen Bezugsgröße, 2026 also über ${g(H, K(H).anteilLohn)}, bleibt die Selbstständigkeit Nebenberuf. Ohne Job zählt der Umfang der Selbstständigkeit: über 30 Stunden ist sie hauptberuflich, wenn der Gewinn ein Viertel der Bezugsgröße übersteigt, also ${g(H, K(H).anteilUeber30)} im Monat. Beschäftigen Sie selbst jemanden mehr als geringfügig, vermutet das Gesetz Hauptberuflichkeit. Die Bezugsgröße für 2027 ist noch nicht verkündet; der Rechner rechnet mit dem Wert 2026.`,
+    resume: (H) => `Für die gesetzliche Krankenversicherung ist eine Frage entscheidend: ist die Selbstständigkeit Ihr Hauptberuf? Nach § 5 Abs. 5 SGB V ist nicht pflichtversichert, wer hauptberuflich selbstständig ist, auch wenn er nebenher angestellt ist. Hauptberuflich ist die Tätigkeit, die nach Zeit und Einkommen deutlich überwiegt und den Mittelpunkt der Erwerbstätigkeit bildet. Der GKV-Spitzenverband hat dafür 2019 Grundannahmen beschlossen, die alle Kassen anwenden. Mit einem Job über 20 Wochenstunden und einem Lohn über der Hälfte der monatlichen Bezugsgröße, 2026 also über ${g(H, K(H).anteilLohn)}, bleibt die Selbstständigkeit Nebenberuf. Ohne Job zählt der Umfang der Selbstständigkeit: über 30 Stunden ist sie hauptberuflich, wenn der Gewinn ein Viertel der Bezugsgröße übersteigt, also ${g(H, K(H).anteilUeber30)} im Monat. Beschäftigen Sie selbst jemanden mehr als geringfügig, vermutet das Gesetz Hauptberuflichkeit. 2027: ${H.eur(K(H).bezugsgroesseMonat2027)} im Monat (vom Bundesrat am 20.11.2026 gebilligt, gilt ab 1.1.2027); die Lohngrenze steigt dann auf ${g27(H, K(H).anteilLohn)}, die Gewinngrenze über 30 Stunden auf ${g27(H, K(H).anteilUeber30)}. Im Rechner wählen Sie das Jahr.`,
     body: (H) => `<h2>Nebenberuflich selbstständig: die Grundannahmen der Krankenkassen</h2>
 ${H.table(['Lage', 'Hauptberuflich selbstständig, wenn'], [
   ['Job über 20 Stunden, Lohn über ' + g(H, K(H).anteilLohn), 'nie (Grundannahme: Nebenberuf)'],
@@ -50,7 +51,7 @@ ${H.table(['Lage', 'Hauptberuflich selbstständig, wenn'], [
     description: 'Part-time self-employed in Germany in 2026: check under the health insurers’ guidance whether your self-employment counts as your main or side occupation.',
     h1: 'Nebenberuflich selbstständig: what does your health insurer say?',
     intro: 'Nebenberuflich selbstständig means self-employed alongside a job, and your health insurer decides which comes first. Enter hours and income from your job and your self-employment: the calculator applies the health insurers’ standard assumptions.',
-    resume: (H) => `For statutory health insurance in Germany one question decides: is your self-employment your main occupation? Under s. 5(5) of Social Code Book V, anyone whose main occupation is self-employment is not compulsorily insured, even with a job on the side. The main occupation is the one that clearly outweighs the other in time and income and forms the centre of your working life. The insurers’ federal association adopted standard assumptions for this in 2019, which all insurers apply. With a job of more than 20 hours a week paying more than half the monthly reference value, i.e. more than ${g(H, K(H).anteilLohn)} in 2026, self-employment remains a side occupation. Without a job, the size of the self-employment counts: above 30 hours it is your main occupation if profit exceeds a quarter of the reference value, i.e. ${g(H, K(H).anteilUeber30)} a month. If you employ someone beyond a mini-job, the law presumes it is your main occupation. The 2027 reference value has not been promulgated; the calculator uses the 2026 value.`,
+    resume: (H) => `For statutory health insurance in Germany one question decides: is your self-employment your main occupation? Under s. 5(5) of Social Code Book V, anyone whose main occupation is self-employment is not compulsorily insured, even with a job on the side. The main occupation is the one that clearly outweighs the other in time and income and forms the centre of your working life. The insurers’ federal association adopted standard assumptions for this in 2019, which all insurers apply. With a job of more than 20 hours a week paying more than half the monthly reference value, i.e. more than ${g(H, K(H).anteilLohn)} in 2026, self-employment remains a side occupation. Without a job, the size of the self-employment counts: above 30 hours it is your main occupation if profit exceeds a quarter of the reference value, i.e. ${g(H, K(H).anteilUeber30)} a month. If you employ someone beyond a mini-job, the law presumes it is your main occupation. 2027: ${H.eur(K(H).bezugsgroesseMonat2027)} a month (approved by the Bundesrat on 20 Nov 2026, applies from 1 Jan 2027); the pay limit then rises to ${g27(H, K(H).anteilLohn)} and the profit limit above 30 hours to ${g27(H, K(H).anteilUeber30)}. In the calculator you choose the year.`,
     body: (H) => `<h2>Nebenberuflich selbstständig: the insurers’ standard assumptions</h2>
 ${H.table(['Situation', 'Main occupation is self-employment if'], [
   ['Job over 20 hours, pay over ' + g(H, K(H).anteilLohn), 'never (assumption: side occupation)'],
